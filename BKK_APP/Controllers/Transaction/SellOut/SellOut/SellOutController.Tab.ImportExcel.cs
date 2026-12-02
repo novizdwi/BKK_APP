@@ -25,149 +25,128 @@ namespace Controllers.Transaction.SellOut
 {
     public partial class SellOutController : BaseController
     {
-        
         [HttpPost, ValidateInput(false)]
         public string ImportExcel_Upload(long Id)
         {
-            var result = new ServiceResult();
-
-            int userId = (int)Session["userId"];
-
             try
             {
                 sellOutService = new SellOutService();
 
-                SellOutModel model = new SellOutModel();
+                // 1. Semua attachment milik dokumen ini
+                var sql = PetaPoco.Sql.Builder.Append(
+                    "SELECT T0.* FROM Tx_SellOut_Attachment T0 WHERE T0.Id=@Id ORDER BY T0.DetId",
+                    new { Id = Id });
+                var attachments = DbProvider.dbApp.Fetch<Tx_SellOut_Attachment>(sql);
 
-                model = sellOutService.GetById(userId,Id);
+                if (attachments.Count == 0)
+                    return JsonConvert.SerializeObject(new { Error = true, ErrorMessage = "No files uploaded" });
 
-                string ssql = "SELECT T0.* FROM Tx_SellOut_Attachment T0 WHERE T0.Id=@Id "
-                              + "AND NOT EXISTS(SELECT * FROM Tx_SellOut_Item WHERE AttachDetId=T0.DetId)"
-                            ;
+                // 2. Buka semua file, kumpulkan jadi satu List
+                var itemList = new List<SellOut_ItemModel>();
 
-                var sql = PetaPoco.Sql.Builder
-                    .Append(ssql,
-                    new
-                    {
-                        Id = Id
-                    }
-                );
-
-                var listModel = new List<Tx_SellOut_Attachment>();
-
-                listModel = DbProvider.dbApp.Fetch<Tx_SellOut_Attachment>(sql);
-
-                if (listModel.Count > 0)
+                foreach (var att in attachments)
                 {
-                    var itemList = new List<SellOut_ItemModel>();
+                    string path = SellOutUploadControlHelper.GetFilePath(att.Guid + "_" + att.FileName);
+                    if (!System.IO.File.Exists(path))
+                        throw new Exception(string.Format("File '{0}' tidak ditemukan di server.", att.FileName));
 
-                    for (int i = 0; i < listModel.Count; i++)
+                    var ds = Excel.ExcelToDataset(path, false);
+                    if (ds.Tables.Count == 0) continue;
+
+                    var sheet = ds.Tables[0];                      // sheet pertama saja
+
+                    for (int s = 1; s < sheet.Rows.Count; s++)     // s = 0 adalah header
                     {
-                        string strFilename = SellOutUploadControlHelper.GetFilePath(listModel[i].Guid + "_" + listModel[i].FileName);
+                        var c = sheet.Rows[s].ItemArray;
 
-                        var ds = new DataSet();
-                        ds = Excel.ExcelToDataset(strFilename, false);
-                        var tables = ds.Tables;
-                        for (int t = 0; t < tables.Count; t++)
+                        // lewati baris kosong
+                        if (c.All(x => x == null || x == DBNull.Value || string.IsNullOrWhiteSpace(x.ToString())))
+                            continue;
+
+                        try
                         {
-                            if (t > 0)
-                            {
-                                break;
-                            }
-                            var sheets = tables[t];
-                            for (int s = 0; s < sheets.Rows.Count; s++)
-                            {
-                                if (s == 0)
-                                {
-                                    //nothing
-                                }
-                                else
-                                {
-                                    SellOut_ItemModel items = new SellOut_ItemModel();
-                                    var getRows = sheets.Rows[s];
+                            var items = new SellOut_ItemModel();
+                            items.AttachDetId = att.DetId;
+                            items.CustId = Col(c, 0);
+                            items.CustName = Col(c, 1);
+                            items.CustArea = Col(c, 2);
+                            items.CustTerritory = Col(c, 3);
+                            items.CustAddress = Col(c, 4);
+                            items.CustGroup = Col(c, 5);
+                            items.ChannelGrp = Col(c, 6);
+                            items.CustDate = ParseDate(c[7]);
+                            items.CustMonth = Col(c, 8) == "" ? items.CustDate.Value.Month : int.Parse(Col(c, 8));
+                            items.CustYear = Col(c, 9) == "" ? items.CustDate.Value.Year : int.Parse(Col(c, 9));
+                            items.Branch = Col(c, 10);
+                            items.ItemCode = Col(c, 11);
+                            items.ItemName = Col(c, 12);
+                            items.SalesQty = ParseDec(Col(c, 13));
+                            items.Uom = Col(c, 14);
 
-                                    items.AttachDetId = listModel[i].DetId;
-                                    items.CustId = getRows.ItemArray[0].ToString();
-                                    items.CustName = getRows.ItemArray[1].ToString();
-                                    items.CustArea = getRows.ItemArray[2].ToString();
-                                    items.CustTerritory = getRows.ItemArray[3].ToString();
-                                    items.CustAddress = getRows.ItemArray[4].ToString();
-                                    items.CustGroup = getRows.ItemArray[5].ToString();
-                                    items.ChannelGrp = getRows.ItemArray[6].ToString();
-                                    items.CustDate = DateTime.ParseExact(getRows.ItemArray[7].ToString(), "dd-MM-yyyy", null);
-                                    items.CustMonth = int.Parse(getRows.ItemArray[8].ToString());
-                                    items.CustYear = int.Parse(getRows.ItemArray[9].ToString());
-                                    items.Branch = getRows.ItemArray[10].ToString();
-                                    items.ItemCode = getRows.ItemArray[11].ToString();
-                                    items.ItemName = getRows.ItemArray[12].ToString();
-                                    items.SalesQty = decimal.Parse(getRows.ItemArray[13].ToString());
-                                    items.Uom = getRows.ItemArray[14].ToString();
-                                    if (!String.IsNullOrEmpty(getRows.ItemArray[15].ToString()))
-                                    {
-                                        items.SalesValGrossExPpn = decimal.Parse(getRows.ItemArray[15].ToString());
-                                    }
-                                    if (!String.IsNullOrEmpty(getRows.ItemArray[16].ToString()))
-                                    {
-                                        items.SalesValGrossInPpn = decimal.Parse(getRows.ItemArray[16].ToString());
-                                    }
-                                    if (!String.IsNullOrEmpty(getRows.ItemArray[17].ToString()))
-                                    {
-                                        items.Discount = decimal.Parse(getRows.ItemArray[17].ToString());
-                                    }
-                                    if (!String.IsNullOrEmpty(getRows.ItemArray[18].ToString()))
-                                    {
-                                        items.SalesNetExPpn = decimal.Parse(getRows.ItemArray[18].ToString(), System.Globalization.NumberStyles.Currency);
-                                    }
-                                    if (!String.IsNullOrEmpty(getRows.ItemArray[19].ToString()))
-                                    {
-                                        items.SalesNetInPpn = decimal.Parse(getRows.ItemArray[19].ToString(), System.Globalization.NumberStyles.Currency);
-                                    }
+                            if (Col(c, 15) != "") items.SalesValGrossExPpn = ParseDec(Col(c, 15));
+                            if (Col(c, 16) != "") items.SalesValGrossInPpn = ParseDec(Col(c, 16));
+                            if (Col(c, 17) != "") items.Discount = ParseDec(Col(c, 17));
+                            if (Col(c, 18) != "") items.SalesNetExPpn = ParseDec(Col(c, 18));
+                            if (Col(c, 19) != "") items.SalesNetInPpn = ParseDec(Col(c, 19));
 
-                                    itemList.Add(items);
-                                }
+                            if (items.CustId == "" || items.ItemCode == "")
+                                throw new Exception("CustId dan ItemCode wajib diisi.");
 
-                            }
+                            itemList.Add(items);
                         }
-                        
+                        catch (Exception ex)
+                        {
+                            throw new Exception(string.Format("File '{0}' baris {1}: {2}", att.FileName, s + 1, ex.Message));
+                        }
                     }
-                    result.Data = itemList;
-                    result.Error = false;
                 }
-                else
+
+                // 3. Insert yang belum ada (AttachDetId + CustId + ItemCode)
+                int inserted = sellOutService.InsertItemFromTemplate(Id, itemList);
+
+                return JsonConvert.SerializeObject(new
                 {
-                    string ssql1 = "SELECT COUNT(*) FROM Tx_SellOut_Attachment T0 WHERE T0.Id=@Id "
-                            ;
-
-                    var sql1 = PetaPoco.Sql.Builder
-                        .Append(ssql1,
-                        new
-                        {
-                            Id = Id
-                        }
-                    );
-
-                    int res = DbProvider.dbApp.ExecuteScalar<int>(sql1);
-                    if (res > 0)
-                    {
-                        result.Error = true;
-                        result.ErrorMessage = "All your files was imported";
-                    }
-                    else
-                    {
-                        result.Error = true;
-                        result.ErrorMessage = "No files uploaded";
-                    }
-                    
-                }
-                
+                    Error = false,
+                    Inserted = inserted,
+                    Skipped = itemList.Count - inserted
+                });
             }
             catch (Exception ex)
             {
-                result.Error = true;
-                result.ErrorMessage = ex.Message;
+                return JsonConvert.SerializeObject(new { Error = true, ErrorMessage = ex.Message });
             }
+        }
 
-            return JsonConvert.SerializeObject(result);
+        private static string Col(object[] a, int i)
+        {
+            return (i < a.Length && a[i] != null && a[i] != DBNull.Value) ? a[i].ToString().Trim() : "";
+        }
+
+        private static decimal ParseDec(string s)
+        {
+            return decimal.Parse(s, System.Globalization.NumberStyles.Currency);
+        }
+
+        // ParseDate(object val) yang sudah ada: biarkan apa adanya
+
+        private static DateTime ParseDate(object val)
+        {
+            if (val is DateTime) return (DateTime)val;            // sel bertipe tanggal
+
+            string s = (val ?? "").ToString().Trim();             // buang spasi di depan/belakang
+            DateTime d;
+            if (DateTime.TryParseExact(s,
+                    new[] { "dd-MM-yyyy", "dd/MM/yyyy", "d-M-yyyy", "d/M/yyyy" },
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.None, out d))
+                return d;
+
+            double oa;                                            // angka seri Excel
+            if (double.TryParse(s, System.Globalization.NumberStyles.Any,
+                    System.Globalization.CultureInfo.InvariantCulture, out oa))
+                return DateTime.FromOADate(oa);
+
+            throw new Exception("Format tanggal tidak valid: '" + s + "'. Gunakan dd-MM-yyyy.");
         }
 
     }

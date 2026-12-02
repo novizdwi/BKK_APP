@@ -44,8 +44,6 @@ namespace Controllers.Transaction.SellOut
             return PartialView(VIEW_ATTACHMENT_FORM_PARTIAL);
         }
 
-
-
         [HttpPost, ValidateInput(false)]
         public ActionResult Attachment_Upload()
         {
@@ -65,6 +63,10 @@ namespace Controllers.Transaction.SellOut
                         return null;
                     }
                 }
+
+                // Pastikan folder tujuan ada; kalau belum, dibuat (termasuk folder induknya)
+                string uploadFolder = Path.GetDirectoryName(SellOutUploadControlHelper.GetFilePath("dummy"));
+                Directory.CreateDirectory(uploadFolder);
 
                 sellOutService = new SellOutService();
 
@@ -98,8 +100,6 @@ namespace Controllers.Transaction.SellOut
                 }
 
             }
-
-
 
             return null;
         }

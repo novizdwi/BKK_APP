@@ -213,24 +213,52 @@ namespace Controllers.Transaction.SellOut
 
             return PartialView(VIEW_FORM_PARTIAL, SellOutModel);
         }
-
-
-        public FileResult TemplateDownload(long Id = 0)
+        public ActionResult TemplateDownload(long Id = 0)
         {
             int userId = (int)Session["userId"];
 
-            // Isi CSV (template/header)
-            var csv = new StringBuilder();
-            csv.AppendLine("TransDate (dd/mm/yyyy); FromWarehouse; ToWarehouse; Remarks");
-            csv.AppendLine(";;;;");
-            csv.AppendLine("ItemCode; Quantity; FreeText");
-            csv.AppendLine(";;;");
+            // Urutan kolom HARUS sama dengan indeks 0..19 yang dibaca proses import
+            var headers = new[]
+            {
+                new { Field = "CustId",             Caption = "CustId" },
+                new { Field = "CustName",           Caption = "CustName" },
+                new { Field = "CustArea",           Caption = "CustArea" },
+                new { Field = "CustTerritory",      Caption = "CustTerritory" },
+                new { Field = "CustAddress",        Caption = "CustAddress" },
+                new { Field = "CustGroup",          Caption = "CustGroup" },
+                new { Field = "ChannelGrp",         Caption = "ChannelGrp" },
+                new { Field = "CustDate",           Caption = "CustDate (dd-MM-yyyy)" },
+                new { Field = "CustMonth",          Caption = "CustMonth" },
+                new { Field = "CustYear",           Caption = "CustYear" },
+                new { Field = "Branch",             Caption = "Branch" },
+                new { Field = "ItemCode",           Caption = "ItemCode" },
+                new { Field = "ItemName",           Caption = "ItemName" },
+                new { Field = "SalesQty",           Caption = "SalesQty" },
+                new { Field = "Uom",                Caption = "Uom" },
+                new { Field = "SalesValGrossExPpn", Caption = "SalesValGrossExPpn" },
+                new { Field = "SalesValGrossInPpn", Caption = "SalesValGrossInPpn" },
+                new { Field = "Discount",           Caption = "Discount" },
+                new { Field = "SalesNetExPpn",      Caption = "SalesNetExPpn" },
+                new { Field = "SalesNetInPpn",      Caption = "SalesNetInPpn" }
+            };
 
-            byte[] buffer = System.Text.Encoding.UTF8.GetBytes(csv.ToString());
+            var settings = new GridViewSettings();
+            settings.Name = "gvSellOutTemplate";
 
-            return File(buffer, "text/csv", "Sell Out Template.csv");
+            foreach (var h in headers)
+            {
+                var field = h.Field;
+                var caption = h.Caption;
+                settings.Columns.Add(col =>
+                {
+                    col.FieldName = field;
+                    col.Caption = caption;
+                });
+            }
+
+            // Data kosong, jadi file hanya berisi baris header
+            return GridViewExtension.ExportToXlsx(settings, new List<SellOut_ItemModel>(), "Sell Out Template");
         }
-
 
     }
 }

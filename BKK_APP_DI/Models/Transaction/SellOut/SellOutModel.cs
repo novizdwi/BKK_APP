@@ -767,6 +767,58 @@ namespace Models.Transaction.SellOut
             return DbProvider.dbApp.Fetch<SellOut_AttachmentModel>(sql);
         }
 
+        public int InsertItemFromTemplate(long Id, List<SellOut_ItemModel> ListItem)
+        {
+            int UserId = (int)HttpContext.Current.Session["userId"];
+            int inserted = 0;
+
+            if (ListItem == null || ListItem.Count == 0) return 0;
+
+            using (var scope = DbProvider.dbApp.GetTransaction())
+            {
+                // Kunci yang sudah ada di Tx_SellOut_Item: AttachDetId + CustId + ItemCode
+                var existing = DbProvider.dbApp.Fetch<Tx_SellOut_Item>(
+                    PetaPoco.Sql.Builder.Append(
+                        "SELECT T0.* FROM Tx_SellOut_Item T0 WHERE T0.Id=@Id AND T0.AttachDetId IS NOT NULL",
+                        new { Id = Id }));
+
+                var existingKeys = new HashSet<string>(
+                    existing.Select(x => ItemKey(x.AttachDetId, x.CustId, x.ItemCode)));
+
+                DateTime dtModified = DbProvider.dbApp.Single<DateTime>("SELECT GETDATE() AS IDU");
+
+                foreach (var model in ListItem)
+                {
+                    if (existingKeys.Contains(ItemKey(model.AttachDetId, model.CustId, model.ItemCode)))
+                        continue;   // sudah pernah diinsert
+
+                    Tx_SellOut_Item tx = new Tx_SellOut_Item();
+                    CopyProperty.CopyProperties(model, tx, false);
+
+                    tx.Id = Id;
+                    tx.CreatedDate = dtModified;
+                    tx.CreatedUser = UserId;
+                    tx.ModifiedDate = dtModified;
+                    tx.ModifiedUser = UserId;
+
+                    DbProvider.dbApp.Insert(tx);
+                    inserted++;
+                }
+
+                scope.Complete();
+            }
+
+            return inserted;
+        }
+
+        private static string ItemKey(object attachDetId, string custId, string itemCode)
+        {
+            return string.Format("{0}|{1}|{2}",
+                attachDetId,
+                (custId ?? "").Trim().ToUpperInvariant(),
+                (itemCode ?? "").Trim().ToUpperInvariant());
+        }
+
     }
 
     #endregion

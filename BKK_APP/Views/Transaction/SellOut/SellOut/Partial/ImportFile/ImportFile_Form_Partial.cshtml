@@ -1,0 +1,53 @@
+﻿
+@Html.DevExpress().TextBox(
+        settings =>
+        {
+            settings.Name = "ImportFile_Id";
+            settings.ControlStyle.CssClass = "editor";
+            settings.ShowModelErrors = true;
+            settings.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+            settings.ClientVisible = false;
+        }
+).Bind(ViewBag.Id).GetHtml()
+
+@Html.DevExpress().HyperLink(settingsHL =>
+{
+    settingsHL.Name = "FileImport_btnUpload";
+    settingsHL.NavigateUrl = "javascript:void(0)";
+    settingsHL.Properties.Text = "Upload";
+    settingsHL.Properties.ClientSideEvents.Click = "function(s, e){ ImportFile_OnClickBtnUpload(s, e) }";
+    settingsHL.Height = 20;
+}).GetHtml()
+ &nbsp;&nbsp;
+@Html.DevExpress().HyperLink(settingsHL =>
+{
+    settingsHL.Name = "FileImport_btnCancel";
+    settingsHL.NavigateUrl = "javascript:void(0)";
+    settingsHL.Properties.Text = "Cancel";
+    settingsHL.Properties.ClientSideEvents.Click = "function(s, e){ ImportFile_OnClickBtnCancel(s, e) }";
+    settingsHL.Height = 20;
+}).GetHtml()
+
+
+@Html.DevExpress().UploadControl(
+settings =>
+{
+    settings.Name = "UploadImportFile";
+    settings.CallbackRouteValues = new { Controller = "SellOut", Action = "ImportFile_Upload" };
+    settings.AddUploadButtonsHorizontalPosition = AddUploadButtonsHorizontalPosition.Left;
+    settings.FileInputCount = 1;
+    settings.ShowAddRemoveButtons = false;
+    settings.AddButton.Text = "New File";
+    settings.ValidationSettings.Assign(Controllers.Transaction.SellOut.SellOutUploadControlHelper.ValidationImportSettings);
+    settings.ClientSideEvents.FileUploadComplete = "function(s,e){   ImportFile_FileUploadComplete(s,e); }";
+}).GetHtml()
+
+
+
+
+<br />
+<br />
+<div class="editorArea text">
+    Allowed file types: csv<br />
+    Maximum file size: 2MB
+</div>

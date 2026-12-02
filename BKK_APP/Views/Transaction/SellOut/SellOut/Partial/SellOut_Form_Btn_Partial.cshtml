@@ -3,11 +3,11 @@
 {
     settings.Name = "formLayouBtn";
     settings.EncodeHtml = false;
-
+ 
     var groupBtn = settings.Items.AddGroupItem(groupBtnSettings =>
     {
 
-
+   
         groupBtnSettings.Caption = "";
         groupBtnSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
         groupBtnSettings.GroupBoxDecoration = GroupBoxDecoration.None;
@@ -27,7 +27,7 @@
             btnSettings.Images.Image.Url = "~/Content/Images/button/b_new.png";
             //btnSettings.Images.Image.Height = 20;
             //btnSettings.Styles.Style.ImageSpacing = 1;
-            btnSettings.Styles.Style.Paddings.Padding = 0;
+            btnSettings.Styles.Style.Paddings.Padding = 0; 
 
         });
 
@@ -38,22 +38,22 @@
             itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
             itemSettings.VerticalAlign = FormLayoutVerticalAlign.Top;
             itemSettings.Name = "grpBtnAdd";
-
-
+          
+           
             var btnSettings = (ButtonSettings)itemSettings.NestedExtensionSettings;
             btnSettings.Name = "btnAdd";
             btnSettings.Text = "Save";
-            btnSettings.Width = 20;
+            btnSettings.Width = 20; 
             btnSettings.ClientSideEvents.Click = "OnClickBtnAdd";
-
+            
             btnSettings.ImagePosition = ImagePosition.Left;
-            btnSettings.Images.Image.Url = "~/Content/Images/button/b_add.png";
+            btnSettings.Images.Image.Url = "~/Content/Images/button/b_add.png"; 
             //btnSettings.Images.Image.Height = 20;
             //btnSettings.Styles.Style.ImageSpacing = 1;
             btnSettings.Styles.Style.Paddings.Padding = 0;
+            
 
-
-
+             
         });
 
         groupBtnSettings.Items.Add(itemSettings =>
@@ -61,22 +61,22 @@
             itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
             itemSettings.VerticalAlign = FormLayoutVerticalAlign.Top;
             itemSettings.Name = "grpBtnUpdate";
-
+            
             var btnSettings = (ButtonSettings)itemSettings.NestedExtensionSettings;
             btnSettings.Name = "btnUpdate";
             btnSettings.Text = "Save";
             btnSettings.Width = 20;
             btnSettings.ClientSideEvents.Click = "OnClickBtnUpdate";
-
+            
             btnSettings.ImagePosition = ImagePosition.Left;
             btnSettings.Images.Image.Url = "~/Content/Images/button/b_update.png";
             //btnSettings.Images.Image.Height = 20;
             //btnSettings.Styles.Style.ImageSpacing = 1;
-            btnSettings.Styles.Style.Paddings.Padding = 0;
+            btnSettings.Styles.Style.Paddings.Padding = 0; 
         });
 
 
-
+      
 
         groupBtnSettings.Items.Add(itemSettings =>
         {
@@ -91,7 +91,7 @@
             btnSettings.Images.Image.Url = "~/Content/Images/button/b_navfirst.png";
             //btnSettings.Images.Image.Height = 20;
             //btnSettings.Styles.Style.ImageSpacing = 1;
-            btnSettings.Styles.Style.Paddings.Padding = 0;
+            btnSettings.Styles.Style.Paddings.Padding = 0; 
         });
 
         groupBtnSettings.Items.Add(itemSettings =>
@@ -107,7 +107,7 @@
             btnSettings.Images.Image.Url = "~/Content/Images/button/b_navprev.png";
             //btnSettings.Images.Image.Height = 20;
             //btnSettings.Styles.Style.ImageSpacing = 1;
-            btnSettings.Styles.Style.Paddings.Padding = 0;
+            btnSettings.Styles.Style.Paddings.Padding = 0; 
         });
 
         groupBtnSettings.Items.Add(itemSettings =>
@@ -123,7 +123,7 @@
             btnSettings.Images.Image.Url = "~/Content/Images/button/b_navnext.png";
             //btnSettings.Images.Image.Height = 20;
             //btnSettings.Styles.Style.ImageSpacing = 1;
-            btnSettings.Styles.Style.Paddings.Padding = 0;
+            btnSettings.Styles.Style.Paddings.Padding = 0; 
         });
 
         groupBtnSettings.Items.Add(itemSettings =>
@@ -139,7 +139,7 @@
             btnSettings.Images.Image.Url = "~/Content/Images/button/b_navlast.png";
             //btnSettings.Images.Image.Height = 20;
             //btnSettings.Styles.Style.ImageSpacing = 1;
-            btnSettings.Styles.Style.Paddings.Padding = 0;
+            btnSettings.Styles.Style.Paddings.Padding = 0; 
         });
 
 
@@ -156,7 +156,7 @@
             btnSettings.Images.Image.Url = "~/Content/Images/button/b_refresh.png";
             //btnSettings.Images.Image.Height = 20;
             //btnSettings.Styles.Style.ImageSpacing = 1;
-            btnSettings.Styles.Style.Paddings.Padding = 0;
+            btnSettings.Styles.Style.Paddings.Padding = 0; 
         });
 
         groupBtnSettings.Items.Add(itemSettings =>
@@ -172,10 +172,10 @@
             btnSettings.Images.Image.Url = "~/Content/Images/button/b_find.png";
             //btnSettings.Images.Image.Height = 20;
             //btnSettings.Styles.Style.ImageSpacing = 1;
-            btnSettings.Styles.Style.Paddings.Padding = 0;
+            btnSettings.Styles.Style.Paddings.Padding = 0; 
         });
 
-
+ 
 
         groupBtnSettings.Items.Add(itemSettings =>
         {
@@ -190,7 +190,7 @@
             btnSettings.Images.Image.Url = "~/Content/Images/button/b_print.png";
             //btnSettings.Images.Image.Height = 20;
             //btnSettings.Styles.Style.ImageSpacing = 1;
-            btnSettings.Styles.Style.Paddings.Padding = 0;
+            btnSettings.Styles.Style.Paddings.Padding = 0; 
 
         });
 
@@ -222,7 +222,7 @@
                            item.Image.Url = "~/Content/Images/button/b_menuother.png";
                            item.Text = "Other";
 
-
+                           
                            item.Items.Add(itemOther =>
                            {
 
@@ -238,15 +238,16 @@
                                subItem.Name = "btnMenuSetBtnTemplateDownload";
 
                            });
+
                        });
 
                    }).Render();
 
 
                ViewContext.Writer.Write("</div>");
-           });
+           });  
 
-
+      
 
 
     });

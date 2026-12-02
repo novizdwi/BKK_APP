@@ -57,7 +57,7 @@
 
 
         var btnMenuOther = ASPxClientMenu.Cast('btnMenuOther');
-        btnMenuOther.GetItemByName("btnMenuSetBtnTemplateDownload").SetEnabled(true);
+        btnMenuOther.GetItemByName("btnMenuSetBtnTemplateDownload").SetEnabled(false);
 
         var formMode = '';
         if ((Id.GetValue() == '') || Id.GetValue() == '0') {
@@ -98,30 +98,27 @@
                         btnUpdate.SetEnabled(true);
                         btnMenuOther.GetItemByName("btnMenuSetStatusPost").SetEnabled(true);
                         btnMenuOther.GetItemByName("btnMenuSetStatusCancel").SetEnabled(true);
+                        btnMenuOther.GetItemByName("btnMenuSetBtnTemplateDownload").SetEnabled(true);
                         break;
                     case 'Posted':
                         btnUpdate.SetEnabled(false);
                         btnMenuOther.GetItemByName("btnMenuSetStatusPost").SetEnabled(false);
                         btnMenuOther.GetItemByName("btnMenuSetStatusCancel").SetEnabled(true);
-                        btnMenuOther.GetItemByName("btnMenuSetBtnTemplateDownload").SetEnabled(false);
                         break;
                     case 'Approve':
                         btnUpdate.SetEnabled(false);
                         btnMenuOther.GetItemByName("btnMenuSetStatusPost").SetEnabled(false);
                         btnMenuOther.GetItemByName("btnMenuSetStatusCancel").SetEnabled(true);
-                        btnMenuOther.GetItemByName("btnMenuSetBtnTemplateDownload").SetEnabled(false);
                         break;
                     case 'Reject':
                         btnUpdate.SetEnabled(false);
                         btnMenuOther.GetItemByName("btnMenuSetStatusPost").SetEnabled(false);
                         btnMenuOther.GetItemByName("btnMenuSetStatusCancel").SetEnabled(false);
-                        btnMenuOther.GetItemByName("btnMenuSetBtnTemplateDownload").SetEnabled(false);
                         break;
                     case 'Cancel':
                         btnUpdate.SetEnabled(false);
                         btnMenuOther.GetItemByName("btnMenuSetStatusPost").SetEnabled(false);
                         btnMenuOther.GetItemByName("btnMenuSetStatusCancel").SetEnabled(false);
-                        btnMenuOther.GetItemByName("btnMenuSetBtnTemplateDownload").SetEnabled(false);
                         break;
 
 
@@ -587,6 +584,7 @@
                 var url = '@Url.Action("TemplateDownload", "SellOut")' + '?Id=' + key;
                 window.location.href = url;
                 break;
+
             default:
 
                 break;
@@ -833,39 +831,39 @@
 
     }
     async function OnClickBtnImport() {
-        let _id = Id.GetValue();
+        var _id = Id.GetValue();
+
+        if (_id == null || _id == 0) {
+            alert("Please save the data first before importing!");
+            return;
+        }
+
+        // Refresh akan membuang baris yang belum tersimpan, jadi cek dulu
         var gv = ASPxClientGridView.Cast('gvSellOutItemDetail');
-
-        let rowCount = gv.GetVisibleRowsOnPage();
-
-        for (let i = 0; i < rowCount; i++) {
-            var keyVal = gv.GetRowKey(i);
-            if (keyVal == null) {
+        for (var i = 0; i < gv.GetVisibleRowsOnPage(); i++) {
+            if (gv.GetRowKey(i) == null) {
                 alert("Please save the data first before importing!");
                 return;
             }
         }
 
-        if (_id != 0 || _id != null) {
-            $.ajax({
+        $.ajax({
             type: "POST",
             url: '@Url.Action("ImportExcel_Upload", "SellOut")',
-            data: {Id : _id}, beforeSend: function () {
-                OnBegin();
-            },
+            data: { Id: _id },
+            beforeSend: function () { OnBegin(); },
             success: function (response) {
-                //console.log(JSON.parse(response));
-                addRowstoGridView(JSON.parse(response));
-
+                var res = JSON.parse(response);
+                if (res.Error) {
+                    alert(res.ErrorMessage);
+                    return;
+                }
+                alert(res.Inserted + " baris berhasil diimport, " + res.Skipped + " baris dilewati (sudah ada).");
+                OnClickBtnRefresh();
             },
-            error: function (jqXhr, textStatus, errorThrown) {
-                OnFailure(jqXhr, textStatus, errorThrown)
-            },
-            complete: function () {
-                OnComplete()
-            }
+            error: function (jqXhr, textStatus, errorThrown) { OnFailure(jqXhr, textStatus, errorThrown); },
+            complete: function () { OnComplete(); }
         });
-        }
     }
 
     async function addRowstoGridView(response) {
