@@ -1,0 +1,200 @@
+﻿@using Models;
+
+
+@{ 
+    var Id = Convert.ToInt64(Request["cbId"]);
+
+    if (ViewBag.Id != null)
+    {
+        Id = ViewBag.Id;
+    }
+    
+    if (Id == 0) {
+        ViewBag.ReadOnly = false;
+    }
+
+    if (ViewBag.ReadOnly == null)
+    {
+        ViewBag.ReadOnly = false;
+        string status = Models._PetaPoco.DbProvider.dbApp.ExecuteScalar<string>("SELECT TOP 1 T0.Status FROM Tx_SettlementExpense T0 WHERE T0.Id=@0", Id);
+        if (status!= "Draft")
+        {
+            ViewBag.ReadOnly = true;
+        }
+    } 
+}
+
+@Html.DevExpress().GridView(settings =>
+{
+    settings.Name = "gvSettlementExpenseActivityDetail";
+    settings.KeyFieldName = "DetId";
+    settings.Width = Unit.Percentage(100);
+
+    settings.SettingsEditing.Mode = GridViewEditingMode.Batch;
+    settings.SettingsEditing.BatchEditSettings.EditMode = GridViewBatchEditMode.Row;
+    settings.SettingsEditing.BatchEditSettings.StartEditAction = GridViewBatchStartEditAction.Click;
+    settings.SettingsEditing.NewItemRowPosition = GridViewNewItemRowPosition.Bottom;
+
+    settings.Settings.HorizontalScrollBarMode = ScrollBarMode.Auto;
+    settings.Settings.VerticalScrollableHeight = 200;
+    settings.Settings.VerticalScrollBarMode = ScrollBarMode.Auto;
+
+    settings.CommandColumn.Visible = false;
+    settings.CommandColumn.ShowDeleteButton = false;
+    settings.CommandColumn.ShowNewButtonInHeader = true;
+    settings.CommandColumn.ShowEditButton = false;
+
+    settings.CommandColumn.Width = 50;
+    settings.Settings.ShowStatusBar = GridViewStatusBarMode.Hidden;
+
+
+    settings.CallbackRouteValues = new { Controller = "SettlementExpense", Action = "TabActivityListPartial" };
+
+    settings.Settings.ShowFilterRow = false;
+    settings.Settings.ShowFilterRowMenu = false;
+
+    if (ViewBag.initNew == null)
+    {
+        ViewBag.initNew = false;
+    }
+
+    if (((Id != 0) && (IsAjax)) || (!ViewBag.initNew))
+    {
+
+    }
+    else
+    {
+        settings.Enabled = false;
+    }
+
+    if (settings.Enabled == false)
+    {
+        settings.SettingsEditing.Mode = GridViewEditingMode.Inline;
+    }
+
+    settings.Columns.Add("Id", "Id").Visible = false;
+    settings.Columns.Add("DetId", "DetId").Visible = false;
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "FromDate";
+        column.Name = "FromDate";
+        column.Caption = "From Date";
+
+        column.ColumnType = MVCxGridViewColumnType.DateEdit;
+        column.Width = 80;
+        column.Settings.AllowSort = DefaultBoolean.False;
+        column.ReadOnly = true;
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+        column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+        column.CellStyle.ForeColor = System.Drawing.Color.Black;
+
+        var txt = column.PropertiesEdit as DateEditProperties;
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+        txt.ClientInstanceName = "gvSettlementExpenseActivityDetail_FromDate";
+        txt.NullText = "MM/dd/yyyy";
+        txt.EditFormat = EditFormat.Custom;
+        txt.EditFormatString = "MM/dd/yyyy";
+        txt.DisplayFormatInEditMode = true;
+
+
+    });
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "ToDate";
+        column.Name = "ToDate";
+        column.Caption = "To Date";
+
+        column.ColumnType = MVCxGridViewColumnType.DateEdit;
+        column.Width = 80;
+        column.Settings.AllowSort = DefaultBoolean.False;
+        column.ReadOnly = true;
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+        column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+        column.CellStyle.ForeColor = System.Drawing.Color.Black;
+
+        var txt = column.PropertiesEdit as DateEditProperties;
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+        txt.ClientInstanceName = "gvSettlementExpenseActivityDetail_ToDate";
+        txt.NullText = "MM/dd/yyyy";
+        txt.EditFormat = EditFormat.Custom;
+        txt.EditFormatString = "MM/dd/yyyy";
+        txt.DisplayFormatInEditMode = true;
+
+
+    });
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "Activity";
+        column.Name = "Activity";
+        column.Caption = "Activity";
+        column.ColumnType = MVCxGridViewColumnType.TextBox;
+        column.Width = 180;
+        column.Settings.AllowSort = DefaultBoolean.False;
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+        column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+        column.ReadOnly = true;
+
+        var txt = column.PropertiesEdit as TextBoxProperties;
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+
+    });
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "Location";
+        column.Name = "Location";
+        column.Caption = "Location";
+        column.ColumnType = MVCxGridViewColumnType.TextBox;
+        column.Width = 180;
+        column.Settings.AllowSort = DefaultBoolean.False;
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+        column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+        column.ReadOnly = true;
+
+        var txt = column.PropertiesEdit as TextBoxProperties;
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+    });
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "Description";
+        column.Name = "Description";
+        column.Caption = "Description";
+
+
+        column.ColumnType = MVCxGridViewColumnType.TextBox;
+        column.Width = 300;
+        column.Settings.AllowSort = DefaultBoolean.False;
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+        column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+        column.ReadOnly = true;
+
+        var txt = column.PropertiesEdit as TextBoxProperties;
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+
+    });
+
+    settings.Settings.ShowFooter = true;
+
+    settings.AutoFilterCellEditorInitialize = (sender, e) =>
+    {
+        e.Editor.BackColor = System.Drawing.Color.White;
+    };
+
+    settings.Settings.ShowFooter = true;
+
+    settings.SettingsPager.Mode = GridViewPagerMode.ShowAllRecords;
+
+    settings.ClientSideEvents.BeginCallback = "gvSettlementExpenseActivityDetailOnBeginCallback";
+    settings.ClientSideEvents.EndCallback = "gvSettlementExpenseActivityDetailOnEndCallback";
+
+    settings.ClientSideEvents.BatchEditConfirmShowing = "function(s, e){ e.cancel = true; }";
+
+
+}).Bind(Model).GetHtml()

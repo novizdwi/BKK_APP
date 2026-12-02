@@ -1,0 +1,261 @@
+﻿<br /><br /> 
+@Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "formLayouBtn";
+    settings.EncodeHtml = false;
+ 
+    var groupBtn = settings.Items.AddGroupItem(groupBtnSettings =>
+    {
+
+   
+        groupBtnSettings.Caption = "";
+        groupBtnSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        groupBtnSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        groupBtnSettings.ColCount = 20;
+        groupBtnSettings.CellStyle.Paddings.Padding = 0;
+        groupBtnSettings.Items.Add(itemSettings =>
+        {
+            itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+            itemSettings.VerticalAlign = FormLayoutVerticalAlign.Top;
+            var btnSettings = (ButtonSettings)itemSettings.NestedExtensionSettings;
+            btnSettings.Name = "btnNew";
+            btnSettings.Text = "New";
+            btnSettings.Width = 20;
+            btnSettings.ClientSideEvents.Click = "OnClickBtnNew";
+
+            btnSettings.ImagePosition = ImagePosition.Left;
+            btnSettings.Images.Image.Url = "~/Content/Images/button/b_new.png";
+            //btnSettings.Images.Image.Height = 20;
+            //btnSettings.Styles.Style.ImageSpacing = 1;
+            btnSettings.Styles.Style.Paddings.Padding = 0; 
+
+        });
+
+
+
+        groupBtnSettings.Items.Add(itemSettings =>
+        {
+            itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+            itemSettings.VerticalAlign = FormLayoutVerticalAlign.Top;
+            itemSettings.Name = "grpBtnAdd";
+          
+           
+            var btnSettings = (ButtonSettings)itemSettings.NestedExtensionSettings;
+            btnSettings.Name = "btnAdd";
+            btnSettings.Text = "Save";
+            btnSettings.Width = 20; 
+            btnSettings.ClientSideEvents.Click = "OnClickBtnAdd";
+            
+            btnSettings.ImagePosition = ImagePosition.Left;
+            btnSettings.Images.Image.Url = "~/Content/Images/button/b_add.png"; 
+            //btnSettings.Images.Image.Height = 20;
+            //btnSettings.Styles.Style.ImageSpacing = 1;
+            btnSettings.Styles.Style.Paddings.Padding = 0;
+            
+
+             
+        });
+
+        groupBtnSettings.Items.Add(itemSettings =>
+        {
+            itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+            itemSettings.VerticalAlign = FormLayoutVerticalAlign.Top;
+            itemSettings.Name = "grpBtnUpdate";
+            
+            var btnSettings = (ButtonSettings)itemSettings.NestedExtensionSettings;
+            btnSettings.Name = "btnUpdate";
+            btnSettings.Text = "Save";
+            btnSettings.Width = 20;
+            btnSettings.ClientSideEvents.Click = "OnClickBtnUpdate";
+            
+            btnSettings.ImagePosition = ImagePosition.Left;
+            btnSettings.Images.Image.Url = "~/Content/Images/button/b_update.png";
+            //btnSettings.Images.Image.Height = 20;
+            //btnSettings.Styles.Style.ImageSpacing = 1;
+            btnSettings.Styles.Style.Paddings.Padding = 0; 
+        });
+
+
+      
+
+        groupBtnSettings.Items.Add(itemSettings =>
+        {
+            itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+            var btnSettings = (ButtonSettings)itemSettings.NestedExtensionSettings;
+            btnSettings.Name = "btnNavFirst";
+            btnSettings.Text = "First";// "|<<";
+            btnSettings.Width = 20;
+            btnSettings.ClientSideEvents.Click = "OnClickBtnNavFirst";
+
+            btnSettings.ImagePosition = ImagePosition.Left;
+            btnSettings.Images.Image.Url = "~/Content/Images/button/b_navfirst.png";
+            //btnSettings.Images.Image.Height = 20;
+            //btnSettings.Styles.Style.ImageSpacing = 1;
+            btnSettings.Styles.Style.Paddings.Padding = 0; 
+        });
+
+        groupBtnSettings.Items.Add(itemSettings =>
+        {
+            itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+            var btnSettings = (ButtonSettings)itemSettings.NestedExtensionSettings;
+            btnSettings.Name = "btnNavPrevious";
+            btnSettings.Text = "Prev";//"<<";
+            btnSettings.Width = 20;
+            btnSettings.ClientSideEvents.Click = "OnClickBtnNavPrevious";
+
+            btnSettings.ImagePosition = ImagePosition.Left;
+            btnSettings.Images.Image.Url = "~/Content/Images/button/b_navprev.png";
+            //btnSettings.Images.Image.Height = 20;
+            //btnSettings.Styles.Style.ImageSpacing = 1;
+            btnSettings.Styles.Style.Paddings.Padding = 0; 
+        });
+
+        groupBtnSettings.Items.Add(itemSettings =>
+        {
+            itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+            var btnSettings = (ButtonSettings)itemSettings.NestedExtensionSettings;
+            btnSettings.Name = "btnNavNext";
+            btnSettings.Text = "Next";//>>";
+            btnSettings.Width = 20;
+            btnSettings.ClientSideEvents.Click = "OnClickBtnNavNext";
+
+            btnSettings.ImagePosition = ImagePosition.Left;
+            btnSettings.Images.Image.Url = "~/Content/Images/button/b_navnext.png";
+            //btnSettings.Images.Image.Height = 20;
+            //btnSettings.Styles.Style.ImageSpacing = 1;
+            btnSettings.Styles.Style.Paddings.Padding = 0; 
+        });
+
+        groupBtnSettings.Items.Add(itemSettings =>
+        {
+            itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+            var btnSettings = (ButtonSettings)itemSettings.NestedExtensionSettings;
+            btnSettings.Name = "btnNavLast";
+            btnSettings.Text = "Last";// ">>|";
+            btnSettings.Width = 20;
+            btnSettings.ClientSideEvents.Click = "OnClickBtnNavLast";
+
+            btnSettings.ImagePosition = ImagePosition.Left;
+            btnSettings.Images.Image.Url = "~/Content/Images/button/b_navlast.png";
+            //btnSettings.Images.Image.Height = 20;
+            //btnSettings.Styles.Style.ImageSpacing = 1;
+            btnSettings.Styles.Style.Paddings.Padding = 0; 
+        });
+
+
+        groupBtnSettings.Items.Add(itemSettings =>
+        {
+            itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+            var btnSettings = (ButtonSettings)itemSettings.NestedExtensionSettings;
+            btnSettings.Name = "btnRefresh";
+            btnSettings.Text = "Refresh";
+            btnSettings.Width = 20;
+            btnSettings.ClientSideEvents.Click = "OnClickBtnRefresh";
+
+            btnSettings.ImagePosition = ImagePosition.Left;
+            btnSettings.Images.Image.Url = "~/Content/Images/button/b_refresh.png";
+            //btnSettings.Images.Image.Height = 20;
+            //btnSettings.Styles.Style.ImageSpacing = 1;
+            btnSettings.Styles.Style.Paddings.Padding = 0; 
+        });
+
+        groupBtnSettings.Items.Add(itemSettings =>
+        {
+            itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+            var btnSettings = (ButtonSettings)itemSettings.NestedExtensionSettings;
+            btnSettings.Name = "btnListFind";
+            btnSettings.Text = "Find";
+            btnSettings.Width = 20;
+            btnSettings.ClientSideEvents.Click = "OnClickBtnListFind";
+
+            btnSettings.ImagePosition = ImagePosition.Left;
+            btnSettings.Images.Image.Url = "~/Content/Images/button/b_find.png";
+            //btnSettings.Images.Image.Height = 20;
+            //btnSettings.Styles.Style.ImageSpacing = 1;
+            btnSettings.Styles.Style.Paddings.Padding = 0; 
+        });
+
+ 
+
+        groupBtnSettings.Items.Add(itemSettings =>
+        {
+            itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+            var btnSettings = (ButtonSettings)itemSettings.NestedExtensionSettings;
+            btnSettings.Name = "btnPrint";
+            btnSettings.Text = "Print";
+            btnSettings.Width = 100;
+            btnSettings.ClientSideEvents.Click = "OnClickBtnPrint";
+
+            btnSettings.ImagePosition = ImagePosition.Left;
+            btnSettings.Images.Image.Url = "~/Content/Images/button/b_print.png";
+            //btnSettings.Images.Image.Height = 20;
+            //btnSettings.Styles.Style.ImageSpacing = 1;
+            btnSettings.Styles.Style.Paddings.Padding = 0; 
+
+        });
+
+
+        groupBtnSettings.Items.Add(
+           itemSettings =>
+           {
+               //itemSettings.ShowCaption=DefaultBoolean.False;
+               itemSettings.Caption = "  ";
+           }
+           )
+           .SetNestedContent(() =>
+           {
+               ViewContext.Writer.Write("<div>");
+
+               Html.DevExpress().Menu(
+                   settings3 =>
+                   {
+                       settings3.Name = "btnMenuOther";
+                       settings3.Height = 25;
+                       settings3.ControlStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+                       settings3.ControlStyle.Border.BorderColor = System.Drawing.Color.FromName("#0F4D92");
+                       settings3.ControlStyle.Border.BorderWidth = 1;
+
+
+                       settings3.ClientSideEvents.ItemClick = "OnClickBtnMenuOther";
+                       settings3.Items.Add(item =>
+                       {
+                           item.Image.Url = "~/Content/Images/button/b_menuother.png";
+                           item.Text = "Other";
+
+                           
+                           item.Items.Add(itemOther =>
+                           {
+
+                               itemOther.Text = "Set Status";
+
+                               itemOther.Items.Add("Post", "btnMenuSetStatusPost");
+                               itemOther.Items.Add("Cancel", "btnMenuSetStatusCancel");
+                           });
+
+                           //item.Items.Add(itemOther =>
+                           //{
+
+                           //    itemOther.Text = "Copy To";
+
+                           //    itemOther.Items.Add("Settlement - Expense", "btnMenuCopyToSettlementExpense"); 
+                           //});
+
+                           item.Items.Add("View JE", "btnMenuViewJe");
+                          
+
+
+                       });
+
+                   }).Render();
+
+
+               ViewContext.Writer.Write("</div>");
+           });  
+
+      
+
+
+    });
+
+
+}).GetHtml()

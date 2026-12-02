@@ -1,0 +1,333 @@
+﻿
+
+@if (false)
+{
+    <script src="~/Scripts/ASPxScriptIntelliSense.js" type="text/javascript"></script>}
+
+@model Models.Report.ApprovalDecision.ApprovalDecisionModel
+
+
+@{
+    ViewBag.Title = "Approval Decision";
+}
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        OnClickBtnFind();
+    }
+    );
+
+</script>
+
+<script type="text/javascript">
+
+
+    $.ajaxSetup({
+        cache: false
+    });
+
+    function OnBegin() {
+        loadingPanel.Show();
+    }
+
+    var msgCount = 0;
+    function OnSuccess() {
+
+        $("#MessageText").html('<p>' + '(' + (++msgCount) + ') ' + 'Action success</p>' + $("#MessageText").html());
+
+    }
+
+
+    function OnSuccessMsgBox() {
+
+        $("#MessageText").html('<p>' + '(' + (++msgCount) + ') ' + 'Action success</p>' + $("#MessageText").html());
+        loadingPanel.Hide();
+
+        popupSuccess.Show();
+        setTimeout(function () { popupSuccess.Hide(); }, 1000);
+
+    }
+
+    function OnFailure(jqXhr, textStatus, errorThrown) {
+
+        if (jqXhr.responseText.substring(0, 12) == "[VALIDATION]") {
+            $("#MessageText").html('<p>' + '(' + (++msgCount) + ') ' + jqXhr.responseText + '</p>' + $("#MessageText").html());
+
+            loadingPanel.Hide()
+            alert(jqXhr.responseText);
+        }
+        else {
+            // untuk error yg tidak ter capture di validation
+            var doc = jqXhr.responseText.match(/.*<title>([\s\S]*)<\/title>.*/);
+            $("#MessageText").html('<p>' + '(' + (++msgCount) + ') ' + doc[1] + '</p>' + $("#MessageText").html());
+
+            loadingPanel.Hide();
+            alert(doc[1]);
+        }
+
+    }
+
+    function OnComplete() {
+        loadingPanel.Hide();
+    }
+
+    function BeforeSave() {
+
+        if (!($("#formDetail").valid())) {
+            var validator = $("#formDetail").validate();
+            var errors = validator.numberOfInvalids();
+            if (errors) {
+                // alert( validator.errorList[0].message);
+                validator.errorList[0].element.focus();
+
+            }
+            return false;
+        }
+
+        return true;
+
+    }
+
+    function RefreshAfterSuccess(response) {
+
+
+        $("#contentForm").html(response);
+
+        $.validator.unobtrusive.parse("#formDetail");
+
+        MVCxClientUtils.FinalizeCallback();
+
+    }
+
+
+
+</script>
+
+<script type="text/javascript">
+
+     function OnClickBtnFind(s, e) {
+
+         var dateFrom = null;
+         if (DateFrom.GetDate() != null) {
+             dateFrom = DateFrom.GetDate().ToIduyyyymmdd()
+         }
+
+         var dateTo = null;
+         if (DateTo.GetDate() != null) {
+             dateTo = DateTo.GetDate().ToIduyyyymmdd()
+         }
+
+
+         $.ajax({
+             type: "POST",
+             url: "@Url.Action("Find", "ApprovalDecision")",
+             data: { DateFrom: dateFrom, DateTo: dateTo, Originator: Originator.GetValue() },
+             beforeSend: function () {
+                 OnBegin();
+             },
+
+             success: function (response) {
+                 $("#DivApprovalDecisionApprovalDetail").html(response);
+
+                 $.validator.unobtrusive.parse("#formDetail");
+
+                 MVCxClientUtils.FinalizeCallback();
+                 OnSuccess();
+             },
+
+             error: function (jqXhr, textStatus, errorThrown) {
+                 OnFailure(jqXhr, textStatus, errorThrown)
+             },
+
+             complete: function () {
+                 OnComplete()
+             }
+          });
+     }
+
+     function getFormData() {
+         var formData = $('#formDetail').serializeObject();
+         var DetailApprovals_ = GetGvDetails('gvApprovalDecisionApprovalDetail');
+
+         $.extend(formData, {
+             DetailApprovals_: DetailApprovals_
+         });
+
+         //ini permuntaan khusus bayu buana : karena tidak mungkin ada reject
+         //jadi combobox decision nya kita hide saja
+         //di buat check box saja
+
+         var dataSelected = gvApprovalDecisionApprovalDetail.GetSelectedKeysOnPage();
+         $.extend(formData, { DocumentTicks_: dataSelected });
+
+         return formData;
+     }
+
+    function OnClickBtnUpdate(s, e) {
+
+        var dataSelected = gvApprovalDecisionApprovalDetail.GetSelectedKeysOnPage();
+        if (dataSelected.length !=0) {
+         var formData = getFormData();
+         var act = "Approve";
+         $.ajax({
+             type: "POST",
+             url: "@Url.Action("Update", "ApprovalDecision")",
+             data: { model:formData,action:act },
+             beforeSend: function () {
+                 OnBegin();
+             },
+
+             success: function (response) {
+                 RefreshAfterSuccess(response);
+                 OnSuccess();
+                 OnClickBtnFind(s, e);
+             },
+
+             error: function (jqXhr, textStatus, errorThrown) {
+                 OnFailure(jqXhr, textStatus, errorThrown)
+             },
+
+             complete: function () {
+                 OnComplete();
+             }
+          });
+        }
+    }
+
+    function OnClickBtnReject(s, e) {
+
+        var dataSelected = gvApprovalDecisionApprovalDetail.GetSelectedKeysOnPage();
+        var countSelected = dataSelected.length;
+        var gv = gvApprovalDecisionApprovalDetail;
+        var rowCount = gv.GetVisibleRowsOnPage();
+        for (let i = 0; i < countSelected; i++) {
+            for (let j = 0; j < rowCount; j++) {
+                var rowValues = gv.batchEditHelper.GetRowValues(j);
+                var keyVal = gv.GetRowKey(j);
+                if (keyVal === dataSelected[i]) {
+                    var cellValue = rowValues[(gvApprovalDecisionApprovalDetail.GetColumnByField("Remarks").index)].value;
+                    if (cellValue == null) {
+                        alert("Reasons required!");
+                        return;
+                    }
+                }
+            }
+        }
+
+        if (dataSelected.length != 0) {
+            if (confirm('Reject transaction?')) {
+            var formData = getFormData();
+            var act = "Reject";
+             $.ajax({
+                 type: "POST",
+                 url: "@Url.Action("Update", "ApprovalDecision")",
+                 data: { model: formData, action: act },
+                 beforeSend: function () {
+                     OnBegin();
+                 },
+
+                 success: function (response) {
+                     RefreshAfterSuccess(response);
+                     OnSuccess();
+                     OnClickBtnFind(s, e);
+                 },
+
+                 error: function (jqXhr, textStatus, errorThrown) {
+                     OnFailure(jqXhr, textStatus, errorThrown)
+                 },
+
+                 complete: function () {
+                     OnComplete();
+                 }
+              });
+        }
+        }
+
+
+     }
+
+     function OnClickBtnReset(s, e) {
+         $.ajax({
+             type: "POST",
+             url: "@Url.Action("DetailPartial", "ApprovalDecision")",
+            beforeSend: function () {
+                OnBegin();
+            },
+
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                OnSuccess();
+            },
+
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+
+            complete: function () {
+                OnComplete()
+            }
+          });
+     }
+
+    function gvApprovalDecisionApprovalDetail_BeginCallback(s,e) {
+        var dateFrom = null;
+        if (DateFrom.GetDate() != null) {
+            dateFrom = DateFrom.GetDate().ToIduyyyymmdd()
+        }
+
+        var dateTo = null;
+        if (DateTo.GetDate() != null) {
+            dateTo = DateTo.GetDate().ToIduyyyymmdd()
+        }
+
+        e.customArgs['hidden_DateFrom'] = dateFrom;
+        e.customArgs['hidden_DateTo'] = dateTo;
+        e.customArgs['hidden_Originator'] = Originator.GetValue();
+    }
+
+
+</script>
+
+
+@Html.Partial("Partial/ApprovalDecision_Form_Btn_Partial")
+
+
+@using (Ajax.BeginForm("mantap", "ApprovalDecision", null,
+new AjaxOptions
+{
+    HttpMethod = "POST",
+    OnBegin = "OnBegin",
+    OnSuccess = "OnSuccessMsgBox",
+    OnFailure = "OnFailure",
+    OnComplete = "OnComplete",
+    UpdateTargetId = "contentForm",
+    InsertionMode = InsertionMode.Replace,
+
+},
+new
+{
+    id = "formDetail",
+    @class = "edit_form",
+    style = "height: 200px; width: 100%;",
+    autocomplete = "off"
+}))
+{
+    <div id="contentForm">
+        @Html.Partial("Partial/ApprovalDecision_Form_Partial")
+    </div>
+}
+
+
+@Html.DevExpress().LoadingPanel(
+    settings =>
+    {
+        settings.Name = "loadingPanel";
+        settings.Modal = true;
+        settings.ContainerElementID = "contentForm";
+        settings.Styles.LoadingDiv.BackColor = System.Drawing.Color.White;
+    }).GetHtml()
+
+
+

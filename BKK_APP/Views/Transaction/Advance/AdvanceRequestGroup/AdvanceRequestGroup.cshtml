@@ -1,0 +1,1015 @@
+﻿@*@{ Layout = "~/Views/Shared/_test2Layout.cshtml"; }*@
+
+
+@using Models._Cfl;
+@if (false)
+{
+    <script src="~/Scripts/ASPxScriptIntelliSense.js" type="text/javascript"></script>
+    <script src="~/Scripts/jquery-2.2.0.intellisense.js"></script>
+    <script src="~/Scripts/Test/DXR.js"></script>
+
+}
+
+
+
+@model Models.Transaction.AdvanceRequestGroup.AdvanceRequestGroupModel
+
+
+@{
+    ViewBag.Title = "Advance Request Group";
+}
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        SetBtnStatus();
+
+    }
+    );
+
+</script>
+
+<script type="text/javascript">
+
+
+    $.ajaxSetup({
+        cache: false
+    });
+
+    function OnBegin() {
+        loadingPanel.Show();
+    }
+
+    function SetBtnStatus() {
+
+
+        var grpBtnAdd = formLayouBtn.GetItemByName('grpBtnAdd');
+        var btnAdd = ASPxClientButton.Cast('btnAdd');
+        var grpBtnUpdate = formLayouBtn.GetItemByName('grpBtnUpdate');
+        var btnUpdate = ASPxClientButton.Cast('btnUpdate');
+
+
+        var btnRefresh = ASPxClientButton.Cast('btnRefresh');
+
+        var btnPrint = ASPxClientButton.Cast('btnPrint');
+
+
+        var btnMenuOther = ASPxClientMenu.Cast('btnMenuOther');
+
+        var formMode = '';
+        if ((Id.GetValue() == '') || Id.GetValue() == '0') {
+            formMode = 'new';
+        } else {
+            formMode = 'edit';
+        }
+
+        var Status = ASPxClientComboBox.Cast('Status');
+
+        if (Status.GetValue() != 'Draft') {
+            btnMenuOther.GetItemByName("btnMenuViewJe").SetEnabled(true);
+
+            btnMenuOther.GetItemByName("btnMenuCopyToExpenseGroup").SetEnabled(true);
+        } else {
+            btnMenuOther.GetItemByName("btnMenuViewJe").SetEnabled(false);
+
+            btnMenuOther.GetItemByName("btnMenuCopyToExpenseGroup").SetEnabled(false);
+        }
+
+        switch (formMode) {
+            case 'new':
+
+                grpBtnAdd.SetVisible(true);
+                grpBtnUpdate.SetVisible(false);
+
+                btnAdd.SetEnabled(true);
+                btnUpdate.SetEnabled(false);
+                btnRefresh.SetEnabled(false);
+                btnPrint.SetEnabled(false);
+
+                btnMenuOther.GetItemByName("btnMenuSetStatusPost").SetEnabled(false);
+                btnMenuOther.GetItemByName("btnMenuSetStatusCancel").SetEnabled(false);
+
+                break;
+            case 'edit':
+
+                grpBtnAdd.SetVisible(false);
+                grpBtnUpdate.SetVisible(true);
+
+
+                btnAdd.SetEnabled(false);
+                btnRefresh.SetEnabled(true);
+                btnPrint.SetEnabled(true);
+
+                var Status = ASPxClientComboBox.Cast('Status');
+
+                switch (Status.GetValue()) {
+                    case 'Draft':
+                        btnUpdate.SetEnabled(true);
+                        btnMenuOther.GetItemByName("btnMenuSetStatusPost").SetEnabled(true);
+                        btnMenuOther.GetItemByName("btnMenuSetStatusCancel").SetEnabled(true);
+                        break;
+                    case 'Posted':
+                        btnUpdate.SetEnabled(false);
+                        btnMenuOther.GetItemByName("btnMenuSetStatusPost").SetEnabled(false);
+                        btnMenuOther.GetItemByName("btnMenuSetStatusCancel").SetEnabled(true);
+                        break;
+                    case 'Cancel':
+                        btnUpdate.SetEnabled(false);
+                        btnMenuOther.GetItemByName("btnMenuSetStatusPost").SetEnabled(false);
+                        btnMenuOther.GetItemByName("btnMenuSetStatusCancel").SetEnabled(false);
+                        break;
+
+
+                    default:
+                        break;
+                }
+
+
+                break;
+            default:
+
+                break;
+        }
+
+
+
+    }
+
+    var msgCount = 0;
+    function OnSuccess() {
+
+        $("#MessageText").html('<p>' + '(' + (++msgCount) + ') ' + 'Action success</p>' + $("#MessageText").html());
+
+    }
+
+
+    function OnSuccessMsgBox() {
+
+        loadingPanel.Hide();
+
+        $("#MessageText").html('<p>' + '(' + (++msgCount) + ') ' + 'Action success</p>' + $("#MessageText").html());
+
+
+        popupSuccess.Show();
+        setTimeout(function () { popupSuccess.Hide(); }, 1000);
+
+    }
+
+    function OnFailure(jqXhr, textStatus, errorThrown) {
+
+        if (jqXhr.responseText.substring(0, 12) == "[VALIDATION]") {
+            $("#MessageText").html('<p>' + '(' + (++msgCount) + ') ' + jqXhr.responseText + '</p>' + $("#MessageText").html());
+
+            loadingPanel.Hide()
+            alert(jqXhr.responseText);
+        }
+        else {
+            // untuk error yg tidak ter capture di validation
+            var doc = jqXhr.responseText.match(/.*<title>([\s\S]*)<\/title>.*/);
+            $("#MessageText").html('<p>' + '(' + (++msgCount) + ') ' + doc[1] + '</p>' + $("#MessageText").html());
+
+            loadingPanel.Hide();
+            alert(doc[1]);
+        }
+
+    }
+
+    function OnComplete() {
+        loadingPanel.Hide();
+
+
+    }
+
+    function BeforeSave() {
+
+
+        if (!($("#formDetail").valid())) {
+            var validator = $("#formDetail").validate();
+            var errors = validator.numberOfInvalids();
+            if (errors) {
+                // alert( validator.errorList[0].message);
+                validator.errorList[0].element.focus();
+
+            }
+            return false;
+        }
+
+        return true;
+    }
+
+    function RefreshAfterSuccess(response) {
+
+        $("#contentForm").html(response);
+        $.validator.unobtrusive.parse("#formDetail");
+        MVCxClientUtils.FinalizeCallback();
+        SetBtnStatus();
+
+        //var tab = ASPxClientTabControl.Cast("TabDetail");
+        //var tabPageCount = tab.GetTabCount();
+        //for (var i = 0; i < tabPageCount; i++) {
+        //    tab.SetActiveTabIndex(i);
+        //}
+    }
+
+    function OnClickBtnNew(s, e) {
+
+        $.ajax({
+            type: "POST",
+            url: "@Url.Action("DetailPartial", "AdvanceRequestGroup")",
+            beforeSend: function () {
+                OnBegin();
+            },
+
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                OnSuccess();
+            },
+
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+
+            complete: function () {
+                OnComplete()
+            }
+        });
+
+    }
+
+    function getFormData() {
+        var DetailRequests_ = GetGvDetails('gvAdvanceRequestGroupRequestDetail');
+        var formData = $('#formDetail').serializeObject();
+        $.extend(formData, { DetailRequests_: DetailRequests_ });
+        return formData;
+    }
+
+    function OnClickBtnAdd(s, e) {
+        if (BeforeSave() == false) {
+            return;
+        }
+
+
+        var formData = $('#formDetail').serializeObject();
+
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("Add", "AdvanceRequestGroup")',
+                data: formData,
+                beforeSend: function () {
+                    OnBegin();
+                },
+                success: function (response) {
+                    RefreshAfterSuccess(response);
+                    OnSuccessMsgBox();
+                },
+                error: function (jqXhr, textStatus, errorThrown) {
+                    OnFailure(jqXhr, textStatus, errorThrown)
+                },
+                complete: function () {
+                    OnComplete();
+                }
+            });
+
+
+    }
+
+    function OnClickBtnUpdate(s, e) {
+        if (BeforeSave() == false) {
+            return;
+        }
+
+        var formData = getFormData();
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("Update", "AdvanceRequestGroup")',
+            data: formData,
+            beforeSend: function () {
+                OnBegin();
+            },
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                OnSuccessMsgBox();
+
+            },
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+            complete: function () {
+                OnComplete()
+
+            }
+        });
+    }
+
+
+
+
+    function OnClickBtnNavFirst(s, e) {
+        $.ajax({
+            type: "POST",
+            url: "@Url.Action("NavFirst", "AdvanceRequestGroup")",
+            beforeSend: function () {
+                OnBegin();
+            },
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                OnSuccess();
+            },
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+            complete: function () {
+                OnComplete()
+            }
+        });
+    }
+
+    function OnClickBtnNavPrevious(s, e) {
+        key = Id.GetValue();
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("NavPrevious", "AdvanceRequestGroup")',
+            data: { Id: key },
+            beforeSend: function () {
+                OnBegin();
+            },
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                OnSuccess();
+            },
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+            complete: function () {
+                OnComplete()
+            }
+        });
+    }
+
+    function OnClickBtnNavNext(s, e) {
+        key = Id.GetValue();
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("NavNext", "AdvanceRequestGroup")',
+            data: { Id: key },
+            beforeSend: function () {
+                OnBegin();
+            },
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                OnSuccess();
+            },
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+            complete: function () {
+                OnComplete()
+            }
+        });
+    }
+
+
+
+    function OnClickBtnNavLast(s, e) {
+        $.ajax({
+            type: "POST",
+            url: "@Url.Action("NavLast", "AdvanceRequestGroup")",
+            beforeSend: function () {
+                OnBegin();
+            },
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                OnSuccess();
+
+            },
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+            complete: function () {
+                OnComplete()
+            }
+        });
+    }
+
+
+    function OnClickBtnRefresh(s, e) {
+        key = Id.GetValue();
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("DetailPartial", "AdvanceRequestGroup")',
+            data: { Id: key },
+            beforeSend: function () {
+                OnBegin();
+            },
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                OnSuccess();
+
+            },
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+            complete: function () {
+                OnComplete()
+            }
+        });
+    }
+
+
+    function OnClickBtnListFind(s, e) {
+        var popup = ASPxClientPopupControl.Cast("popupList");
+
+        var gv = ASPxClientGridView.Cast('gvAdvanceRequestGroupList');
+        if (gv == null) {
+            popup.Show();
+        } else {
+            popup.SetContentHtml("");
+            popup.PerformCallback();
+            popup.Show();
+        }
+    }
+
+    function OnClickBtnPrint(s, e) {
+        popupPrint.ShowAtPos(250, 100);
+    }
+
+    function OnClickBtnMenuOther(s, e) {
+
+        switch (e.item.name) {
+
+            case 'btnMenuSetStatusPost':
+                if (confirm('Post transaction?')) {
+                    key = Id.GetValue();
+
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("Post", "AdvanceRequestGroup")',
+                        data: { Id: key },
+                        beforeSend: function () {
+                            OnBegin();
+                        },
+                        success: function (response) {
+                            RefreshAfterSuccess(response);
+                            OnSuccessMsgBox();
+
+                        },
+                        error: function (jqXhr, textStatus, errorThrown) {
+                            OnFailure(jqXhr, textStatus, errorThrown)
+                        },
+                        complete: function () {
+                            OnComplete()
+                        }
+                    });
+                }
+                break;
+
+            case 'btnMenuSetStatusCancel':
+                if (confirm('Cancel transaction?')) {
+                    key = Id.GetValue();
+
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("Cancel", "AdvanceRequestGroup")',
+                        data: { Id: key },
+                        beforeSend: function () {
+                            OnBegin();
+                        },
+                        success: function (response) {
+                            RefreshAfterSuccess(response);
+                            OnSuccessMsgBox();
+
+                        },
+                        error: function (jqXhr, textStatus, errorThrown) {
+                            OnFailure(jqXhr, textStatus, errorThrown)
+                        },
+                        complete: function () {
+                            OnComplete()
+                        }
+                    });
+                }
+
+                break;
+
+            case 'btnMenuCopyToExpenseGroup':
+
+                if (confirm('Copy to "Expense Group" ?')) {
+                    key = Id.GetValue();
+
+                    var guid = CreateGuid();
+                    window.open('', guid);
+                    SubmitForm(guid, '@Url.Action("Detail", "AdvanceExpenseGroup")', 'post', {
+                        Id: 0,
+                        CopyFromForm: "AdvanceRequestGroup",
+                        CopyFromId: key
+                    });
+
+                }
+
+                break;
+
+            case 'btnMenuViewJe':
+                if (pcViewJe.cpId == null) {
+                    pcViewJe.Show();
+                } else {
+                    if (pcViewJe.cpId != Id.GetValue()) {
+                        pcViewJe.SetContentHtml("");
+                        pcViewJe.PerformCallback();
+                        pcViewJe.Show();
+                    } else {
+                        pcViewJe.Show();
+                    }
+                }
+
+                break;
+
+
+            default:
+
+                break;
+        }
+    }
+
+
+
+    function OnClickChoose(s, e, key) {
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("DetailPartial", "AdvanceRequestGroup")',
+            data: { Id: key },
+            beforeSend: function () {
+                OnBegin();
+            },
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                OnSuccess();
+                popupList.Hide();
+            },
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+            complete: function () {
+                OnComplete()
+            }
+        });
+    }
+
+
+
+
+</script>
+
+@*
+    ----------------------------------
+    Request
+    ----------------------------------
+*@
+<script type="text/javascript">
+
+    function gvAdvanceRequestGroupRequestDetailOnCustomButtonClick(s, e) {
+        if (e.buttonID == "deleteButton") {
+
+            s.batchEditApi.StartEdit(e.visibleIndex);
+            var rowValues = s.batchEditHelper.GetRowValues(e.visibleIndex);
+            AdvanceRequestGroupRequestDetailCalculateSummary(s, rowValues, e.visibleIndex, true);
+            s.DeleteRow(e.visibleIndex);
+            s.GetBatchEditHelper().CanUpdate();
+        }
+    }
+
+    function gvAdvanceRequestGroupRequestDetailOnBeginCallback(s, e) {
+        e.customArgs['cbId'] = Id.GetValue();
+    }
+
+    function gvAdvanceRequestGroupRequestDetailOnEndCallback(s, e) {
+
+
+    }
+
+    function gvAdvanceRequestGroupRequestDetailOnBatchEditStartEditing(s, e) {
+
+    }
+
+    function gvAdvanceRequestGroupRequestDetailOnBatchEditEndEditing(s, e) {
+
+        AdvanceRequestGroupRequestDetailCalculateSummary(s, e.rowValues, e.visibleIndex, false);
+    }
+
+
+    function gvAdvanceRequestGroupRequestDetailOnBatchEditRowValidating(s, e) {
+
+
+    }
+
+    function AdvanceRequestGroupRequestDetailCalculateSummary(grid, rowValues, visibleIndex, isDeleting) {
+
+        //BaseAmountTc
+        var originalValue_BaseAmountTc = grid.batchEditApi.GetCellValue(visibleIndex, "BaseAmountTc");
+
+        var newValue_BaseAmountTc = rowValues[(grid.GetColumnByField("BaseAmountTc").index)].value;
+        var dif_BaseAmountTc = isDeleting ? -newValue_BaseAmountTc : newValue_BaseAmountTc - originalValue_BaseAmountTc;
+
+        gvAdvanceRequestGroupRequestDetailLabelBaseAmountTcSum.cpValue = (parseFloat(gvAdvanceRequestGroupRequestDetailLabelBaseAmountTcSum.cpValue) + dif_BaseAmountTc).toFixed(2);
+        gvAdvanceRequestGroupRequestDetailLabelBaseAmountTcSum.SetValue(gvAdvanceRequestGroupRequestDetailLabelBaseAmountTcSum.cpValue.replace(/(\d)(?=(\d{3})+\.)/g, '$1,'));
+
+        //OutstandingTc
+        var originalValue_OutstandingTc = grid.batchEditApi.GetCellValue(visibleIndex, "OutstandingTc");
+
+        var newValue_OutstandingTc = rowValues[(grid.GetColumnByField("OutstandingTc").index)].value;
+        var dif_OutstandingTc = isDeleting ? -newValue_OutstandingTc : newValue_OutstandingTc - originalValue_OutstandingTc;
+
+        gvAdvanceRequestGroupRequestDetailLabelOutstandingTcSum.cpValue = (parseFloat(gvAdvanceRequestGroupRequestDetailLabelOutstandingTcSum.cpValue) + dif_OutstandingTc).toFixed(2);
+        gvAdvanceRequestGroupRequestDetailLabelOutstandingTcSum.SetValue(gvAdvanceRequestGroupRequestDetailLabelOutstandingTcSum.cpValue.replace(/(\d)(?=(\d{3})+\.)/g, '$1,'));
+
+        //AmountTc
+        var originalValue_AmountTc = grid.batchEditApi.GetCellValue(visibleIndex, "AmountTc");
+
+        var newValue_AmountTc = rowValues[(grid.GetColumnByField("AmountTc").index)].value;
+        var dif_AmountTc = isDeleting ? -newValue_AmountTc : newValue_AmountTc - originalValue_AmountTc;
+
+        gvAdvanceRequestGroupRequestDetailLabelAmountTcSum.cpValue = (parseFloat(gvAdvanceRequestGroupRequestDetailLabelAmountTcSum.cpValue) + dif_AmountTc).toFixed(2);
+        gvAdvanceRequestGroupRequestDetailLabelAmountTcSum.SetValue(gvAdvanceRequestGroupRequestDetailLabelAmountTcSum.cpValue.replace(/(\d)(?=(\d{3})+\.)/g, '$1,'));
+
+
+    }
+
+
+    function BtnCopyCashBalanceOnClick(s, e) {
+        var tfAmount = (TransferAmountTc.GetValue() != null) ? parseFloat(TransferAmountTc.GetValue()) : 0;
+        CashAmountTc.SetValue(parseFloat(gvAdvanceRequestGroupExpenseDetailLabelAmountTcSum.cpValue) - tfAmount);
+    }
+
+    function BtnCopyBankBalanceOnClick(s, e) {
+        //var cashAmount = (CashAmountTc.GetValue() != null) ? parseFloat(CashAmountTc.GetValue()) : 0;
+        //TransferAmountTc.SetValue(parseFloat(gvAdvanceRequestGroupExpenseDetailLabelAmountTcSum.cpValue) - cashAmount);
+        TransferAmountTc.SetValue(parseFloat(gvAdvanceRequestGroupExpenseDetailLabelAmountTcSum.cpValue));
+    }
+
+    function ShowDetailStatus(ApprId, Status) {
+        APPRID = ApprId;
+        APPRSTATUS = Status;
+
+        var popup = ASPxClientPopupControl.Cast("popupDetailStatus");
+
+        var gv = ASPxClientGridView.Cast('gvDetailStatusList');
+        if (gv == null) {
+            popup.Show();
+        } else {
+            popup.SetContentHtml("");
+            popup.PerformCallback();
+            popup.Show();
+        }
+
+    }
+
+    function btnAddRequestOnClick(s, e) {
+        var popup = ASPxClientPopupControl.Cast("cflAdvanceRequestPopupListAdvanceRequestGroup");
+
+        popup.SetContentHtml("");
+        popup.PerformCallback();
+        popup.Show();
+    }
+
+</script>
+
+
+@Html.Partial("Partial/AdvanceRequestGroup_Form_Btn_Partial")
+
+
+@using (Ajax.BeginForm("mantap", "AdvanceRequestGroup", null,
+new AjaxOptions
+{
+    HttpMethod = "POST",
+    OnBegin = "OnBegin",
+    OnSuccess = "OnSuccessMsgBox",
+    OnFailure = "OnFailure",
+    OnComplete = "OnComplete",
+    UpdateTargetId = "contentForm",
+    InsertionMode = InsertionMode.Replace,
+
+},
+new
+{
+    id = "formDetail",
+    @class = "edit_form",
+    style = "height: 200px; width: 100%;",
+    autocomplete = "off"
+}))
+{
+    <div id="contentForm">
+        @Html.Partial("Partial/AdvanceRequestGroup_Form_Partial")
+    </div>
+}
+
+
+@Html.DevExpress().LoadingPanel(
+    settings =>
+    {
+        settings.Name = "loadingPanel";
+        settings.Modal = true;
+        settings.ContainerElementID = "contentForm";
+        settings.Styles.LoadingDiv.BackColor = System.Drawing.Color.White;
+    }).GetHtml()
+
+
+@Html.Partial("Partial/AdvanceRequestGroup_Panel_List_Partial")
+
+@*
+    -------------------------------------------------
+    Print
+    -------------------------------------------------
+*@
+
+@Html.Partial("~/Views/_CrystalReport/Layout/Print_Panel_Partial.cshtml")
+
+
+@*-------------------------------------------------
+    ViewJe
+    -------------------------------------------------*@
+
+@Html.Partial("~/Views/_ViewJe/_ViewJe/Partial/_ViewJePanel.cshtml")
+
+
+
+@*
+    -----------------------------------------------------------------------------
+    gvCflCoaCashList
+    -----------------------------------------------------------------------------
+*@
+
+@{
+    var cflCoaCash_ParamModel = new CflCoa_ParamModel();
+    cflCoaCash_ParamModel.Name = "Cash";
+    cflCoaCash_ParamModel.Type = "AdvanceRequestGroup";
+    cflCoaCash_ParamModel.Header = "(Cash)";
+    cflCoaCash_ParamModel.SqlWhere = "AND OACT___.Postable='Y' AND OACT___.FormatCode LIKE '1010101%' ";
+    cflCoaCash_ParamModel.IsMulti = "N";
+}
+
+
+
+<script type="text/javascript">
+
+    function BtnCflCoaCashPopupListOnClick(s, e) {
+        if (e.buttonIndex == 0) {
+            cflCoaPopupListCash.Show();
+        } else if (e.buttonIndex == 1) {//clear
+            CashCoaCode.SetValue(null);
+            CashCoaName.SetValue(null);
+            IsCashRelevantCashFlow.SetValue(null);
+        }
+    }
+
+    function refreshCoaCashRelevant(s, e) {
+        var grpCashCFWId = formLayoutTabCash.GetItemByName('grpCashCFWId');
+        if (IsCashRelevantCashFlow.GetValue() == "Y") {
+            grpCashCFWId.SetVisible(true);
+        } else {
+            grpCashCFWId.SetVisible(false);
+        }
+    }
+
+    function refreshCoaTransferRelevant(s, e) {
+        var grpTransferCFWId = formLayoutTabTransfer.GetItemByName('grpTransferCFWId');
+        if (IsTransferRelevantCashFlow.GetValue() == "Y") {
+            grpTransferCFWId.SetVisible(true);
+        } else {
+            grpTransferCFWId.SetVisible(false);
+        }
+    }
+
+    function BtnClearCashCFWOnClick(s, e) {
+        CashCFWId.SetValue(null);
+    }
+
+    function BtnClearTransferCFWOnClick(s, e) {
+        TransferCFWId.SetValue(null);
+    }
+
+    function OnClickChoose_CflCoaCash(s, e, data) {
+        var CoaCode = ASPxClientTextBox.Cast("CashCoaCode");
+        CoaCode.SetValue(data.OACT___.ActId);
+        var CoaName = ASPxClientTextBox.Cast("CashCoaName");
+        CoaName.SetValue(data.OACT___.AcctName);
+        var IsCashRelevantCashFlow = ASPxClientCheckBox.Cast("IsCashRelevantCashFlow");
+        IsCashRelevantCashFlow.SetValue(data.OACT___.CfwRlvnt);
+        //var CashCFWId = ASPxClientTextBox.Cast("CashCFWId");
+        //CashCFWId.SetValue(data.OADM___.CfwInDflt);
+        refreshCoaCashRelevant();
+        cflCoaPopupListCash.Hide();
+
+    }
+
+
+</script>
+@Html.Partial("~/Views/_Cfl/_CflCoa/Partial/_CflCoa_Panel_List_Partial.cshtml", cflCoaCash_ParamModel)
+
+
+
+
+@*
+    -----------------------------------------------------------------------------
+    gvCflCoaTransferList
+    -----------------------------------------------------------------------------
+*@
+
+@{
+    var cflCoaTransfer_ParamModel = new CflCoa_ParamModel();
+    cflCoaTransfer_ParamModel.Name = "Transfer";
+    cflCoaTransfer_ParamModel.Type = "AdvanceRequestGroup";
+    cflCoaTransfer_ParamModel.Header = "(Transfer)";
+    cflCoaTransfer_ParamModel.SqlWhere = "AND OACT___.Postable='Y' AND OACT___.FormatCode LIKE '1010103%' ";
+    cflCoaTransfer_ParamModel.IsMulti = "N";
+}
+
+
+
+<script type="text/javascript">
+
+    function BtnCflCoaTransferPopupListOnClick(s, e) {
+        if (e.buttonIndex == 0) {
+            cflCoaPopupListTransfer.Show();
+        } else if (e.buttonIndex == 1) {//clear
+            TransferCoaCode.SetValue(null);
+            TransferCoaName.SetValue(null);
+            IsTransferRelevantCashFlow.SetValue(null);
+        }
+
+    }
+
+    function OnClickChoose_CflCoaTransfer(s, e, data) {
+        var CoaCode = ASPxClientTextBox.Cast("TransferCoaCode");
+        CoaCode.SetValue(data.OACT___.ActId);
+        var CoaName = ASPxClientTextBox.Cast("TransferCoaName");
+        CoaName.SetValue(data.OACT___.AcctName);
+        var IsTransferRelevantCashFlow = ASPxClientTextBox.Cast("IsTransferRelevantCashFlow");
+        IsTransferRelevantCashFlow.SetValue(data.OACT___.CfwRlvnt)
+        //var TransferCFWId = ASPxClientTextBox.Cast("TransferCFWId");
+        //TransferCFWId.SetValue(data.OADM___.CfwInDflt);
+        refreshCoaTransferRelevant();
+        cflCoaPopupListTransfer.Hide();
+
+    }
+
+
+</script>
+@Html.Partial("~/Views/_Cfl/_CflCoa/Partial/_CflCoa_Panel_List_Partial.cshtml", cflCoaTransfer_ParamModel)
+
+
+@*
+    ----------------------------------------
+    CflAdvanceRequest
+    ----------------------------------------
+*@
+
+@{
+    var cflAdvanceRequestAdvanceRequest_ParamModel = new CflAdvanceRequest_ParamModel();
+    cflAdvanceRequestAdvanceRequest_ParamModel.Name = "AdvanceRequest";
+    cflAdvanceRequestAdvanceRequest_ParamModel.Type = "AdvanceRequestGroup";
+    cflAdvanceRequestAdvanceRequest_ParamModel.Header = "";
+    cflAdvanceRequestAdvanceRequest_ParamModel.SqlWhere = " ";
+    cflAdvanceRequestAdvanceRequest_ParamModel.IsMulti = "N";
+}
+
+
+
+<script type="text/javascript">
+
+
+    function OnClickChoose_CflAdvanceRequestAdvanceRequest(s, e, data) {
+        var copyFromId = data.Tx_AdvanceRequest___.Id;
+
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("DetailPartial", "AdvanceRequestGroup")',
+            data: { Id: 0, CopyFromForm: 'AdvanceRequest', CopyFromId: copyFromId },
+            beforeSend: function () {
+                OnBegin();
+            },
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                OnSuccess();
+
+            },
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+            complete: function () {
+                OnComplete()
+            }
+        });
+
+        cflAdvanceRequestPopupListAdvanceRequest.Hide();
+
+    }
+
+</script>
+@Html.Partial("~/Views/_Cfl/_CflAdvanceRequest/Partial/_CflAdvanceRequest_Panel_List_Partial.cshtml", cflAdvanceRequestAdvanceRequest_ParamModel)
+
+@*
+    -----------------------------------------------------------------------------
+    gvCflAdvanceRequestList
+    -----------------------------------------------------------------------------
+*@
+
+@{
+    var cflAdvanceRequest_ParamModel = new CflAdvanceRequest_ParamModel();
+    cflAdvanceRequest_ParamModel.Name = "AdvanceRequestGroup";
+    cflAdvanceRequest_ParamModel.Type = "AdvanceRequestGroup";
+    cflAdvanceRequest_ParamModel.Header = "";
+    //cflItem_ParamModel.SqlWhere = "AND OITM___.InvntItem='Y'";
+    cflAdvanceRequest_ParamModel.SqlWhere = "";
+    cflAdvanceRequest_ParamModel.IsMulti = "Y";
+}
+
+
+
+<script type="text/javascript">
+
+    function OnClickChoose_CflAdvanceRequestAdvanceRequestGroup(s, e) {
+        gvCflAdvanceRequestListAdvanceRequestGroup.GetSelectedFieldValues('Tx_AdvanceRequest___.Id', GetSelectedFieldValuesCallback_CflAdvanceRequestAdvanceRequestGroup);
+        }
+
+    function GetSelectedFieldValuesCallback_CflAdvanceRequestAdvanceRequestGroup(values) {
+            cflAdvanceRequestPopupListAdvanceRequestGroup.Hide();
+
+             key = Id.GetValue();
+
+             if (BeforeSave() == false) {
+                    return;
+                }
+
+                var formData = getFormData();
+
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("Update", "AdvanceRequestGroup")',
+                data: formData,
+                beforeSend: function () {
+                    OnBegin();
+                },
+                success: function (response) {
+                    ChooseRequest(key, values);
+                    RefreshAfterSuccess(response);
+                    OnSuccessMsgBox();
+
+                },
+                error: function (jqXhr, textStatus, errorThrown) {
+                    OnFailure(jqXhr, textStatus, errorThrown)
+                },
+                complete: function () {
+                    OnComplete()
+
+                }
+            });
+
+    }
+
+    function ChooseRequest(key,values) {
+        $.ajax({
+                type: "POST",
+                url: '@Url.Action("ChooseRequest", "AdvanceRequestGroup")',
+                data: { Id: key, Data: values },
+                beforeSend: function () {
+                    OnBegin();
+                },
+                success: function (response) {
+                    gvAdvanceRequestGroupRequestDetail.PerformCallback();
+                },
+                error: function (jqXhr, textStatus, errorThrown) {
+                    OnFailure(jqXhr, textStatus, errorThrown)
+                },
+                complete: function () {
+                    OnComplete()
+                }
+            });
+    }
+
+</script>
+@Html.Partial("~/Views/_Cfl/_CflAdvanceRequest/Partial/_CflAdvanceRequest_Panel_List_Partial.cshtml", cflAdvanceRequest_ParamModel)
+
+
+<script type="text/javascript">
+    function btnAddDetailOnClick(s, e) {
+
+        var popup = ASPxClientPopupControl.Cast("cflAdvanceRequestPopupListAdvanceRequestGroup");
+
+        var gv = ASPxClientGridView.Cast('gvCflAdvanceRequestListAdvanceRequestGroup');
+        if (gv == null) {
+            popup.Show();
+        } else {
+            popup.SetContentHtml("");
+            popup.PerformCallback();
+            popup.Show();
+        }
+
+    }
+
+</script>
+
+@Html.Partial("Partial/DetailStatus_Panel_List_Partial")

@@ -1,0 +1,130 @@
+﻿@using Models;
+
+@{
+    var Id = Convert.ToInt64(Request["cbId"]);
+
+    if (ViewBag.Id != null)
+    {
+        Id = ViewBag.Id;
+    }
+
+    if (Id == 0)
+    {
+        ViewBag.ReadOnly = false;
+    }
+
+    if (ViewBag.ReadOnly == null)
+    {
+        ViewBag.ReadOnly = false;
+        string status = Models._PetaPoco.DbProvider.dbApp.ExecuteScalar<string>("SELECT TOP 1 T0.Status FROM Tx_SettlementInventory T0 WHERE T0.Id=@0", Id);
+        if (status != "Draft")
+        {
+            ViewBag.ReadOnly = true;
+        }
+    }
+}
+
+@Html.DevExpress().GridView(settings =>
+{
+
+    settings.Name = "gvSettlementInventoryAttachmentDetail";
+    settings.KeyFieldName = "DetId";
+    settings.CallbackRouteValues = new { Controller = "SettlementInventory", Action = "TabAttachmentListPartial" };
+    //settings.SettingsEditing.AddNewRowRouteValues = new { Controller = "SettlementInventory", Action = "TabAttachmentEditModesAddNewPartial" };
+    //settings.SettingsEditing.UpdateRowRouteValues = new { Controller = "SettlementInventory", Action = "TabAttachmentEditModesUpdatePartial" };
+    //settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "SettlementInventory", Action = "TabAttachmentEditModesDeletePartial" };
+    // settings.Settings.HorizontalScrollBarMode = ScrollBarMode.Auto;
+    //settings.Settings.VerticalScrollBarMode = ScrollBarMode.Auto;
+
+
+    settings.Columns.Add("Id", "Id").Visible = false;
+    settings.Columns.Add("DetId", "DetId").Visible = false;
+
+    settings.Columns.Add(column =>
+    {
+        column.Caption = "#";
+
+        //button new tidak muncul ketika mode new
+        //----------------------------------------
+        //var Id = Convert.ToInt64(Request["cbId"]);
+        if (ViewBag.initNew == null)
+        {
+            ViewBag.initNew = false;
+        }
+        if (!ViewBag.ReadOnly && (Id != 0))
+        {
+            if (((Id != 0) && (IsAjax)) || (!ViewBag.initNew))
+            {
+                column.SetHeaderTemplateContent(c =>
+                {
+                    ViewContext.Writer.Write(
+                       Html.DevExpress().HyperLink(settingsHL =>
+                       {
+                           settingsHL.Name = "gvSettlementRequestAttachmentDetail_btnAction";
+                           settingsHL.NavigateUrl = "javascript:void(0)";
+                           settingsHL.Properties.Text = "Action";
+                           //settingsHL.Properties.ClientSideEvents.Click = "function(s, e){gvAdvanceRequestAttachmentDetail_OnClickBtnNew(); }";
+                           settingsHL.Height = 20;
+                       }).GetHtml()
+                 );
+                });
+            }
+        }
+        else
+        {
+            settings.Enabled = false;
+        }
+
+        column.SetDataItemTemplateContent(c =>
+        {
+
+            ViewContext.Writer.Write(
+                Html.DevExpress().HyperLink(settingsHL =>
+                {
+                    settingsHL.Name = "gvAdvanceRequestAttachmentDetail_btnDownload_" + c.KeyValue.ToString();
+                    settingsHL.NavigateUrl = Url.Action("Attachment_Download", "SettlementRequest", new { DetId = c.KeyValue });
+                    settingsHL.Properties.Text = "Download";
+
+                    settingsHL.Height = 20;
+                }).GetHtml()
+          );
+
+
+        });
+
+        column.Settings.AllowDragDrop = DefaultBoolean.False;
+        column.Settings.AllowSort = DefaultBoolean.False;
+        column.Width = 100;
+    });
+
+    settings.Columns.Add(column =>
+    {
+
+        column.Name = "FileName";
+        column.FieldName = "FileName";
+        column.Caption = "File Name";
+
+        column.ReadOnly = true;
+        column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+        column.Width = 300;
+
+    });
+
+
+    settings.Settings.ShowFooter = true;
+
+    settings.ClientSideEvents.BeginCallback = "gvSettlementInventoryAttachmentDetailBeginCallback";
+    //settings.ClientSideEvents.EndCallback = "gvAdvanceRequestAttachmentDetailEndCallback";
+    //settings.ClientSideEvents.Init = "gvAdvanceRequestAttachmentDetailInit";
+
+
+    settings.Settings.ShowFooter = true;
+    if (ViewBag.ErrorDesc != null)
+    {
+        settings.SetFooterRowTemplateContent(c =>
+        {
+            Html.ViewContext.Writer.Write("<span style='color: red'>" + ViewBag.ErrorDesc + "</span>");
+        });
+    }
+
+}).Bind(Model).GetHtml()

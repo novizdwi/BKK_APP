@@ -1,0 +1,126 @@
+﻿@using Models; 
+
+@model Models.Authentication.Login.LoginModel    
+  
+
+ @Html.DevExpress().FormLayout(settings => {
+    settings.Name = "formLayout";
+    settings.EncodeHtml = false;
+    settings.Width = Unit.Percentage(100);
+    settings.AlignItemCaptionsInAllGroups = true; 
+    settings.ShowItemCaptionColon = false;
+    
+    
+    var groupItem = settings.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.Caption = "Login";
+        
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.None; 
+        itemSettings.ShowCaption = DefaultBoolean.False;
+        
+    }); 
+
+ 
+
+    var groupItem_2 = groupItem.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        itemSettings.ShowCaption = DefaultBoolean.False;
+        itemSettings.ColCount = 1; 
+    });
+
+    var groupItem_Col1 = groupItem_2.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        itemSettings.ShowCaption = DefaultBoolean.False;
+        itemSettings.ColCount = 1; 
+
+    }); 
+
+    groupItem_Col1.Items.Add(itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+        itemSettings.Caption = "UserName";
+        itemSettings.FieldName = "UserName";
+        //itemSettings.CaptionStyle.ForeColor = System.Drawing.Color.White;
+        //itemSettings.CaptionStyle.BackColor = System.Drawing.Color.DodgerBlue;
+        var txt = (TextBoxSettings)itemSettings.NestedExtensionSettings;
+        txt.Name = "UserName"; 
+        txt.ShowModelErrors = true;
+        txt.ControlStyle.CssClass = "editor";
+        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        @*txt.Width = 350;*@
+        
+
+        txt.Properties.ClientSideEvents.KeyPress = "UserNameOnKeyPress";
+    });
+    
+
+    groupItem_Col1.Items.Add(itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+        itemSettings.Caption = "Password";
+        itemSettings.FieldName = "Pwd";
+        //itemSettings.CaptionStyle.ForeColor = System.Drawing.Color.White;
+        //itemSettings.CaptionStyle.BackColor = System.Drawing.Color.DodgerBlue;
+        var txt = (TextBoxSettings)itemSettings.NestedExtensionSettings;
+        txt.Name = "Pwd";
+        txt.ShowModelErrors = true;
+        txt.Properties.Password = true;
+        txt.ControlStyle.CssClass = "editor";
+        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        @*txt.Width = 350;*@
+
+        txt.Properties.ClientSideEvents.KeyPress = "PwdOnKeyPress";
+    });
+
+
+
+
+
+    groupItem_Col1.Items.Add(itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+
+        var btnSettings = (ButtonSettings)itemSettings.NestedExtensionSettings;
+        btnSettings.Name = "btnLogin";
+        btnSettings.Text = "Login";
+        btnSettings.Width = 20;
+        btnSettings.ClientSideEvents.Click = "OnClickBtnLogin";
+
+        //btnSettings.ImagePosition = ImagePosition.Left;
+        //btnSettings.Images.Image.Url = "~/Content/Images/button/b_add.png";
+        ////btnSettings.Images.Image.Height = 20;
+        ////btnSettings.Styles.Style.ImageSpacing = 1;
+        btnSettings.Styles.Style.Paddings.Padding = 0;
+
+    });
+
+    //Buka comment ini untuk menampilkan button test koneksi DI API
+    //groupItem_Col1.Items.Add(itemSettings =>
+    //{
+    //    itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+
+    //    var btnSettings = (ButtonSettings)itemSettings.NestedExtensionSettings;
+    //    btnSettings.Name = "btnTest";
+    //    btnSettings.Text = "Test SAP";
+    //    btnSettings.Width = 20;
+    //    btnSettings.ClientSideEvents.Click = "OnClickBtnTest";
+
+    //    //btnSettings.ImagePosition = ImagePosition.Left;
+    //    //btnSettings.Images.Image.Url = "~/Content/Images/button/b_add.png";
+    //    ////btnSettings.Images.Image.Height = 20;
+    //    ////btnSettings.Styles.Style.ImageSpacing = 1;
+    //    btnSettings.Styles.Style.Paddings.Padding = 0;
+
+    //});
+
+
+
+}).GetHtml()
+   
+ 
+ 
+ 

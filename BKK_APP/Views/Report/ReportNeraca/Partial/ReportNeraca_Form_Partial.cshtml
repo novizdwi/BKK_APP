@@ -1,0 +1,93 @@
+﻿<br />
+<br />
+<br />
+<br />
+<br />
+
+@using Models;
+
+@model Models.Report.ReportNeraca.ReportNeracaModel
+
+
+@Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "formLayout";
+    settings.EncodeHtml = false;
+    settings.Width = Unit.Percentage(100);
+    settings.AlignItemCaptionsInAllGroups = true;
+    settings.ShowItemCaptionColon = false;
+
+
+    var groupItem = settings.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.Caption = "NERACA";
+        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        itemSettings.GroupBoxStyle.Caption.Paddings.Padding = 5;
+        itemSettings.GroupBoxStyle.Caption.Font.Size = 14;
+        itemSettings.GroupBoxStyle.Caption.ForeColor = System.Drawing.Color.FromName("#363640");
+    });
+
+    groupItem.Items.Add(itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        itemSettings.Caption = "After Date";
+        itemSettings.FieldName = "FilterDate";
+        var txt = (DateEditSettings)itemSettings.NestedExtensionSettings;
+        txt.Name = "FilterDate";
+        txt.ShowModelErrors = true;
+        txt.Width = 100;
+        txt.ControlStyle.CssClass = "editornoimage";
+        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        //txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        txt.Properties.NullText = "dd/MM/yyyy";
+        txt.Properties.EditFormat = EditFormat.Custom;
+        txt.Properties.EditFormatString = "dd/MM/yyyy";
+        txt.Properties.DisplayFormatInEditMode = true;
+
+        txt.Properties.ClientSideEvents.ValueChanged = "function(s,e) {{  gvReportNeracaPasivaDetail.PerformCallback(); }}";
+    });
+
+    groupItem.Items.AddTabbedGroupItem(group =>
+    {
+        group.Name = "TabDetail";
+        group.ColSpan = 1;
+        group.Width = Unit.Percentage(100);
+        group.Height = Unit.Percentage(100);
+        group.PageControl.ContentStyle.Paddings.Padding = 3;
+        group.PageControl.ContentStyle.Paddings.PaddingTop = 0;
+
+        group.Items.Add(item =>
+        {
+            item.Name = "TabAktiva";
+            item.Caption = "      Aktiva    ";
+            item.SetNestedContent(() =>
+            {
+                ViewContext.Writer.Write(
+                     Html.Partial("Partial/ReportNeraca_Form_TabAktiva_List_Partial", Model.ListAktivas_)
+                 );
+            });
+
+        });
+
+        group.Items.Add(item =>
+        {
+            item.Name = "TabPasiva";
+            item.Caption = "      Pasiva    ";
+            item.SetNestedContent(() =>
+            {
+                ViewContext.Writer.Write(
+                     Html.Partial("Partial/ReportNeraca_Form_TabPasiva_List_Partial", Model.ListPasivas_)
+                 );
+            });
+
+        });
+
+    });
+
+
+
+}).GetHtml()
+
+
+

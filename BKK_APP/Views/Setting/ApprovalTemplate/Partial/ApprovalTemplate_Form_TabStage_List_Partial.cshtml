@@ -1,0 +1,133 @@
+﻿@using Models;
+@using Models.Setting.ApprovalTemplate;
+
+
+@*@model Models.Setting.ApprovalTemplate.ApprovalTemplateModel*@
+
+
+@Html.DevExpress().GridView(settings =>
+{
+
+    settings.Name = "gvApprovalTemplateStageDetail";
+    settings.KeyFieldName = "DetId";
+    settings.Settings.HorizontalScrollBarMode = ScrollBarMode.Auto;
+    settings.Settings.VerticalScrollableHeight = 350;
+    settings.Settings.VerticalScrollBarMode = ScrollBarMode.Auto;
+
+    settings.Width = Unit.Percentage(100);
+    settings.Height = Unit.Percentage(100);
+
+    settings.SettingsEditing.Mode = GridViewEditingMode.Batch;
+    settings.SettingsPager.Mode = GridViewPagerMode.ShowAllRecords;
+    settings.SettingsEditing.BatchEditSettings.EditMode = GridViewBatchEditMode.Row;
+    settings.SettingsEditing.BatchEditSettings.StartEditAction = GridViewBatchStartEditAction.Click;
+    settings.SettingsEditing.NewItemRowPosition = GridViewNewItemRowPosition.Bottom;
+
+    settings.CommandColumn.Visible = true;
+    settings.CommandColumn.ShowDeleteButton = true;
+    settings.CommandColumn.ShowNewButtonInHeader = true;
+    settings.CommandColumn.Width = 50;
+    settings.Settings.ShowStatusBar = GridViewStatusBarMode.Hidden;
+
+
+    settings.Columns.Add("Id", "Id").Visible = false;
+    settings.Columns.Add("DetId", "DetId").Visible = false;
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "SortCode";
+        column.Name = "SortCode";
+        column.Caption = "Sort";
+        column.ColumnType = MVCxGridViewColumnType.TextBox;
+        column.HeaderStyle.HorizontalAlign = HorizontalAlign.Center;
+        column.Settings.AllowSort = DefaultBoolean.False;
+
+        column.Width = 50;
+
+        var txt = column.PropertiesEdit as TextBoxProperties;
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+    });
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "StageId";
+        column.Name = "StageId";
+        column.Caption = "Stage";
+        column.ColumnType = MVCxGridViewColumnType.ComboBox;
+        column.HeaderStyle.HorizontalAlign = HorizontalAlign.Center;
+        column.Settings.AllowSort = DefaultBoolean.False;
+        column.Width = 300;
+
+        var cbo = column.PropertiesEdit as ComboBoxProperties;
+        cbo.DataSource = Models._Utils.GeneralGetList.GetApprovalStages();
+        cbo.TextField = "StageName";
+        cbo.ValueField = "Id";
+        cbo.ValueType = typeof(int);
+        cbo.DropDownStyle = DropDownStyle.DropDownList;
+        cbo.IncrementalFilteringMode = IncrementalFilteringMode.Contains;
+        cbo.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+
+
+    });
+
+    // settings.Columns.Add(column =>
+    //{
+    //    column.FieldName = "OnlyDivision";
+    //    column.Name = "OnlyDivision";
+    //    column.Caption = "Restrict Div.";
+    //    column.ColumnType = MVCxGridViewColumnType.CheckBox;
+    //    column.HeaderStyle.HorizontalAlign = HorizontalAlign.Center;
+    //    column.Settings.AllowSort = DefaultBoolean.False;
+    //    column.Width = 150;
+
+    //    var chk = column.PropertiesEdit as CheckBoxProperties;
+    //    chk.ValueType = typeof(string);
+    //    chk.ValueChecked = "Y";
+    //    chk.ValueUnchecked = "N";
+    //});
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "OnlyDepartment";
+        column.Name = "OnlyDepartment";
+        column.Caption = "Restrict Dept.";
+        column.ColumnType = MVCxGridViewColumnType.CheckBox;
+        column.HeaderStyle.HorizontalAlign = HorizontalAlign.Center;
+        column.Settings.AllowSort = DefaultBoolean.False;
+        column.Width = 150;
+
+        var chk = column.PropertiesEdit as CheckBoxProperties;
+        chk.ValueType = typeof(string);
+        chk.ValueChecked = "Y";
+        chk.ValueUnchecked = "N";
+    });
+
+    //settings.Columns.Add(column =>
+    //{
+    //    column.FieldName = "SendEmail";
+    //    column.Name = "SendEmail";
+    //    column.Caption = "Send Email";
+    //    column.ColumnType = MVCxGridViewColumnType.CheckBox;
+    //    column.HeaderStyle.HorizontalAlign = HorizontalAlign.Center;
+    //    column.Settings.AllowSort = DefaultBoolean.False;
+    //    column.Width = 150;
+
+    //    var chk = column.PropertiesEdit as CheckBoxProperties;
+    //    chk.ValueType = typeof(string);
+    //    chk.ValueChecked = "Y";
+    //    chk.ValueUnchecked = "N";
+    //});
+
+    settings.ClientSideEvents.BatchEditStartEditing = "gvApprovalTemplateStageDetail_BatchEditStartEditing";
+    settings.ClientSideEvents.BatchEditEndEditing = "gvApprovalTemplateStageDetail_BatchEditEndEditing";
+    settings.ClientSideEvents.BatchEditRowValidating = "gvApprovalTemplateStageDetail_BatchEditRowValidating";
+    settings.CellEditorInitialize = (s, e) =>
+    {
+        ASPxEdit editor = (ASPxEdit)e.Editor;
+        editor.ValidationSettings.Display = Display.Dynamic;
+    };
+
+
+}).Bind(Model).GetHtml()

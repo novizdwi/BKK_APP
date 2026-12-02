@@ -1,0 +1,36 @@
+﻿
+@Html.DevExpress().ComboBox(
+    settings =>
+    {
+        settings.Name = "gvSellOutItemDetail_ItemCode";
+        settings.Properties.ClientInstanceName = "gvSellOutItemDetail_ItemCode";
+        settings.Properties.DropDownWidth = 150;
+        settings.Properties.DropDownStyle = DropDownStyle.DropDown;
+
+        settings.ShowModelErrors = true;
+        settings.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        settings.Properties.ValidationSettings.Display = Display.Dynamic;
+        settings.Width = 120;
+
+        settings.ReadOnly = true;
+        settings.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+
+
+        // Hide the default DropDown button
+        settings.Properties.DropDownButton.Visible = false;
+        settings.Properties.ButtonStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        if (!ViewBag.ReadOnly)
+        {
+            EditButton lookUpButton = new EditButton();
+            lookUpButton.Text = "";
+            lookUpButton.Image.Url = "~/Content/Images/button/b_find.png";
+            settings.Properties.Buttons.Add(lookUpButton);
+            settings.Properties.ClientSideEvents.ButtonClick = "function(s, e) {{  BtnCflSellOutItemPopupListItemOnClick(s,e); }}";
+        }
+
+
+
+    }
+
+   ).GetHtml()
+

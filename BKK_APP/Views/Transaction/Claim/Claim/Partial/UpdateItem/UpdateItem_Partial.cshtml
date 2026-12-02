@@ -1,0 +1,38 @@
+﻿@using (Ajax.BeginForm("mantap", "Claim", null,
+new AjaxOptions
+{
+    HttpMethod = "POST",
+    OnBegin = "OnBegin",
+    OnSuccess = "OnSuccessMsgBox",
+    OnFailure = "OnFailure",
+    OnComplete = "OnComplete",
+    UpdateTargetId = "UpdateItem_contentForm",
+    InsertionMode = InsertionMode.Replace,
+
+},
+new
+{
+    id = "UpdateItem_formDetail",
+    @class = "edit_form",
+    style = "height: 200px; width: 100%;",
+    autocomplete = "off"
+}))
+
+{
+    <div id="UpdateItem_contentForm">
+        @Html.Partial("Partial/UpdateItem/UpdateItem_Form_Partial")
+    </div>
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

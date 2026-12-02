@@ -1,0 +1,379 @@
+﻿ @using Models;  
+
+@Html.DevExpress().GridView(settings =>
+{
+    settings.Name = "gvApprovalDecisionApprovalDetail";
+    settings.KeyFieldName = "ApprDetId";
+    settings.Width = Unit.Percentage(100);
+
+
+    settings.Settings.HorizontalScrollBarMode = ScrollBarMode.Auto;
+    settings.Settings.VerticalScrollableHeight = 400;
+    settings.Settings.VerticalScrollBarMode = ScrollBarMode.Auto;
+
+    settings.SettingsEditing.Mode = GridViewEditingMode.Batch;
+    settings.SettingsEditing.BatchEditSettings.EditMode = GridViewBatchEditMode.Row;
+    settings.SettingsEditing.BatchEditSettings.StartEditAction = GridViewBatchStartEditAction.Click;
+    settings.SettingsEditing.NewItemRowPosition = GridViewNewItemRowPosition.Bottom;
+
+
+    //settings.CommandColumn.Visible = false;
+    settings.CommandColumn.ShowDeleteButton = false;
+    settings.CommandColumn.ShowNewButtonInHeader = false;
+    settings.CommandColumn.ShowEditButton = false;
+
+
+    settings.CommandColumn.Visible = true;
+    settings.CommandColumn.ShowSelectCheckbox = true;
+
+    //settings.CommandColumn.SelectAllCheckboxMode = GridViewSelectAllCheckBoxMode.Page; 
+    settings.CommandColumn.SetHeaderTemplateContent(c =>
+    {
+        ViewContext.Writer.Write(
+           Html.DevExpress().CheckBox(settingsHL =>
+           {
+               settingsHL.Name = "CheckAll";
+               settingsHL.Text = "All";
+               settingsHL.Properties.ClientSideEvents.CheckedChanged = "function(s, e){  if (s.GetChecked()) { gvApprovalDecisionApprovalDetail.SelectAllRowsOnPage(); } else {  gvApprovalDecisionApprovalDetail.UnselectAllRowsOnPage();  }  }";
+               //settingsHL.Height = 20;
+           }).GetHtml()
+        );
+    });
+
+    settings.CommandColumn.Width = 50;
+    settings.Settings.ShowStatusBar = GridViewStatusBarMode.Hidden;
+
+    settings.CallbackRouteValues = new { Controller = "ApprovalDecision", Action = "TabApprovalListPartial" };
+
+    settings.Settings.ShowFilterRow = true;
+    settings.Settings.ShowFilterRowMenu = true;
+
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "ApprDetId";
+        column.Name = "ApprDetId";
+        column.Caption = "ApprDetId";
+        column.Width = 0;
+        column.ReadOnly = true;
+
+        column.ColumnType = MVCxGridViewColumnType.TextBox;
+        column.Settings.AllowSort = DefaultBoolean.False;
+
+        var txt = column.PropertiesEdit as TextBoxProperties;
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+
+    });
+
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "TransName";
+        column.Name = "TransName";
+        column.Caption = "Trans Name";
+        column.ReadOnly = true;
+        //column.Width = 150;
+        column.Width = 0;
+        column.ColumnType = MVCxGridViewColumnType.TextBox;
+
+        var txt = column.PropertiesEdit as TextBoxProperties;
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+        column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+        column.EditFormSettings.Visible = DefaultBoolean.False;
+
+    });
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "TransNo";
+        column.Name = "TransNo";
+        column.Caption = "Trans No";
+        column.ReadOnly = true;
+        column.Width = 150;
+
+        column.ColumnType = MVCxGridViewColumnType.TextBox;
+        column.Settings.AutoFilterCondition = AutoFilterCondition.Contains;
+
+        var txt = column.PropertiesEdit as TextBoxProperties;
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+        txt.ClientInstanceName = "gvApprovalDecisionApprovalDetail_TransNo";
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+        column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+        column.EditFormSettings.Visible = DefaultBoolean.False;
+
+        column.SetDataItemTemplateContent(c =>
+        {
+
+            string valText = (string)DataBinder.Eval(c.DataItem, "TransNo");
+            string valLinkControlerName = (string)DataBinder.Eval(c.DataItem, "TransType");
+            var valId = DataBinder.Eval(c.DataItem, "TransId");
+
+            if (!string.IsNullOrEmpty(valLinkControlerName))
+            {
+                ViewContext.Writer.Write(
+
+                    Html.DevExpress().HyperLink(settingsHL =>
+                    {
+                        settingsHL.Name = "BtnColumnLink_" + Guid.NewGuid();
+                        settingsHL.NavigateUrl = "javascript:void(0)";
+                        settingsHL.Properties.Text = valText;
+                        settingsHL.Properties.ClientSideEvents.Click = string.Format("function(s, e) {{ OnClickColumnLink(s, e, '{0}','{1}'); }}", Url.Action("Detail", valLinkControlerName), valId);
+                    }).GetHtml()
+
+                );
+            }
+            else
+            {
+                ViewContext.Writer.Write(valText);
+            }
+
+        });
+
+    });
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "TransDate";
+        column.Name = "TransDate";
+        column.Caption = "Trans Date";
+        column.ReadOnly = true;
+        column.Width = 100;
+
+        column.ColumnType = MVCxGridViewColumnType.DateEdit;
+        column.Settings.AutoFilterCondition = AutoFilterCondition.Contains;
+        var txt = column.PropertiesEdit as DateEditProperties;
+        txt.DisplayFormatString = "dd/MM/yyyy";
+        txt.EditFormatString = "dd/MM/yyyy";
+
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+        column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+        column.EditFormSettings.Visible = DefaultBoolean.False;
+
+    });
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "Currency";
+        column.Name = "Currency";
+        column.Caption = "Currency";
+        column.ReadOnly = true;
+        column.Width = 80;
+
+        column.ColumnType = MVCxGridViewColumnType.TextBox;
+        column.Settings.AutoFilterCondition = AutoFilterCondition.Contains;
+
+        var txt = column.PropertiesEdit as TextBoxProperties;
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+        column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+        column.EditFormSettings.Visible = DefaultBoolean.False;
+
+    });
+
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "AmountLc";
+        column.Name = "AmountLc";
+        column.Caption = "Amount";
+        column.Width = 150;
+        column.HeaderStyle.HorizontalAlign = HorizontalAlign.Center;
+        column.ColumnType = MVCxGridViewColumnType.TextBox;
+        column.ReadOnly = true;
+        column.Settings.AutoFilterCondition = AutoFilterCondition.Contains;
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+        column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+        column.CellStyle.ForeColor = System.Drawing.Color.Black;
+        column.EditFormSettings.Visible = DefaultBoolean.False;
+
+        var txt = column.PropertiesEdit as TextBoxProperties;
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+        txt.DisplayFormatString = "#,###.00";
+
+
+    });
+
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "Decision";
+        column.Name = "Decision";
+        column.Caption = "Decision";
+        column.ColumnType = MVCxGridViewColumnType.ComboBox;
+        column.Settings.AllowSort = DefaultBoolean.False;
+
+        column.Width = 0; //100
+
+        var cbo = column.PropertiesEdit as ComboBoxProperties;
+        cbo.DataSource = Models._Utils.GeneralGetList.GetList("Approval_Status");
+        cbo.TextField = "Name";
+        cbo.ValueField = "Code";
+        cbo.ValueType = typeof(string);
+        cbo.DropDownStyle = DropDownStyle.DropDownList;
+        cbo.IncrementalFilteringMode = IncrementalFilteringMode.Contains;
+        cbo.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+    });
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "Originator";
+        column.Name = "Originator";
+        column.Caption = "Originator";
+        column.ReadOnly = true;
+        column.Width = 100;
+
+        column.ColumnType = MVCxGridViewColumnType.TextBox;
+        column.Settings.AutoFilterCondition = AutoFilterCondition.Contains;
+
+        var txt = column.PropertiesEdit as TextBoxProperties;
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+        column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+        column.EditFormSettings.Visible = DefaultBoolean.False;
+
+    });
+
+    //settings.Columns.Add(column =>
+    //{
+    //    column.FieldName = "TemplateName";
+    //    column.Name = "TemplateName";
+    //    column.Caption = "Template";
+    //    column.ReadOnly = true;
+    //    column.Width = 150;
+
+    //    column.ColumnType = MVCxGridViewColumnType.TextBox;
+    //    column.Settings.AllowSort = DefaultBoolean.False;
+
+    //    var txt = column.PropertiesEdit as TextBoxProperties;
+    //    txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+    //    column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+    //    column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+    //    column.EditFormSettings.Visible = DefaultBoolean.False;
+
+    //});
+
+    //settings.Columns.Add(column =>
+    //{
+    //    column.FieldName = "StageName";
+    //    column.Name = "StageName";
+    //    column.Caption = "Stage";
+    //    column.ReadOnly = true;
+    //    column.Width = 150;
+
+    //    column.ColumnType = MVCxGridViewColumnType.TextBox;
+    //    column.Settings.AllowSort = DefaultBoolean.False;
+
+    //    var txt = column.PropertiesEdit as TextBoxProperties;
+    //    txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+    //    column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+    //    column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+    //    column.EditFormSettings.Visible = DefaultBoolean.False;
+
+    //});
+
+
+    //settings.Columns.Add(column =>
+    //{
+    //    column.FieldName = "CustomerCode";
+    //    column.Name = "CustomerCode";
+    //    column.Caption = "Emp / Vendor Code";
+
+
+    //    column.ColumnType = MVCxGridViewColumnType.TextBox;
+    //    column.Width = 120;
+    //    column.ReadOnly = true;
+    //    column.Settings.AutoFilterCondition = AutoFilterCondition.Contains;
+
+    //    column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+    //    column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+    //    column.CellStyle.ForeColor = System.Drawing.Color.Black;
+    //    column.EditFormSettings.Visible = DefaultBoolean.False;
+
+    //    var txt = column.PropertiesEdit as TextBoxProperties;
+    //    txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+    //});
+
+    //settings.Columns.Add(column =>
+    //{
+    //    column.FieldName = "CustomerName";
+    //    column.Name = "CustomerName";
+    //    column.Caption = "Emp / Vendor Name";
+    //    column.ReadOnly = true;
+    //    column.Width = 200;
+
+    //    column.ColumnType = MVCxGridViewColumnType.TextBox;
+    //    column.Settings.AutoFilterCondition = AutoFilterCondition.Contains;
+
+    //    var txt = column.PropertiesEdit as TextBoxProperties;
+    //    txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+    //    column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+    //    column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+    //    column.EditFormSettings.Visible = DefaultBoolean.False;
+
+    //});
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "DocRemarks";
+        column.Name = "DocRemarks";
+        column.Caption = "Remarks";
+        column.Width = 200;
+        column.ReadOnly = true;
+        column.ColumnType = MVCxGridViewColumnType.TextBox;
+        column.Settings.AutoFilterCondition = AutoFilterCondition.Contains;
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+        column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+        column.EditFormSettings.Visible = DefaultBoolean.False;
+
+
+        var txt = column.PropertiesEdit as TextBoxProperties;
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+
+    });
+
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "Remarks";
+        column.Name = "Remarks";
+        column.Caption = "Reasons";
+        column.Width = 200;
+        column.ColumnType = MVCxGridViewColumnType.TextBox;
+        column.Settings.AllowSort = DefaultBoolean.False;
+        column.Settings.AutoFilterCondition = AutoFilterCondition.Contains;
+
+        var txt = column.PropertiesEdit as TextBoxProperties;
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+    });
+
+
+
+    settings.Settings.ShowFooter = true;
+
+    settings.AutoFilterCellEditorInitialize = (sender, e) =>
+    {
+        e.Editor.BackColor = System.Drawing.Color.White;
+    };
+
+    settings.SettingsPager.Mode = GridViewPagerMode.ShowAllRecords;
+
+
+    settings.ClientSideEvents.BeginCallback = "gvApprovalDecisionApprovalDetail_BeginCallback";
+    //settings.ClientSideEvents.BatchEditEndEditing = "gvApprovalDecisionApprovalDetail_EndEditing";
+
+
+
+
+}).Bind(Model).GetHtml()

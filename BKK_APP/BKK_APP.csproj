@@ -1,0 +1,1119 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{CAA6DB29-330F-4203-BA17-0ADB5624D351}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>BKK_APP</RootNamespace>
+    <AssemblyName>BKK_APP</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UpgradeBackupLocation />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <Use64BitIISExpress />
+    <UseGlobalApplicationHostFile />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <FilesToIncludeForPublish>AllFilesInProjectFolder</FilesToIncludeForPublish>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Windows\assembly\GAC_MSIL\CrystalDecisions.CrystalReports.Engine\13.0.3500.0__692fbea5521e1304\CrystalDecisions.CrystalReports.Engine.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Windows\assembly\GAC_MSIL\CrystalDecisions.ReportSource\13.0.3500.0__692fbea5521e1304\CrystalDecisions.ReportSource.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Windows\assembly\GAC_MSIL\CrystalDecisions.Shared\13.0.3500.0__692fbea5521e1304\CrystalDecisions.Shared.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="CrystalDecisions.Web, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Windows\assembly\GAC_MSIL\CrystalDecisions.Web\13.0.3500.0__692fbea5521e1304\CrystalDecisions.Web.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.Charts.v14.1.Core, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.Charts.v14.1.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Dashboard.v14.1.Core, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.Dashboard.v14.1.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Dashboard.v14.1.Web, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.Dashboard.v14.1.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Dashboard.v14.1.Web.Mvc5, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.Dashboard.v14.1.Web.Mvc5.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Data.v14.1, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\DevExpress.Data.v14.1.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Office.v14.1.Core, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.Office.v14.1.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.PivotGrid.v14.1.Core, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.PivotGrid.v14.1.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Printing.v14.1.Core, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.Printing.v14.1.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.RichEdit.v14.1.Core, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.RichEdit.v14.1.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.SpellChecker.v14.1.Core, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.SpellChecker.v14.1.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Spreadsheet.v14.1.Core, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.Spreadsheet.v14.1.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Utils.v14.1, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.Utils.v14.1.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxGauges.v14.1, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.Web.ASPxGauges.v14.1.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxHtmlEditor.v14.1, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.Web.ASPxHtmlEditor.v14.1.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxPivotGrid.v14.1, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.Web.ASPxPivotGrid.v14.1.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxScheduler.v14.1, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.Web.ASPxScheduler.v14.1.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxSpellChecker.v14.1, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.Web.ASPxSpellChecker.v14.1.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxSpreadsheet.v14.1, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.Web.ASPxSpreadsheet.v14.1.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxThemes.v14.1, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.Web.ASPxThemes.v14.1.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxTreeList.v14.1, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.Web.ASPxTreeList.v14.1.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.Mvc5.v14.1, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\DevExpress.Web.Mvc5.v14.1.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.v14.1, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\DevExpress.Web.v14.1.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpo.v14.1, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.Xpo.v14.1.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v14.1, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.XtraCharts.v14.1.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v14.1.Web, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.XtraCharts.v14.1.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraGauges.v14.1.Core, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.XtraGauges.v14.1.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraGauges.v14.1.Presets, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.XtraGauges.v14.1.Presets.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraPivotGrid.v14.1, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.XtraPivotGrid.v14.1.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraReports.v14.1, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.XtraReports.v14.1.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraReports.v14.1.Web, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.XtraReports.v14.1.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraScheduler.v14.1.Core, Version=14.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a">
+      <Private>True</Private>
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\DevExpress.XtraScheduler.v14.1.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetOpenAuth.AspNet">
+      <HintPath>packages\DotNetOpenAuth.AspNet.4.1.4.12333\lib\net45-full\DotNetOpenAuth.AspNet.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetOpenAuth.Core">
+      <HintPath>packages\DotNetOpenAuth.Core.4.1.4.12333\lib\net45-full\DotNetOpenAuth.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetOpenAuth.OAuth">
+      <HintPath>packages\DotNetOpenAuth.OAuth.Core.4.1.4.12333\lib\net45-full\DotNetOpenAuth.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetOpenAuth.OAuth.Consumer">
+      <HintPath>packages\DotNetOpenAuth.OAuth.Consumer.4.1.4.12333\lib\net45-full\DotNetOpenAuth.OAuth.Consumer.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetOpenAuth.OpenId">
+      <HintPath>packages\DotNetOpenAuth.OpenId.Core.4.1.4.12333\lib\net45-full\DotNetOpenAuth.OpenId.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetOpenAuth.OpenId.RelyingParty">
+      <HintPath>packages\DotNetOpenAuth.OpenId.RelyingParty.4.1.4.12333\lib\net45-full\DotNetOpenAuth.OpenId.RelyingParty.dll</HintPath>
+    </Reference>
+    <Reference Include="Elmah, Version=1.2.14706.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\elmah.corelibrary.1.2.2\lib\Elmah.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework">
+      <HintPath>packages\EntityFramework.6.0.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>packages\EntityFramework.6.0.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="LumenWorks.Framework.IO">
+      <HintPath>packages\LumenWorksCsvReader.3.9.1\lib\net20\LumenWorks.Framework.IO.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Web.Helpers">
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\Microsoft.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebPages.OAuth, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebPages.OAuth.3.2.9\lib\net45\Microsoft.Web.WebPages.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>packages\Newtonsoft.Json.6.0.8\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Net.Http.2.0.20505.0\lib\net40\System.Net.Http.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\Microsoft.AspNet.WebApi.Client.5.2.3\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Net.Http.2.0.20505.0\lib\net40\System.Net.Http.WebRequest.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\Microsoft.AspNet.WebApi.Core.5.2.3\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\Microsoft.AspNet.WebApi.WebHost.5.2.3\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\Microsoft.AspNet.Mvc.5.2.0\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="Theme02">
+      <HintPath>..\..\..\..\MEDQUEST\DLL\APP\Theme02.dll</HintPath>
+    </Reference>
+    <Reference Include="WebMatrix.Data, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebPages.Data.3.2.9\lib\net45\WebMatrix.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="WebMatrix.WebData, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebPages.WebData.3.2.9\lib\net45\WebMatrix.WebData.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Readme\Elmah.txt" />
+    <Content Include="Content\Attachment\OtherPoDsa\63d72d58-e109-4ced-b0e9-f45340c17048_2016-02-12 12.18.17.jpg" />
+    <Content Include="Content\Images\BayuBuanalogo5.png" />
+    <Content Include="Content\Images\BayuBuanalogo7.png" />
+    <Content Include="Content\Images\bayubuana_logo.png" />
+    <Content Include="Content\Images\bblogo.png" />
+    <Content Include="Content\Images\BgLogin\bblogo.png" />
+    <Content Include="Content\Images\BgLogin\Travel-Managament-System_BG.png" />
+    <Content Include="Content\Images\BKK_BG_BLUE2.png" />
+    <Content Include="Content\Images\button\b_add.png" />
+    <Content Include="Content\Images\button\b_copyto.png" />
+    <Content Include="Content\Images\button\b_createtourcode.png" />
+    <Content Include="Content\Images\button\b_delete.png" />
+    <Content Include="Content\Images\button\b_duplicate.png" />
+    <Content Include="Content\Images\button\b_excel.png" />
+    <Content Include="Content\Images\button\b_filter.png" />
+    <Content Include="Content\Images\button\b_find.png" />
+    <Content Include="Content\Images\button\b_menuother.png" />
+    <Content Include="Content\Images\button\b_navfirst.png" />
+    <Content Include="Content\Images\button\b_navlast.png" />
+    <Content Include="Content\Images\button\b_navnext.png" />
+    <Content Include="Content\Images\button\b_navprev.png" />
+    <Content Include="Content\Images\button\b_new.png" />
+    <Content Include="Content\Images\button\b_post.png" />
+    <Content Include="Content\Images\button\b_print.png" />
+    <Content Include="Content\Images\button\b_refresh.png" />
+    <Content Include="Content\Images\button\b_showdetail.png" />
+    <Content Include="Content\Images\button\b_update.png" />
+    <Content Include="Content\Images\button\b_updatestatus.png" />
+    <Content Include="Content\Images\button\b_clear.png" />
+    <Content Include="Content\Images\button\b_show.png" />
+    <Content Include="Content\Images\button\b_upload.png" />
+    <Content Include="Content\Images\button\menu_default.png" />
+    <Content Include="Content\Images\button\menu_selected.png" />
+    <Content Include="Content\Images\PT-Bintang-Kupu-Kupu.png" />
+    <Content Include="Content\Images\Travel-Managament-System_HD.png" />
+    <Content Include="Content\Images\Travel-Managament-System_Login.png" />
+    <Content Include="Content\Rpt.css" />
+    <Content Include="Content\jquery-ui.css" />
+    <Content Include="Content\jquery-ui.min.css" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Content\TemplateAndSampleUploadData\HotelVoucher_Itank.txt" />
+    <Content Include="Content\TemplateAndSampleUploadData\Ticket Billing BSP.txt" />
+    <Content Include="Global.asax" />
+    <Content Include="Notes.txt" />
+    <Content Include="packages.config" />
+    <Content Include="Rpts\Rpt.aspx" />
+    <Content Include="Scripts\ASPxScriptIntelliSense.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\Idu.js" />
+    <Content Include="Scripts\Test\DXR.js" />
+    <Content Include="Views\_CrystalReport\Rpt.cshtml" />
+    <Content Include="Content\TemplateAndSampleUploadData\BCD Field Valid Value.csv" />
+    <Content Include="Content\TemplateAndSampleUploadData\Hotel Summary.csv" />
+    <Content Include="Content\TemplateAndSampleUploadData\Ticket Use Tour Selain Series.csv" />
+    <Content Include="Content\TemplateAndSampleUploadData\TourIncentiveReservationPax.csv" />
+    <Content Include="Content\TemplateAndSampleUploadData\uploadTourHotelList.csv" />
+    <Content Include="Content\TemplateAndSampleUploadData\uploadTourRoomList.csv" />
+    <Content Include="Content\TemplateAndSampleUploadData\Ticket Receipt.csv" />
+    <Content Include="Content\TemplateAndSampleUploadData\OtherBilling-DomTrainTicket.csv" />
+    <Content Include="Content\Attachment\Bpk\94ff58ba-8f58-4183-a4f0-0e6768305d90_Break down price BELITUNG 19-21 Feb 17 REV3 %28HARGA NET%29.pdf" />
+    <Content Include="Content\Attachment\Bpk\c623d733-67d6-4d70-9419-8c9428fd3377_EE1QR 11D EAST ERP SAVER PLUS QR APR MAY.pdf" />
+    <Content Include="Content\TemplateAndSampleUploadData\OtherBilling-Insurance.csv" />
+    <Content Include="Content\TemplateAndSampleUploadData\uploadTourParticipantList.csv" />
+    <Content Include="Content\TemplateAndSampleUploadData\HotelMatchingBilling.csv" />
+    <None Include="Scripts\jquery-2.2.0.intellisense.js" />
+    <Content Include="Scripts\globalize.cultures.js" />
+    <Content Include="Scripts\jquery-2.2.0.js" />
+    <Content Include="Scripts\jquery-2.2.0.min.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
+    <Content Include="Scripts\jquery.validate.globalize.js" />
+    <Content Include="Scripts\jquery.validate.globalize.min.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\MicrosoftAjax.debug.js" />
+    <Content Include="Scripts\MicrosoftAjax.js" />
+    <Content Include="Scripts\MicrosoftMvcAjax.debug.js" />
+    <Content Include="Scripts\MicrosoftMvcAjax.js" />
+    <Content Include="Scripts\MicrosoftMvcValidation.debug.js" />
+    <Content Include="Scripts\MicrosoftMvcValidation.js" />
+    <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Views\Shared\DisplayTemplates\Boolean.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Boolean.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\DateTime.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Decimal.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\MultilineText.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Password.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\String.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Views\Shared\FooterPartialView.cshtml" />
+    <Content Include="Views\Shared\HeaderPartialView.cshtml" />
+    <Content Include="Views\Shared\LogOnPartialView.cshtml" />
+    <Content Include="Views\Shared\_lightLayout.cshtml" />
+    <Content Include="Views\Shared\_rootLayout.cshtml" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Shared\_mainLayout2_0.cshtml" />
+    <Content Include="Views\Shared\_mainLayout2_1.cshtml" />
+    <Content Include="Scripts\jquery-2.2.0.min.map" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Views\Shared\_rootRpt.cshtml" />
+    <Content Include="Views\Authentication\Role\Role.cshtml" />
+    <Content Include="Views\Authentication\Role\Partial\Role_Form_Partial.cshtml" />
+    <Content Include="Views\Authentication\Role\Partial\Role_List_Partial.cshtml" />
+    <Content Include="Views\Authentication\Role\Partial\Role_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Authentication\Role\Partial\Role_TreeView_Partial.cshtml" />
+    <Content Include="Views\Authentication\User\User.cshtml" />
+    <Content Include="Views\Authentication\User\Partial\User_Form_Partial.cshtml" />
+    <Content Include="Views\Authentication\User\Partial\User_List_Partial.cshtml" />
+    <Content Include="Views\Authentication\User\Partial\User_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Authentication\ChangePassword\Partial\ChangePassword_Form_Partial.cshtml" />
+    <Content Include="Views\Authentication\ChangePassword\ChangePassword.cshtml" />
+    <Content Include="Views\_Cfl\_CflBp\Partial\_CflBp_Panel_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflBp\Partial\_CflBp_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflItem\Partial\_CflItem_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflItem\Partial\_CflItem_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Layout\Partial\Layout_Form_Partial.cshtml" />
+    <Content Include="Views\Setting\Layout\Partial\Layout_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Layout\Partial\Layout_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Layout\Layout.cshtml" />
+    <Content Include="Views\_Cfl\_CflCoa\Partial\_CflCoa_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflCoa\Partial\_CflCoa_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Authentication\Role\Partial\Role_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Authentication\User\Partial\User_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Authentication\ChangePassword\Partial\ChangePassword_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Setting\Layout\Partial\Layout_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Setting\Alert\Partial\Alert_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Setting\Alert\Partial\Alert_Form_Partial.cshtml" />
+    <Content Include="Views\Setting\Alert\Partial\Alert_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Alert\Partial\Alert_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Alert\Alert.cshtml" />
+    <Content Include="Views\Setting\Alert\Partial\Alert_Form_TabUser_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Alert\Partial\Alert_Form_TabRole_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Alert\Partial\Alert_Form_TabSql_Partial.cshtml" />
+    <Content Include="Views\_CrystalReport\Layout\Print_List_Partial.cshtml" />
+    <Content Include="Views\_CrystalReport\Layout\Print_Panel_Partial.cshtml" />
+    <Content Include="Views\Report\ReportAlert\ReportAlert.cshtml" />
+    <Content Include="Views\Report\ReportAlert\Partial\ReportAlert_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Report\ReportAlert\Partial\ReportAlert_Form_Partial.cshtml" />
+    <Content Include="Views\Report\ReportAlert\Partial\ReportAlert_Form_TabDetail_List_Partial.cshtml" />
+    <Content Include="Views\Report\ReportAlert\Partial\ReportAlert_ListDetail_Partial.cshtml" />
+    <Content Include="Views\Setting\Query\Query.cshtml" />
+    <Content Include="Views\Setting\Query\Partial\Query_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Setting\Query\Partial\Query_Form_Partial.cshtml" />
+    <Content Include="Views\Setting\Query\Partial\Query_Form_TabRole_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Query\Partial\Query_Form_TabSql_Partial.cshtml" />
+    <Content Include="Views\Setting\Query\Partial\Query_Form_TabUser_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Query\Partial\Query_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Query\Partial\Query_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Report\ReportQuery\Partial\ReportQuery_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Report\ReportQuery\Partial\ReportQuery_Form_Partial.cshtml" />
+    <Content Include="Views\Report\ReportQuery\Partial\ReportQuery_Form_TabDetail_List_Partial.cshtml" />
+    <Content Include="Views\Report\ReportQuery\Partial\ReportQuery_ListDetail_Partial.cshtml" />
+    <Content Include="Views\Report\ReportQuery\ReportQuery.cshtml" />
+    <Content Include="Views\Setting\Report\Report.cshtml" />
+    <Content Include="Views\Setting\Report\Partial\Report_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Setting\Report\Partial\Report_Form_Partial.cshtml" />
+    <Content Include="Views\Setting\Report\Partial\Report_Form_TabRole_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Report\Partial\Report_Form_TabUser_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Report\Partial\Report_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Report\Partial\Report_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Report\Partial\Report_Form_TabParam_List_Partial.cshtml" />
+    <Content Include="Views\Report\ReportCustom\Partial\ReportCustom_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Report\ReportCustom\Partial\ReportCustom_Form_Partial.cshtml" />
+    <Content Include="Views\Report\ReportCustom\Partial\ReportCustom_Form_TabDetail_Param_Partial.cshtml" />
+    <Content Include="Views\Report\ReportCustom\Partial\ReportCustom_ParamDetail_Partial.cshtml" />
+    <Content Include="Views\Report\ReportCustom\ReportCustom.cshtml" />
+    <Content Include="Views\Setting\Layout\Partial\Layout_Form_TabRole_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Layout\Partial\Layout_Form_TabUser_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflDynamic\Partial\_CflDynamic_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflDynamic\Partial\_CflDynamic_Panel_List_Partial.cshtml" />
+    <Content Include="Views\_Alert\_Alert\Partial\_Alert_List_Partial.cshtml" />
+    <Content Include="Views\_Alert\_Alert\Partial\_Alert_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Authentication\Login\Login.cshtml" />
+    <Content Include="Views\Authentication\Login\Partial\Login_Form_Partial.cshtml" />
+    <Content Include="Views\Shared\_loginLayout_0.cshtml" />
+    <Content Include="Views\Shared\_loginLayout_1.cshtml" />
+    <Content Include="Views\Authentication\Login\Partial\Login_Panel_Partial.cshtml" />
+    <Content Include="Views\Shared\AlertPartialView.cshtml" />
+    <Content Include="Views\_ViewJe\_ViewJe\Partial\_ViewJeGvMasterPartial.cshtml" />
+    <Content Include="Views\_ViewJe\_ViewJe\Partial\_ViewJeGvDetailPartial.cshtml" />
+    <Content Include="Views\_ViewJe\_ViewJe\Partial\_ViewJePanel.cshtml" />
+    <Content Include="Views\Setting\ReportGroup\Partial\ReportGroup_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Setting\ReportGroup\Partial\ReportGroup_Form_Partial.cshtml" />
+    <Content Include="Views\Setting\ReportGroup\Partial\ReportGroup_List_Partial.cshtml" />
+    <Content Include="Views\Setting\ReportGroup\Partial\ReportGroup_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Setting\ReportGroup\ReportGroup.cshtml" />
+    <Content Include="Views\Setting\QueryGroup\Partial\QueryGroup_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Setting\QueryGroup\Partial\QueryGroup_Form_Partial.cshtml" />
+    <Content Include="Views\Setting\QueryGroup\Partial\QueryGroup_List_Partial.cshtml" />
+    <Content Include="Views\Setting\QueryGroup\Partial\QueryGroup_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Setting\QueryGroup\QueryGroup.cshtml" />
+    <Content Include="Views\Setting\AlertGroup\Partial\AlertGroup_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Setting\AlertGroup\Partial\AlertGroup_Form_Partial.cshtml" />
+    <Content Include="Views\Setting\AlertGroup\Partial\AlertGroup_List_Partial.cshtml" />
+    <Content Include="Views\Setting\AlertGroup\Partial\AlertGroup_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Setting\AlertGroup\AlertGroup.cshtml" />
+    <Content Include="Views\Setting\GeneralSetting\GeneralSetting.cshtml" />
+    <Content Include="Views\Setting\GeneralSetting\Partial\GeneralSetting_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Setting\GeneralSetting\Partial\GeneralSetting_Form_Partial.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Setting\Approval\Partial\Approval_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Setting\Approval\Partial\Approval_Form_Partial.cshtml" />
+    <Content Include="Views\Setting\Approval\Partial\Approval_Form_TabRole_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Approval\Partial\Approval_Form_TabUser_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Approval\Partial\Approval_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Approval\Partial\Approval_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Approval\Approval.cshtml" />
+    <Content Include="Views\_LoginApproval\_LoginApproval\Partial\LoginApproval_Form_Partial.cshtml" />
+    <Content Include="Views\_LoginApproval\_LoginApproval\Partial\LoginApproval_Panel_Partial.cshtml" />
+    <Content Include="Views\Setting\ReportGroup\Partial\ReportGroup_Form_TabUser_List_Partial.cshtml" />
+    <Content Include="Views\Setting\ReportGroup\Partial\ReportGroup_Form_TabRole_List_Partial.cshtml" />
+    <Content Include="Views\Setting\Query\Partial\Query_Form_TabParam_List_Partial.cshtml" />
+    <Content Include="Views\Report\ReportQuery\Partial\ReportQuery_ParamDetail_Partial.cshtml" />
+    <Content Include="Views\Setting\QueryGroup\Partial\QueryGroup_Form_TabUser_List_Partial.cshtml" />
+    <Content Include="Views\Setting\QueryGroup\Partial\QueryGroup_Form_TabRole_List_Partial.cshtml" />
+    <Content Include="Views\Shared\_rootLogin.cshtml" />
+    <Content Include="Views\Master\Expense\Expense.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\Master\Expense\Partial\Expense_Form_Btn_Partial.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\Master\Expense\Partial\Expense_Form_Partial.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\Master\Expense\Partial\Expense_List_Partial.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\Master\Expense\Partial\Expense_Panel_List_Partial.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\Transaction\Advance\AdvanceRequest\AdvanceRequest.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequest\Partial\AdvanceRequest_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequest\Partial\AdvanceRequest_Form_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequest\Partial\AdvanceRequest_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequest\Partial\AdvanceRequest_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementInventory\SettlementInventory.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementInventory\Partial\SettlementInventory_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementInventory\Partial\SettlementInventory_Form_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementInventory\Partial\SettlementInventory_Form_TabInventory_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementInventory\Partial\SettlementInventory_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementInventory\Partial\SettlementInventory_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpense\AdvanceExpense.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpense\Partial\AdvanceExpense_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpense\Partial\AdvanceExpense_Form_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpense\Partial\AdvanceExpense_Form_TabExpense_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpense\Partial\AdvanceExpense_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpense\Partial\AdvanceExpense_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceInventory\AdvanceInventory.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceInventory\Partial\AdvanceInventory_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceInventory\Partial\AdvanceInventory_Form_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceInventory\Partial\AdvanceInventory_Form_TabInventory_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceInventory\Partial\AdvanceInventory_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceInventory\Partial\AdvanceInventory_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementExpense\SettlementExpense.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementExpense\Partial\SettlementExpense_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementExpense\Partial\SettlementExpense_Form_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementExpense\Partial\SettlementExpense_Form_TabExpense_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementExpense\Partial\SettlementExpense_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementExpense\Partial\SettlementExpense_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\Claim\Claim.cshtml" />
+    <Content Include="Views\Transaction\Claim\Claim\Partial\Claim_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\Claim\Partial\Claim_Form_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\Claim\Partial\Claim_Form_TabExpense_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\Claim\Partial\Claim_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\Claim\Partial\Claim_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequest\Partial\AdvanceRequest_Form_TabInventory_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequest\Partial\AdvanceRequest_ItemCodeComboBox_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpense\Partial\AdvanceExpense_Form_TabPayment_List_Partial.cshtml" />
+    <Content Include="Views\Setting\GeneralSetting\Partial\GeneralSetting_TabCoa_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflAdvanceRequest\Partial\_CflAdvanceRequest_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflAdvanceRequest\Partial\_CflAdvanceRequest_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceInventory\Partial\AdvanceInventory_ItemCodeComboBox_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementExpense\Partial\SettlementExpense_Form_TabPayment_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflAdvanceExpense\Partial\_CflAdvanceExpense_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflAdvanceExpense\Partial\_CflAdvanceExpense_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementInventory\Partial\SettlementInventory_ItemCodeComboBox_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflAdvanceInventory\Partial\_CflAdvanceInventory_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflAdvanceInventory\Partial\_CflAdvanceInventory_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\Claim\Partial\Claim_Form_TabPayment_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflProject\Partial\_CflProject_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflProject\Partial\_CflProject_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementRequest\Partial\SettlementRequest_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementRequest\Partial\SettlementRequest_Form_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementRequest\Partial\SettlementRequest_Form_TabExpense_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementRequest\Partial\SettlementRequest_Form_TabInventory_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementRequest\Partial\SettlementRequest_ItemCodeComboBox_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementRequest\Partial\SettlementRequest_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementRequest\Partial\SettlementRequest_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementRequest\SettlementRequest.cshtml" />
+    <Content Include="Views\_Cfl\_CflSettlementRequest\Partial\_CflSettlementRequest_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflSettlementRequest\Partial\_CflSettlementRequest_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\ClaimRequest\ClaimRequest.cshtml" />
+    <Content Include="Views\Transaction\Claim\ClaimRequest\Partial\ClaimRequest_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\ClaimRequest\Partial\ClaimRequest_Form_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\ClaimRequest\Partial\ClaimRequest_Form_TabExpense_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\ClaimRequest\Partial\ClaimRequest_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\ClaimRequest\Partial\ClaimRequest_Panel_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflClaimRequest\Partial\_CflClaimRequest_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflClaimRequest\Partial\_CflClaimRequest_Panel_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflEmployee\Partial\_CflEmployee_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflEmployee\Partial\_CflEmployee_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Master\SellOutItem\SellOutItem.cshtml" />
+    <Content Include="Views\Master\SellOutItem\Partial\SellOutItem_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Master\SellOutItem\Partial\SellOutItem_Form_Partial.cshtml" />
+    <Content Include="Views\Master\SellOutItem\Partial\SellOutItem_List_Partial.cshtml" />
+    <Content Include="Views\Master\SellOutItem\Partial\SellOutItem_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Master\SellOutItem\Partial\SellOutItem_Form_TabItem_List_Partial.cshtml" />
+    <Content Include="Views\Master\SellOutItem\Partial\SellOutItem_ItemCodeComboBox_Partial.cshtml" />
+    <Content Include="Views\Transaction\SellOut\SellOut\SellOut.cshtml" />
+    <Content Include="Views\Transaction\SellOut\SellOut\Partial\SellOut_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Transaction\SellOut\SellOut\Partial\SellOut_Form_Partial.cshtml" />
+    <Content Include="Views\Transaction\SellOut\SellOut\Partial\SellOut_Form_TabItem_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\SellOut\SellOut\Partial\SellOut_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\SellOut\SellOut\Partial\SellOut_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\SellOut\SellOut\Partial\SellOut_Form_TabAttachment_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\SellOut\SellOut\Partial\Attachment\Attachment_Form_Partial.cshtml" />
+    <Content Include="Views\Transaction\SellOut\SellOut\Partial\Attachment\Attachment_Panel_Partial.cshtml" />
+    <Content Include="Views\Transaction\SellOut\SellOut\Partial\Attachment\Attachment_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflSellOutItem\Partial\_CflSellOutItem_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflSellOutItem\Partial\_CflSellOutItem_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\SellOut\SellOut\Partial\SellOut_ItemCodeComboBox_Partial.cshtml" />
+    <Content Include="Views\Setting\GeneralSetting\Partial\GeneralSetting_TabInventory_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpense\Partial\AdvanceExpense_Form_TabActivity_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementRequest\Partial\SettlementRequest_Form_TabActivity_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementExpense\Partial\SettlementExpense_Form_TabActivity_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\ClaimRequest\Partial\ClaimRequest_Form_TabActivity_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\Claim\Partial\UpdateItem\UpdateItem_TabActivity_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequest\Partial\AdvanceRequest_Form_TabAttachment_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequest\Partial\Attachment\Attachment_Form_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequest\Partial\Attachment\Attachment_Panel_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequest\Partial\Attachment\Attachment_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpense\Partial\AdvanceExpense_Form_TabAttachment_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementRequest\Partial\Attachment\Attachment_Form_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementRequest\Partial\Attachment\Attachment_Panel_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementRequest\Partial\Attachment\Attachment_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementRequest\Partial\SettlementRequest_Form_TabAttachment_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementExpense\Partial\SettlementExpense_Form_TabAttachment_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\ClaimRequest\Partial\Attachment\Attachment_Form_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\ClaimRequest\Partial\Attachment\Attachment_Panel_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\ClaimRequest\Partial\Attachment\Attachment_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\ClaimRequest\Partial\ClaimRequest_Form_TabAttachment_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\Claim\Partial\UpdateItem\UpdateItem_TabAttachment_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflWhs\Partial\_CflWhs_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflWhs\Partial\_CflWhs_Panel_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflBatchNumber\Partial\_CflBatchNumber_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflBatchNumber\Partial\_CflBatchNumber_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceInventory\Partial\AdvanceInventory_DistNumberComboBox_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceInventory\Partial\AdvanceInventory_Form_TabAttachment_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementInventory\Partial\SettlementInventory_Form_TabAttachment_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflUom\Partial\_CflUom_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflUom\Partial\_CflUom_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequest\Partial\AdvanceRequest_UomCodeComboBox_Partial.cshtml" />
+    <Content Include="Views\Report\ApprovalDecision\ApprovalDecision.cshtml" />
+    <Content Include="Views\Report\ApprovalDecision\Partial\ApprovalDecision_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Report\ApprovalDecision\Partial\ApprovalDecision_Form_Partial.cshtml" />
+    <Content Include="Views\Report\ApprovalDecision\Partial\ApprovalDecision_Form_TabApproval_List_Partial.cshtml" />
+    <Content Include="Views\Report\ApprovalStatus\ApprovalStatus.cshtml" />
+    <Content Include="Views\Report\ApprovalStatus\Partial\ApprovalStatus_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Report\ApprovalStatus\Partial\ApprovalStatus_Form_Partial.cshtml" />
+    <Content Include="Views\Report\ApprovalStatus\Partial\ApprovalStatus_Form_TabApproval_List_Partial.cshtml" />
+    <Content Include="Views\Report\ApprovalStatus\Partial\DetailStatus_List_Partial.cshtml" />
+    <Content Include="Views\Report\ApprovalStatus\Partial\DetailStatus_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Authentication\User\Partial\User_TabAuthDepartment_List_Partial.cshtml" />
+    <Content Include="Views\Setting\ApprovalStage\ApprovalStage.cshtml" />
+    <Content Include="Views\Setting\ApprovalStage\Partial\ApprovalStage_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Setting\ApprovalStage\Partial\ApprovalStage_Form_Partial.cshtml" />
+    <Content Include="Views\Setting\ApprovalStage\Partial\ApprovalStage_Form_TabRole_List_Partial.cshtml" />
+    <Content Include="Views\Setting\ApprovalStage\Partial\ApprovalStage_Form_TabUser_List_Partial.cshtml" />
+    <Content Include="Views\Setting\ApprovalStage\Partial\ApprovalStage_List_Partial.cshtml" />
+    <Content Include="Views\Setting\ApprovalStage\Partial\ApprovalStage_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Setting\ApprovalTemplate\ApprovalTemplate.cshtml" />
+    <Content Include="Views\Setting\ApprovalTemplate\Partial\ApprovalTemplate_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Setting\ApprovalTemplate\Partial\ApprovalTemplate_Form_Partial.cshtml" />
+    <Content Include="Views\Setting\ApprovalTemplate\Partial\ApprovalTemplate_Form_TabRole_List_Partial.cshtml" />
+    <Content Include="Views\Setting\ApprovalTemplate\Partial\ApprovalTemplate_Form_TabSql_Partial.cshtml" />
+    <Content Include="Views\Setting\ApprovalTemplate\Partial\ApprovalTemplate_Form_TabStage_List_Partial.cshtml" />
+    <Content Include="Views\Setting\ApprovalTemplate\Partial\ApprovalTemplate_Form_TabUser_List_Partial.cshtml" />
+    <Content Include="Views\Setting\ApprovalTemplate\Partial\ApprovalTemplate_List_Partial.cshtml" />
+    <Content Include="Views\Setting\ApprovalTemplate\Partial\ApprovalTemplate_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequest\Partial\DetailStatus_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequest\Partial\DetailStatus_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementRequest\Partial\DetailStatus_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementRequest\Partial\DetailStatus_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\ClaimRequest\Partial\DetailStatus_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\ClaimRequest\Partial\DetailStatus_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpense\Partial\DetailStatus_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpense\Partial\DetailStatus_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceInventory\Partial\DetailStatus_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceInventory\Partial\DetailStatus_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementExpense\Partial\DetailStatus_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementExpense\Partial\DetailStatus_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementInventory\Partial\DetailStatus_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementInventory\Partial\DetailStatus_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\Claim\Partial\DetailStatus_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\Claim\Partial\DetailStatus_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Report\ReportNeraca\Partial\ReportNeraca_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Report\ReportNeraca\Partial\ReportNeraca_Form_Partial.cshtml" />
+    <Content Include="Views\Report\ReportNeraca\Partial\ReportNeraca_Form_TabAktiva_List_Partial.cshtml" />
+    <Content Include="Views\Report\ReportNeraca\ReportNeraca.cshtml" />
+    <Content Include="Views\Report\ReportNeraca\Partial\ReportNeraca_Form_TabPasiva_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequestGroup\AdvanceRequestGroup.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequestGroup\Partial\AdvanceRequestGroup_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequestGroup\Partial\AdvanceRequestGroup_Form_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequestGroup\Partial\AdvanceRequestGroup_Form_TabPayment_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequestGroup\Partial\AdvanceRequestGroup_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequestGroup\Partial\AdvanceRequestGroup_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequestGroup\Partial\DetailStatus_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequestGroup\Partial\DetailStatus_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequestGroup\Partial\AdvanceRequestGroup_Form_TabRequest_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequestGroup\Partial\AdvanceRequestGroup_RequestComboBox_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequest\Partial\AdvanceRequest_Form_TabActivity_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceRequest\Partial\AdvanceRequest_Form_TabExpense_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpenseGroup\AdvanceExpenseGroup.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpenseGroup\Partial\AdvanceExpenseGroup_Form_Btn_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpenseGroup\Partial\AdvanceExpenseGroup_Form_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpenseGroup\Partial\AdvanceExpenseGroup_Form_TabPayment_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpenseGroup\Partial\AdvanceExpenseGroup_Form_TabRequest_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpenseGroup\Partial\AdvanceExpenseGroup_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpenseGroup\Partial\AdvanceExpenseGroup_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpenseGroup\Partial\AdvanceExpenseGroup_RequestComboBox_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpenseGroup\Partial\DetailStatus_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceExpenseGroup\Partial\DetailStatus_Panel_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflAdvanceRequestGroup\Partial\_CflAdvanceRequestGroup_List_Partial.cshtml" />
+    <Content Include="Views\_Cfl\_CflAdvanceRequestGroup\Partial\_CflAdvanceRequestGroup_Panel_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\Claim\Partial\UpdateItem\UpdateItem_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\Claim\Partial\UpdateItem\UpdateItem_Panel_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\Claim\Partial\UpdateItem\UpdateItem_Form_Partial.cshtml" />
+    <Content Include="Views\Transaction\Claim\Claim\Partial\UpdateItem\UpdateItem_TabExpense_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\AdvanceInventory\Partial\AdvanceInventory_Form_TabActivity_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\Advance\SettlementInventory\Partial\SettlementInventory_Form_TabActivity_List_Partial.cshtml" />
+    <Content Include="Views\Transaction\SellOut\SellOut\Partial\ImportFile\Attachment_Form_Partial.cshtml" />
+    <Content Include="Views\Transaction\SellOut\SellOut\Partial\ImportFile\Attachment_Panel_Partial.cshtml" />
+    <Content Include="Views\Transaction\SellOut\SellOut\Partial\ImportFile\Attachment_Partial.cshtml" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\AuthConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Areas\Admin\AdminAreaRegistration.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Areas\Admin\Controllers\ElmahController.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controllers\Authentication\Logout\LogoutController.cs" />
+    <Compile Include="Controllers\Authentication\Login\LoginController.cs" />
+    <Compile Include="Controllers\Master\SellOutItem\SellOutItemController.Tab.Item.cs" />
+    <Compile Include="Controllers\Master\SellOutItem\SellOutItemController.cs" />
+    <Compile Include="Controllers\Master\SellOutItem\SellOutItemController.List.cs" />
+    <Compile Include="Controllers\Master\SellOutItem\SellOutItemController.List.Export.cs" />
+    <Compile Include="Controllers\Master\SellOutItem\SellOutItemController.Nav.cs" />
+    <Compile Include="Controllers\Master\Expense\ExpenseController.cs" />
+    <Compile Include="Controllers\Master\Expense\ExpenseController.List.cs" />
+    <Compile Include="Controllers\Master\Expense\ExpenseController.List.Export.cs" />
+    <Compile Include="Controllers\Master\Expense\ExpenseController.Nav.cs" />
+    <Compile Include="Controllers\Report\ApprovalDecision\ApprovalDecisionController.cs" />
+    <Compile Include="Controllers\Report\ApprovalDecision\ApprovalDecisionController.Tab.Approval.cs" />
+    <Compile Include="Controllers\Report\ApprovalStatus\ApprovalStatusController.cs" />
+    <Compile Include="Controllers\Report\ApprovalStatus\ApprovalStatusController.Tab.Approval.cs" />
+    <Compile Include="Controllers\Report\ReportNeraca\ReportNeracaController.cs" />
+    <Compile Include="Controllers\Report\ReportNeraca\ReportNeracaController.Tab.Pasiva.cs" />
+    <Compile Include="Controllers\Report\ReportNeraca\ReportNeracaController.Tab.Aktiva.cs" />
+    <Compile Include="Controllers\Setting\ApprovalStage\ApprovalStageController.cs" />
+    <Compile Include="Controllers\Setting\ApprovalStage\ApprovalStageController.List.cs" />
+    <Compile Include="Controllers\Setting\ApprovalStage\ApprovalStageController.List.Export.cs" />
+    <Compile Include="Controllers\Setting\ApprovalStage\ApprovalStageController.Nav.cs" />
+    <Compile Include="Controllers\Setting\ApprovalTemplate\ApprovalTemplateController.cs" />
+    <Compile Include="Controllers\Setting\ApprovalTemplate\ApprovalTemplateController.List.cs" />
+    <Compile Include="Controllers\Setting\ApprovalTemplate\ApprovalTemplateController.List.Export.cs" />
+    <Compile Include="Controllers\Setting\ApprovalTemplate\ApprovalTemplateController.Nav.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceExpenseGroup\AdvanceExpenseGroupController.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceExpenseGroup\AdvanceExpenseGroupController.List.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceExpenseGroup\AdvanceExpenseGroupController.List.Export.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceExpenseGroup\AdvanceExpenseGroupController.Nav.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceExpenseGroup\AdvanceExpenseGroupController.Tab.Request.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceRequestGroup\AdvanceRequestGroupController.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceRequestGroup\AdvanceRequestGroupController.List.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceRequestGroup\AdvanceRequestGroupController.List.Export.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceRequestGroup\AdvanceRequestGroupController.Nav.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceRequestGroup\AdvanceRequestGroupController.Tab.Request.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceExpense\AdvanceExpenseController.Tab.Activity.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceExpense\AdvanceExpenseController.Tab.Attachment.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceInventory\AdvanceInventoryController.Tab.Attachment.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceRequest\AdvanceRequestController.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceRequest\AdvanceRequestController.List.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceRequest\AdvanceRequestController.List.Export.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceRequest\AdvanceRequestController.Nav.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceRequest\AdvanceRequestController.Tab.Activity.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceRequest\AdvanceRequestController.Tab.Attachment.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceRequest\AdvanceRequestController.Tab.Attachment.Detail.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceRequest\AdvanceRequestController.Tab.Expense.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceExpense\AdvanceExpenseController.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceExpense\AdvanceExpenseController.List.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceExpense\AdvanceExpenseController.List.Export.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceExpense\AdvanceExpenseController.Nav.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceExpense\AdvanceExpenseController.Tab.Expense.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceInventory\AdvanceInventoryController.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceInventory\AdvanceInventoryController.List.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceInventory\AdvanceInventoryController.List.Export.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceInventory\AdvanceInventoryController.Nav.cs" />
+    <Compile Include="Controllers\Transaction\Advance\AdvanceInventory\AdvanceInventoryController.Tab.Inventory.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementExpense\SettlementExpenseController.Tab.Attachment.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementExpense\SettlementExpenseController.Tab.Activity.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementInventory\SettlementInventoryController.Tab.Attachment.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementInventory\SettlementInventoryController.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementInventory\SettlementInventoryController.List.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementInventory\SettlementInventoryController.List.Export.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementInventory\SettlementInventoryController.Nav.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementInventory\SettlementInventoryController.Tab.Inventory.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementExpense\SettlementExpenseController.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementExpense\SettlementExpenseController.List.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementExpense\SettlementExpenseController.List.Export.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementExpense\SettlementExpenseController.Nav.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementExpense\SettlementExpenseController.Tab.Expense.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementRequest\SettlementRequestController.Tab.Attachment.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementRequest\SettlementRequestController.Tab.Attachment.Detail.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementRequest\SettlementRequestController.Tab.Activity.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementRequest\SettlementRequestController.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementRequest\SettlementRequestController.List.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementRequest\SettlementRequestController.List.Export.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementRequest\SettlementRequestController.Nav.cs" />
+    <Compile Include="Controllers\Transaction\Advance\SettlementRequest\SettlementRequestController.Tab.Expense.cs" />
+    <Compile Include="Controllers\Transaction\Claim\ClaimRequest\ClaimRequestController.Tab.Attachment.cs" />
+    <Compile Include="Controllers\Transaction\Claim\ClaimRequest\ClaimRequestController.Tab.Attachment.Detail.cs" />
+    <Compile Include="Controllers\Transaction\Claim\ClaimRequest\ClaimRequestController.Tab.Activity.cs" />
+    <Compile Include="Controllers\Transaction\Claim\Claim\ClaimController.UpdateItem.cs" />
+    <Compile Include="Controllers\Transaction\Claim\Claim\ClaimController.UpdateItem.Tab.Activity.cs" />
+    <Compile Include="Controllers\Transaction\Claim\Claim\ClaimController.UpdateItem.Tab.Attachment.cs" />
+    <Compile Include="Controllers\Transaction\SellOut\SellOut\SellOutController.cs" />
+    <Compile Include="Controllers\Transaction\SellOut\SellOut\SellOutController.List.cs" />
+    <Compile Include="Controllers\Transaction\SellOut\SellOut\SellOutController.List.Export.cs" />
+    <Compile Include="Controllers\Transaction\SellOut\SellOut\SellOutController.Nav.cs" />
+    <Compile Include="Controllers\Transaction\SellOut\SellOut\SellOutController.Tab.ImportExcel.cs" />
+    <Compile Include="Controllers\Transaction\SellOut\SellOut\SellOutController.Tab.Attachment.cs" />
+    <Compile Include="Controllers\Transaction\SellOut\SellOut\SellOutController.Tab.Attachment.Detail.cs" />
+    <Compile Include="Controllers\Transaction\SellOut\SellOut\SellOutController.Tab.Item.cs" />
+    <Compile Include="Controllers\Transaction\Claim\ClaimRequest\ClaimRequestController.cs" />
+    <Compile Include="Controllers\Transaction\Claim\ClaimRequest\ClaimRequestController.List.cs" />
+    <Compile Include="Controllers\Transaction\Claim\ClaimRequest\ClaimRequestController.List.Export.cs" />
+    <Compile Include="Controllers\Transaction\Claim\ClaimRequest\ClaimRequestController.Nav.cs" />
+    <Compile Include="Controllers\Transaction\Claim\ClaimRequest\ClaimRequestController.Tab.Expense.cs" />
+    <Compile Include="Controllers\Transaction\Claim\Claim\ClaimController.cs" />
+    <Compile Include="Controllers\Transaction\Claim\Claim\ClaimController.List.cs" />
+    <Compile Include="Controllers\Transaction\Claim\Claim\ClaimController.List.Export.cs" />
+    <Compile Include="Controllers\Transaction\Claim\Claim\ClaimController.Nav.cs" />
+    <Compile Include="Controllers\Transaction\Claim\Claim\ClaimController.Tab.Expense.cs" />
+    <Compile Include="Controllers\_Cfl\_CflAdvanceRequestGroup\_CflAdvanceRequestGroupController.List.cs" />
+    <Compile Include="Controllers\_Cfl\_CflAdvanceRequestGroup\_CflAdvanceRequestGroupController.List.Export.cs" />
+    <Compile Include="Controllers\_Cfl\_CflEmployee\_CflEmployeeController.List.cs" />
+    <Compile Include="Controllers\_Cfl\_CflEmployee\_CflEmployeeController.List.Export.cs" />
+    <Compile Include="Controllers\_Cfl\_CflClaimRequest\_CflClaimRequestController.List.cs" />
+    <Compile Include="Controllers\_Cfl\_CflClaimRequest\_CflClaimRequestController.List.Export.cs" />
+    <Compile Include="Controllers\_Cfl\_CflUom\_CflUomController.List.cs" />
+    <Compile Include="Controllers\_Cfl\_CflUom\_CflUomController.List.Export.cs" />
+    <Compile Include="Controllers\_Cfl\_CflSellOutItem\_CflSellOutItemController.List.cs" />
+    <Compile Include="Controllers\_Cfl\_CflSellOutItem\_CflSellOutItemController.List.Export.cs" />
+    <Compile Include="Controllers\_Cfl\_CflProject\_CflProjectController.List.cs" />
+    <Compile Include="Controllers\_Cfl\_CflProject\_CflProjectController.List.Export.cs" />
+    <Compile Include="Controllers\_Cfl\_CflAdvanceInventory\_CflAdvanceInventoryController.List.cs" />
+    <Compile Include="Controllers\_Cfl\_CflAdvanceInventory\_CflAdvanceInventoryController.List.Export.cs" />
+    <Compile Include="Controllers\_Cfl\_CflAdvanceExpense\_CflAdvanceExpenseController.List.cs" />
+    <Compile Include="Controllers\_Cfl\_CflAdvanceExpense\_CflAdvanceExpenseController.List.Export.cs" />
+    <Compile Include="Controllers\_Cfl\_CflAdvanceRequest\_CflAdvanceRequestController.List.cs" />
+    <Compile Include="Controllers\_Cfl\_CflAdvanceRequest\_CflAdvanceRequestController.List.Export.cs" />
+    <Compile Include="Controllers\_Cfl\_CflSettlementRequest\_CflSettlementRequestController.List.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controllers\_Cfl\_CflSettlementRequest\_CflSettlementRequestController.List.Export.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controllers\_Cfl\_CflBatchNumber\_CflBatchNumberController.List.cs" />
+    <Compile Include="Controllers\_Cfl\_CflBatchNumber\_CflBatchNumberController.List.Export.cs" />
+    <Compile Include="Controllers\_Cfl\_CflWhs\_CflWhsController.List.cs" />
+    <Compile Include="Controllers\_Cfl\_CflWhs\_CflWhsController.List.Export.cs" />
+    <Compile Include="Controllers\_LoginApproval\_LoginApprovalController.cs" />
+    <Compile Include="Controllers\Setting\AlertGroup\AlertGroupController.cs" />
+    <Compile Include="Controllers\Setting\AlertGroup\AlertGroupController.List.cs" />
+    <Compile Include="Controllers\Setting\AlertGroup\AlertGroupController.List.Export.cs" />
+    <Compile Include="Controllers\Setting\AlertGroup\AlertGroupController.Nav.cs" />
+    <Compile Include="Controllers\Setting\Alert\AlertController.cs" />
+    <Compile Include="Controllers\Setting\Alert\AlertController.List.cs" />
+    <Compile Include="Controllers\Setting\Alert\AlertController.List.Export.cs" />
+    <Compile Include="Controllers\Setting\Alert\AlertController.Nav.cs" />
+    <Compile Include="Controllers\Setting\Approval\ApprovalController.cs" />
+    <Compile Include="Controllers\Setting\Approval\ApprovalController.List.cs" />
+    <Compile Include="Controllers\Setting\Approval\ApprovalController.List.Export.cs" />
+    <Compile Include="Controllers\Setting\Approval\ApprovalController.Nav.cs" />
+    <Compile Include="Controllers\Setting\GeneralSetting\GeneralSettingController.cs" />
+    <Compile Include="Controllers\Setting\Layout\LayoutController.cs" />
+    <Compile Include="Controllers\Setting\Layout\LayoutController.DownloadRpt.cs" />
+    <Compile Include="Controllers\Setting\Layout\LayoutController.List.cs" />
+    <Compile Include="Controllers\Setting\Layout\LayoutController.List.Export.cs" />
+    <Compile Include="Controllers\Setting\Layout\LayoutController.Nav.cs" />
+    <Compile Include="Controllers\Setting\QueryGroup\QueryGroupController.cs" />
+    <Compile Include="Controllers\Setting\QueryGroup\QueryGroupController.List.cs" />
+    <Compile Include="Controllers\Setting\QueryGroup\QueryGroupController.List.Export.cs" />
+    <Compile Include="Controllers\Setting\QueryGroup\QueryGroupController.Nav.cs" />
+    <Compile Include="Controllers\Setting\Query\QueryController.cs" />
+    <Compile Include="Controllers\Setting\Query\QueryController.List.cs" />
+    <Compile Include="Controllers\Setting\Query\QueryController.List.Export.cs" />
+    <Compile Include="Controllers\Setting\Query\QueryController.Nav.cs" />
+    <Compile Include="Controllers\Setting\ReportGroup\ReportGroupController.cs" />
+    <Compile Include="Controllers\Setting\ReportGroup\ReportGroupController.List.cs" />
+    <Compile Include="Controllers\Setting\ReportGroup\ReportGroupController.List.Export.cs" />
+    <Compile Include="Controllers\Setting\ReportGroup\ReportGroupController.Nav.cs" />
+    <Compile Include="Controllers\Setting\Report\ReportController.cs" />
+    <Compile Include="Controllers\Setting\Report\ReportController.DownloadRpt.cs" />
+    <Compile Include="Controllers\Setting\Report\ReportController.List.cs" />
+    <Compile Include="Controllers\Setting\Report\ReportController.List.Export.cs" />
+    <Compile Include="Controllers\Setting\Report\ReportController.Nav.cs" />
+    <Compile Include="Controllers\_GetData\_GetDataController.cs" />
+    <Compile Include="Controllers\Report\ReportCustom\ReportCustomController.cs" />
+    <Compile Include="Controllers\Report\ReportCustom\ReportCustomController.Print.cs" />
+    <Compile Include="Controllers\Report\ReportQuery\ReportQueryController.cs" />
+    <Compile Include="Controllers\Report\ReportQuery\ReportQueryController.ListDetail.cs" />
+    <Compile Include="Controllers\Report\ReportQuery\ReportQueryController.ListDetail.Export.cs" />
+    <Compile Include="Controllers\Report\ReportAlert\ReportAlertController.ListDetail.Export.cs" />
+    <Compile Include="Controllers\Report\ReportAlert\ReportAlertController.cs" />
+    <Compile Include="Controllers\Report\ReportAlert\ReportAlertController.ListDetail.cs" />
+    <Compile Include="Controllers\_Alert\_AlertController.List.cs" />
+    <Compile Include="Controllers\_Cfl\_CflDynamic\_CflDynamicController.List.cs" />
+    <Compile Include="Controllers\_Cfl\_CflDynamic\_CflDynamicController.List.Export.cs" />
+    <Compile Include="Controllers\_Cfl\_CflCoa\_CflCoaController.List.cs" />
+    <Compile Include="Controllers\_Cfl\_CflCoa\_CflCoaController.List.Export.cs" />
+    <Compile Include="Controllers\_CrystalReport\_CrystalReportController.cs" />
+    <Compile Include="Controllers\_ViewJe\_ViewJeController.cs" />
+    <Compile Include="IduRazorViewEngine.cs" />
+    <Compile Include="Controllers\Authentication\ChangePassword\ChangePasswordController.cs" />
+    <Compile Include="Controllers\_Cfl\_CflItem\_CflItemController.List.cs" />
+    <Compile Include="Controllers\_Cfl\_CflItem\_CflItemController.List.Export.cs" />
+    <Compile Include="Controllers\_Cfl\_CflBp\_CflBpController.List.Export.cs" />
+    <Compile Include="Controllers\_Cfl\_CflBp\_CflBpController.List.cs" />
+    <Compile Include="Controllers\Authentication\User\UserController.cs" />
+    <Compile Include="Controllers\Authentication\User\UserController.List.Export.cs" />
+    <Compile Include="Controllers\Authentication\User\UserController.List.cs" />
+    <Compile Include="Controllers\Authentication\User\UserController.Nav.cs" />
+    <Compile Include="Controllers\Authentication\Role\RoleController.Nav.cs" />
+    <Compile Include="Controllers\Authentication\Role\RoleController.List.cs" />
+    <Compile Include="Controllers\Authentication\Role\RoleController.List.Export.cs" />
+    <Compile Include="Controllers\BaseController.cs" />
+    <Compile Include="Controllers\Authentication\Role\RoleController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Rpts\Rpt.aspx.cs">
+      <DependentUpon>Rpt.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Rpts\Rpt.aspx.designer.cs">
+      <DependentUpon>Rpt.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Themes\" />
+    <Folder Include="Areas\Admin\View\" />
+    <Folder Include="Content\Attachment\AdvanceRequest\" />
+    <Folder Include="Content\Attachment\ClaimRequest\" />
+    <Folder Include="Content\Attachment\HotelMatchingBilling\" />
+    <Folder Include="Content\Attachment\IncentiveInquiry\" />
+    <Folder Include="Content\Attachment\MiceInquiry\" />
+    <Folder Include="Content\Attachment\SellOut\" />
+    <Folder Include="Content\Attachment\SettlementRequest\" />
+    <Folder Include="Content\Attachment\TicketReservation\" />
+    <Folder Include="Content\Attachment\TourCode\" />
+    <Folder Include="Content\HtmlEditor\TicketAirlineConfirmation\Images\" />
+    <Folder Include="Content\HtmlEditor\TicketAirlineConfirmation\Thumbnails\" />
+    <Folder Include="Content\HtmlEditor\TicketReservation\Attachment\" />
+    <Folder Include="Content\HtmlEditor\TicketReservation\Images\" />
+    <Folder Include="Content\HtmlEditor\TicketReservation\Thumbnails\" />
+    <Folder Include="Content\Temp\" />
+    <Folder Include="Content\Upload\" />
+    <Folder Include="Models\" />
+    <Folder Include="Rpts\Layout\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Rpts\Report1.rpt" />
+    <EmbeddedResource Include="Rpts\Report2.rpt" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="Microsoft.Office.Core">
+      <Guid>{2DF8D04C-5BFA-101B-BDE5-00AA0044DE52}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>7</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="Microsoft.Office.Interop.Excel">
+      <Guid>{00020813-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>9</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="SAPbobsCOM">
+      <Guid>{FC8030BE-F5D2-4B8E-8F92-44228FE30100}</Guid>
+      <VersionMajor>10</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="stdole">
+      <Guid>{00020430-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BKK_APP_DI\BKK_APP_DI.csproj">
+      <Project>{e939a90b-5f9b-41ba-ab6f-7a28f5999f36}</Project>
+      <Name>BKK_APP_DI</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>58488</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:58488/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>http://localhost/BKK_APP</CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

@@ -1,0 +1,290 @@
+﻿ 
+@model  Models.Report.ApprovalDecision.ApprovalDecisionModel
+  
+@Html.DevExpress().TextBox(
+        settings =>
+        {
+            settings.Name = "Id";
+            settings.ControlStyle.CssClass = "editor";
+            settings.ClientVisible = false;
+            settings.ShowModelErrors = true;
+            settings.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+            settings.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+        }
+
+    ).Bind(Model.Id).GetHtml()
+ 
+
+@Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "formLayout";
+    settings.EncodeHtml = false;
+    settings.Width = Unit.Percentage(100);
+    settings.AlignItemCaptionsInAllGroups = true;
+    settings.ShowItemCaptionColon = false;
+
+
+    var groupItem = settings.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.Caption = "Approval Decision";
+        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        itemSettings.GroupBoxStyle.Caption.Paddings.Padding = 5;
+        itemSettings.GroupBoxStyle.Caption.Paddings.PaddingTop = 20;
+        itemSettings.GroupBoxStyle.Caption.Font.Size = 14;
+        itemSettings.GroupBoxStyle.Caption.ForeColor = System.Drawing.Color.Orange;
+    });
+
+    var groupItem_2 = groupItem.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        itemSettings.ShowCaption = DefaultBoolean.False;
+        itemSettings.ColCount = 1;
+
+    });
+
+    var groupItem_3 = groupItem.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        itemSettings.ShowCaption = DefaultBoolean.False;
+        itemSettings.ColCount = 2;
+
+    });
+
+    var groupItem_Col1 = groupItem_2.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        itemSettings.ShowCaption = DefaultBoolean.False;
+        itemSettings.ColCount = 1;
+    });
+
+    var groupItem_Col2 = groupItem_3.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        itemSettings.ShowCaption = DefaultBoolean.False;
+        itemSettings.ColCount = 1;
+
+    });
+
+
+    groupItem_Col1.Items.Add(
+    itemSettings =>
+    {
+        itemSettings.Caption = "Trans Date";
+    }
+    )
+    .SetNestedContent(() =>
+    {
+        ViewContext.Writer.Write("<table><tr><td style=\"padding-right:5px;\">");
+
+        Html.DevExpress().DateEditFor(i => i.DateFrom, s =>
+        {
+            s.Name = "DateFrom";
+            s.Width = 100;
+            s.ShowModelErrors = true;
+            //s.ReadOnly = ViewBag.ReadOnly;
+            s.ControlStyle.CssClass = "editor";
+            s.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+            s.Properties.NullText = "dd/MM/yyyy";
+            s.Properties.EditFormat = EditFormat.Custom;
+            s.Properties.EditFormatString = "dd/MM/yyyy";
+            s.Properties.DisplayFormatString = "dd/MM/yyyy";
+            s.Properties.ValidationSettings.Display = Display.Dynamic;
+            //s.ReadOnly = (Model.Status == "Posted") ? true : false;
+            s.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+
+            //s.Properties.ClientSideEvents.ValueChanged = "CheckInDateOnValueChanged";
+
+        }).Render();
+
+        ViewContext.Writer.Write("</td><td> To &nbsp; <td>");
+
+        Html.DevExpress().DateEditFor(i => i.DateTo, s =>
+        {
+            s.Name = "DateTo";
+            s.Width = 100;
+            s.ShowModelErrors = true;
+            //s.ReadOnly = ViewBag.ReadOnly;
+            s.ControlStyle.CssClass = "editor";
+            s.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+            s.Properties.NullText = "dd/MM/yyyy";
+            s.Properties.EditFormat = EditFormat.Custom;
+            s.Properties.EditFormatString = "dd/MM/yyyy";
+            s.Properties.DisplayFormatString = "dd/MM/yyyy";
+            s.Properties.ValidationSettings.Display = Display.Dynamic;
+            //s.ReadOnly = (Model.Status == "Posted") ? true : false;
+            s.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+
+            //s.Properties.ClientSideEvents.ValueChanged = "CheckInDateOnValueChanged";
+
+        }).Render();
+
+        ViewContext.Writer.Write("</td></tr></table>");
+    });
+
+
+    groupItem_Col1.Items.Add(m => Model.Originator, itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        itemSettings.FieldName = "Originator";
+        itemSettings.Caption = "Originator";
+
+        ComboBoxSettings cbo = (ComboBoxSettings)itemSettings.NestedExtensionSettings;
+        cbo.Properties.DropDownStyle = DropDownStyle.DropDownList;
+        cbo.ReadOnly = false;
+        cbo.Name = "Originator";
+        cbo.ShowModelErrors = false;
+        cbo.Properties.TextField = "UserName";
+        cbo.Properties.ValueField = "Id";
+        cbo.Properties.ValueType = typeof(string);
+        cbo.Properties.IncrementalFilteringMode = IncrementalFilteringMode.Contains;
+
+        cbo.Properties.DataSource = Models._Utils.GeneralGetList.GetUsers();
+
+        cbo.ControlStyle.CssClass = "editornoimage";
+        cbo.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+
+
+    });
+
+    groupItem.Items.AddEmptyItem().Height = 10;
+
+    var groupItem_btn = groupItem_Col2.Items.AddGroupItem(groupBtnSettings =>
+    {
+        groupBtnSettings.CellStyle.Paddings.Padding = 0;
+        groupBtnSettings.Caption = "";
+        groupBtnSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        groupBtnSettings.HorizontalAlign = FormLayoutHorizontalAlign.Left;
+        groupBtnSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        groupBtnSettings.ColCount = 3;
+        groupBtnSettings.Width = 100;
+
+        //groupBtnSettings.Items.AddEmptyItem().Height = 25;  
+
+        groupBtnSettings.Items.Add(itemSettings =>
+        {
+            itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+            var btnSettings = (ButtonSettings)itemSettings.NestedExtensionSettings;
+            btnSettings.Name = "btnListFind";
+            btnSettings.Text = "Find";
+            btnSettings.Width = 20;
+            btnSettings.ClientSideEvents.Click = "OnClickBtnFind";
+
+            btnSettings.ImagePosition = ImagePosition.Left;
+            btnSettings.Images.Image.Url = "~/Content/Images/button/b_find.png";
+            //btnSettings.Images.Image.Height = 20;
+            //btnSettings.Styles.Style.ImageSpacing = 1;
+            btnSettings.Styles.Style.Paddings.Padding = 0;
+        });
+
+        groupBtnSettings.Items.Add(itemSettings =>
+        {
+            itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+            itemSettings.VerticalAlign = FormLayoutVerticalAlign.Top;
+            itemSettings.Name = "grpBtnUpdate";
+
+            var btnSettings = (ButtonSettings)itemSettings.NestedExtensionSettings;
+            btnSettings.Name = "btnUpdate";
+            btnSettings.Text = "Approve";
+            btnSettings.Width = 20;
+            btnSettings.ClientSideEvents.Click = "OnClickBtnUpdate";
+
+            btnSettings.ImagePosition = ImagePosition.Left;
+            btnSettings.Images.Image.Url = "~/Content/Images/button/b_update.png";
+            //btnSettings.Images.Image.Height = 20;
+            //btnSettings.Styles.Style.ImageSpacing = 1;
+            btnSettings.Styles.Style.Paddings.Padding = 0;
+        });
+
+
+
+        groupBtnSettings.Items.Add(itemSettings =>
+        {
+            itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+            itemSettings.VerticalAlign = FormLayoutVerticalAlign.Top;
+            var btnSettings = (ButtonSettings)itemSettings.NestedExtensionSettings;
+            btnSettings.Name = "btnNew";
+            btnSettings.Text = "Reset";
+            btnSettings.Width = 20;
+            btnSettings.ClientSideEvents.Click = "OnClickBtnReset";
+
+            btnSettings.ImagePosition = ImagePosition.Left;
+            btnSettings.Images.Image.Url = "~/Content/Images/button/b_new.png";
+            //btnSettings.Images.Image.Height = 20;
+            //btnSettings.Styles.Style.ImageSpacing = 1;
+            btnSettings.Styles.Style.Paddings.Padding = 0;
+
+        });
+
+
+    });
+
+    var groupItem_btn2 = groupItem_3.Items.AddGroupItem(groupBtnSettings =>
+    {
+        groupBtnSettings.CellStyle.Paddings.Padding = 0;
+        groupBtnSettings.Caption = "";
+        groupBtnSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        groupBtnSettings.HorizontalAlign = FormLayoutHorizontalAlign.Right;
+        groupBtnSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        groupBtnSettings.ColCount = 2;
+        groupBtnSettings.Width = 100;
+
+        //groupBtnSettings.Items.AddEmptyItem().Height = 25;  
+
+        groupBtnSettings.Items.Add(itemSettings =>
+        {
+            itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+            var btnSettings = (ButtonSettings)itemSettings.NestedExtensionSettings;
+            btnSettings.Name = "btnReject";
+            btnSettings.Text = "Reject";
+            btnSettings.Width = 20;
+            btnSettings.ClientSideEvents.Click = "OnClickBtnReject";
+
+            btnSettings.ImagePosition = ImagePosition.Left;
+            btnSettings.Images.Image.Url = "~/Content/Images/button/b_delete.png";
+            //btnSettings.Images.Image.Height = 20;
+            //btnSettings.Styles.Style.ImageSpacing = 1;
+            btnSettings.Styles.Style.Paddings.Padding = 0;
+        });
+    });
+
+
+    groupItem.Items.AddTabbedGroupItem(group =>
+    {
+        group.Name = "TabDetail";
+        group.ColSpan = 1;
+        group.Width = Unit.Percentage(100);
+        group.Height = Unit.Percentage(100);
+        group.PageControl.ContentStyle.Paddings.Padding = 3;
+        group.PageControl.ContentStyle.Paddings.PaddingTop = 0;
+
+
+        group.Items.Add(item =>
+        {
+
+            item.Name = "TabApproval";
+            item.Caption = "Transaction  ";
+
+            item.SetNestedContent(() =>
+            {
+                ViewContext.Writer.Write("<div id='DivApprovalDecisionApprovalDetail'>");
+                ViewContext.Writer.Write(
+                    Html.Partial("Partial/ApprovalDecision_Form_TabApproval_List_Partial", Model.ListApprovals_)
+                 );
+                ViewContext.Writer.Write("<div/");
+            });
+
+        });
+
+
+
+    });
+
+}).GetHtml()
+
+
+

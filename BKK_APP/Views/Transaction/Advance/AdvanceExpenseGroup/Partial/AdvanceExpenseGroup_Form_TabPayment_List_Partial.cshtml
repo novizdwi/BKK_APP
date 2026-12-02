@@ -1,0 +1,477 @@
+﻿@using Models;
+
+@model Models.Transaction.AdvanceExpenseGroup.AdvanceExpenseGroupModel  
+
+@Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "formPayment";
+    settings.EncodeHtml = false;
+    settings.Width = Unit.Percentage(98);
+    settings.AlignItemCaptionsInAllGroups = true;
+    settings.ShowItemCaptionColon = false;
+
+    var groupItem = settings.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+    });
+
+
+    groupItem.Items.AddTabbedGroupItem(group =>
+    {
+        //group.ColSpan = 2;
+        group.Name = "TabPayment";
+        group.Width = Unit.Percentage(100);
+        group.Height = Unit.Percentage(100);
+        group.PageControl.ContentStyle.Paddings.Padding = 3;
+        group.PageControl.ContentStyle.Paddings.PaddingTop = 0;
+
+        //1 Cash
+        //group.Items.Add(item =>
+        //{
+        //    item.Name = "TabCash";
+        //    item.Caption = "Cash ";
+        //    item.SetNestedContent(() =>
+        //    {
+        //        @Html.DevExpress().FormLayout(settingtab =>
+        //        {
+        //            settingtab.Name = "formLayoutTabCash";
+        //            settingtab.EncodeHtml = false;
+
+        //            settingtab.Width = Unit.Percentage(100);
+        //            settingtab.AlignItemCaptionsInAllGroups = true;
+        //            settingtab.ShowItemCaptionColon = false;
+
+        //            var groupItemtab = settingtab.Items.AddGroupItem(itemSettings =>
+        //            {
+        //                itemSettings.Caption = "";
+        //                itemSettings.ShowCaption = DefaultBoolean.False;
+        //                itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        //                itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        //                itemSettings.ColCount = 1;
+
+
+
+        //            });
+
+        //            var groupItem_Col1 = groupItemtab.Items.AddGroupItem(itemSettings =>
+        //            {
+
+        //                itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Top;
+        //                itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        //                itemSettings.ShowCaption = DefaultBoolean.False;
+        //                itemSettings.ColCount = 1;
+        //                itemSettings.Width = 400;
+        //            });
+
+
+        //            groupItem_Col1.Items.Add(itemSettings =>
+        //            {
+        //                itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+        //                itemSettings.Caption = "Cash Account";
+        //                itemSettings.FieldName = "CashCoaCode";
+        //                itemSettings.ClientVisible = false;
+
+        //                var txt = (TextBoxSettings)itemSettings.NestedExtensionSettings;
+        //                txt.Name = "CashCoaCode";
+        //                txt.ReadOnly = true;
+        //                txt.ShowModelErrors = true;
+        //                txt.ControlStyle.CssClass = "editor";
+        //                txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        //                txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+        //            });
+
+
+        //            groupItem_Col1.Items.Add(itemSettings =>
+        //            {
+        //                itemSettings.Caption = "Cash Account";
+
+        //            })
+        //           .SetNestedContent(() =>
+        //           {
+
+        //               Html.DevExpress().ComboBoxFor(i => i.CashCoaName, cbo =>
+        //               {
+        //                   cbo.Name = "CashCoaName";
+        //                   cbo.ShowModelErrors = true;
+        //                   cbo.ReadOnly = true;
+        //                   cbo.Width = 300;
+        //                   cbo.Properties.DropDownStyle = DropDownStyle.DropDown;
+
+        //                   cbo.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+        //                   cbo.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        //                   cbo.Properties.ValidationSettings.Display = Display.Dynamic;
+
+        //                   cbo.Properties.DropDownButton.Visible = false;
+
+        //                   if (!ViewBag.ReadOnly)
+        //                   {
+        //                       cbo.Properties.ButtonStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+
+        //                       EditButton lookUpButton = new EditButton();
+        //                       lookUpButton.Text = "";
+        //                       lookUpButton.ToolTip = "Look up";
+        //                       lookUpButton.Image.Url = "~/Content/Images/button/b_find.png";
+
+        //                       EditButton clearButton = new EditButton();
+        //                       clearButton.Text = "";
+        //                       clearButton.ToolTip = "Clear";
+        //                       clearButton.Image.Url = "~/Content/Images/button/b_clear.png";
+
+        //                       cbo.Properties.Buttons.Add(lookUpButton);
+        //                       cbo.Properties.Buttons.Add(clearButton);
+        //                       cbo.Properties.ClientSideEvents.ButtonClick = "function(s, e){ BtnCflCoaCashPopupListOnClick(s,e); }";
+        //                   }
+
+        //               }).Render();
+
+        //           });
+
+        //            groupItem_Col1.Items.Add(itemSettings =>
+        //            {
+        //                itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.SpinEdit;
+        //                itemSettings.Caption = "Total Cash";
+        //                itemSettings.FieldName = "CashAmountTc";
+
+        //                var txt = (SpinEditSettings)itemSettings.NestedExtensionSettings;
+        //                txt.Name = "CashAmountTc";
+        //                txt.ShowModelErrors = true;
+        //                txt.ControlStyle.CssClass = "editor";
+        //                txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        //                txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+        //                txt.Width = 150;
+        //                txt.Properties.NumberType = SpinEditNumberType.Float;
+        //                txt.Properties.DisplayFormatString = "#,###.00";
+        //                txt.ControlStyle.HorizontalAlign = HorizontalAlign.Right;
+        //                txt.Properties.AllowMouseWheel = false;
+
+        //                //txt.Properties.ClientSideEvents.ValueChanged = "function(s, e){ CashAmountTcOnValueChanged(s,e); }";  
+
+        //                txt.ReadOnly = ViewBag.ReadOnly;
+        //                txt.Properties.SpinButtons.ShowIncrementButtons = false;
+
+        //                if (!ViewBag.ReadOnly)
+        //                {
+        //                    EditButton copyButton = new EditButton();
+        //                    copyButton.Text = "";
+        //                    copyButton.ToolTip = "Copy Balance Due";
+        //                    copyButton.Image.Url = "~/Content/Images/button/b_duplicate.png";
+        //                    copyButton.Image.Width = 15;
+        //                    copyButton.Enabled = !ViewBag.ReadOnly;
+
+        //                    txt.Properties.Buttons.Add(copyButton);
+        //                    txt.Properties.ClientSideEvents.ButtonClick = "function(s, e){ BtnCopyCashBalanceOnClick(s,e); }";
+        //                }
+        //            });
+
+        //            groupItem_Col1.Items.Add(itemSettings =>
+        //            {
+        //                itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+        //                itemSettings.Caption = "IsCashRelevantCashFlow";
+        //                itemSettings.FieldName = "IsCashRelevantCashFlow";
+        //                itemSettings.ClientVisible = false;
+
+        //                var txt = (TextBoxSettings)itemSettings.NestedExtensionSettings;
+        //                txt.Name = "IsCashRelevantCashFlow";
+        //                txt.ReadOnly = true;// (Model.FormMode == Models.FormModeEnum.New) ? false : true;
+        //                txt.ShowModelErrors = true;
+        //                txt.ControlStyle.CssClass = "editor";
+        //                txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        //                txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        //            });
+
+        //            groupItem_Col1.Items.Add(x => x.CashCFWId, itemSettings =>
+        //            {
+        //                itemSettings.Name = "grpCashCFWId";
+        //                itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        //                itemSettings.Caption = "Primary Form Type";
+        //                itemSettings.FieldName = "CashCFWId";
+
+        //                ComboBoxSettings cbo = (ComboBoxSettings)itemSettings.NestedExtensionSettings;
+        //                cbo.Properties.DropDownStyle = DropDownStyle.DropDownList;
+        //                cbo.Name = "CashCFWId";
+        //                cbo.ShowModelErrors = true;
+        //                cbo.Properties.TextField = "CFWName";
+        //                cbo.Properties.ValueField = "CFWId";
+        //                cbo.Properties.ValueType = typeof(string);
+        //                cbo.Properties.IncrementalFilteringMode = IncrementalFilteringMode.Contains;
+        //                cbo.Properties.DataSource = Models._Utils.GeneralGetList.GetCashFlowList();
+        //                cbo.Width = 300;
+        //                cbo.ReadOnly = ViewBag.ReadOnly;
+        //                cbo.ControlStyle.CssClass = "editor";
+        //                cbo.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        //                cbo.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        //                cbo.Properties.DropDownButton.Visible = false;
+
+        //                if (!ViewBag.ReadOnly)
+        //                {
+        //                    cbo.Properties.ButtonStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+
+        //                    EditButton clearButton = new EditButton();
+        //                    clearButton.Text = "";
+        //                    clearButton.ToolTip = "Clear";
+        //                    clearButton.Image.Url = "~/Content/Images/button/b_clear.png";
+        //                    clearButton.Image.Width = 15;
+
+        //                    cbo.Properties.Buttons.Add(clearButton);
+        //                    cbo.Properties.ClientSideEvents.ButtonClick = "function(s, e){ BtnClearCashCFWOnClick(s,e); }";
+        //                }
+
+        //            });
+
+        //        }).GetHtml();
+        //    });
+        //});
+
+
+
+
+        //2 Bank Transfer
+        group.Items.Add(item =>
+        {
+            item.Name = "TabTransfer";
+            item.Caption = "Bank Transfer";
+            item.SetNestedContent(() =>
+            {
+                @Html.DevExpress().FormLayout(settingtab =>
+                {
+                    settingtab.Name = "formLayoutTabTransfer";
+                    settingtab.EncodeHtml = false;
+
+                    settingtab.Width = Unit.Percentage(100);
+                    settingtab.AlignItemCaptionsInAllGroups = true;
+                    settingtab.ShowItemCaptionColon = false;
+
+                    var groupItemtab = settingtab.Items.AddGroupItem(itemSettings =>
+                    {
+                        itemSettings.Caption = "";
+                        itemSettings.ShowCaption = DefaultBoolean.False;
+                        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+                        itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+                        itemSettings.ColCount = 1;
+
+
+                    });
+
+                    var groupItem_Col1 = groupItemtab.Items.AddGroupItem(itemSettings =>
+                    {
+
+                        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Top;
+                        itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+                        itemSettings.ShowCaption = DefaultBoolean.False;
+                        itemSettings.ColCount = 1;
+                    });
+
+
+
+                    groupItem_Col1.Items.Add(itemSettings =>
+                    {
+                        itemSettings.Name = "grpTransferCoaCode";
+                        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                        itemSettings.Caption = "Bank Transfer Account";
+                        itemSettings.FieldName = "TransferCoaCode";
+                        itemSettings.ClientVisible = false;
+
+                        var txt = (TextBoxSettings)itemSettings.NestedExtensionSettings;
+                        txt.Name = "TransferCoaCode";
+                        txt.ReadOnly = true;
+                        txt.ShowModelErrors = true;
+                        txt.ControlStyle.CssClass = "editor";
+                        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+                        txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+                    });
+
+                    groupItem_Col1.Items.Add(itemSettings =>
+                    {
+                        itemSettings.Name = "grpTransferCoaName";
+                        itemSettings.Caption = "Bank Transfer Account";
+
+                    })
+                  .SetNestedContent(() =>
+                  {
+
+                      Html.DevExpress().ComboBoxFor(i => i.TransferCoaName, cbo =>
+                      {
+                          cbo.Name = "TransferCoaName";
+                          cbo.ShowModelErrors = true;
+                          cbo.ReadOnly = true;
+                          cbo.Width = 300;
+                          cbo.Properties.DropDownStyle = DropDownStyle.DropDown;
+
+                          cbo.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+                          cbo.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+                          cbo.Properties.ValidationSettings.Display = Display.Dynamic;
+
+                          cbo.Properties.DropDownButton.Visible = false;
+
+                          if (!ViewBag.ReadOnly)
+                          {
+                              cbo.Properties.ButtonStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+
+                              EditButton lookUpButton = new EditButton();
+                              lookUpButton.Text = "";
+                              lookUpButton.ToolTip = "Look up";
+                              lookUpButton.Image.Url = "~/Content/Images/button/b_find.png";
+
+                              EditButton clearButton = new EditButton();
+                              clearButton.Text = "";
+                              clearButton.ToolTip = "Clear";
+                              clearButton.Image.Url = "~/Content/Images/button/b_clear.png";
+
+                              cbo.Properties.Buttons.Add(lookUpButton);
+                              cbo.Properties.Buttons.Add(clearButton);
+                              cbo.Properties.ClientSideEvents.ButtonClick = "function(s, e){ BtnCflCoaTransferPopupListOnClick(s,e); }";
+
+                          }
+
+                      }).Render();
+
+                  });
+
+
+                    groupItem_Col1.Items.Add(itemSettings =>
+                    {
+                        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.SpinEdit;
+                        itemSettings.Caption = "Total Bank Transfer";
+                        itemSettings.FieldName = "TransferAmountTc";
+
+                        var txt = (SpinEditSettings)itemSettings.NestedExtensionSettings;
+                        txt.Name = "TransferAmountTc";
+                        txt.ShowModelErrors = true;
+                        txt.ControlStyle.CssClass = "editor";
+                        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+                        txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+                        txt.Width = 150;
+                        txt.Properties.NumberType = SpinEditNumberType.Float;
+                        txt.Properties.DisplayFormatString = "#,###.00";
+                        txt.ControlStyle.HorizontalAlign = HorizontalAlign.Right;
+                        txt.Properties.AllowMouseWheel = false;
+
+                        //txt.Properties.ClientSideEvents.ValueChanged = "function(s, e){ TransferAmountTcOnValueChanged(s,e); }"; 
+
+                        txt.ReadOnly = ViewBag.ReadOnly;
+                        txt.Properties.SpinButtons.ShowIncrementButtons = false;
+
+                        if (!ViewBag.ReadOnly)
+                        {
+                            EditButton copyButton = new EditButton();
+                            copyButton.Text = "";
+                            copyButton.ToolTip = "Copy Balance Due";
+                            copyButton.Image.Url = "~/Content/Images/button/b_duplicate.png";
+                            copyButton.Image.Width = 15;
+                            copyButton.Enabled = !ViewBag.ReadOnly;
+
+                            txt.Properties.Buttons.Add(copyButton);
+                            txt.Properties.ClientSideEvents.ButtonClick = "function(s, e){ BtnCopyBankBalanceOnClick(s,e); }";
+                        }
+                    });
+
+
+                    groupItem_Col1.Items.Add(itemSettings =>
+                    {
+                        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+                        itemSettings.Caption = "Transfer Date";
+                        itemSettings.FieldName = "TransferDate";
+
+                        var txt = (DateEditSettings)itemSettings.NestedExtensionSettings;
+                        txt.Name = "TransferDate";
+                        txt.ShowModelErrors = true;
+
+                        txt.ControlStyle.CssClass = "editor";
+                        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+                        txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+                        txt.Properties.NullText = "dd/MM/yyyy";
+                        txt.Properties.EditFormat = EditFormat.Custom;
+                        txt.Properties.EditFormatString = "dd/MM/yyyy";
+                        txt.Properties.DisplayFormatInEditMode = true;
+
+                        txt.Width = 100;
+                        txt.Properties.ClientSideEvents.ParseDate = "function (s,e){ { ParseDateEdit(s,e); } }";
+
+                        txt.ReadOnly = ViewBag.ReadOnly;
+                    });
+
+                    groupItem_Col1.Items.Add(itemSettings =>
+                    {
+                        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                        itemSettings.Caption = "Transfer Ref No<span id='TransferRefNo__Mandatory' class='dxflRequired_Metropolis'></span>";
+                        itemSettings.FieldName = "TransferRefNo";
+
+                        var txt = (TextBoxSettings)itemSettings.NestedExtensionSettings;
+                        txt.Name = "TransferRefNo";
+                        //txt.ReadOnly = true;// (Model.FormMode == Models.FormModeEnum.New) ? false : true;
+                        txt.ShowModelErrors = true;
+                        txt.ControlStyle.CssClass = "editor";
+                        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+                        txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+
+                        txt.ReadOnly = ViewBag.ReadOnly;
+                    });
+
+                    groupItem_Col1.Items.Add(itemSettings =>
+                    {
+                        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                        itemSettings.Caption = "IsTransferRelevantCashFlow";
+                        itemSettings.FieldName = "IsTransferRelevantCashFlow";
+                        itemSettings.ClientVisible = false;
+
+                        var txt = (TextBoxSettings)itemSettings.NestedExtensionSettings;
+                        txt.Name = "IsTransferRelevantCashFlow";
+                        txt.ReadOnly = true;// (Model.FormMode == Models.FormModeEnum.New) ? false : true;
+                        txt.ShowModelErrors = true;
+                        txt.ControlStyle.CssClass = "editor";
+                        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+                        txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+                    });
+
+                    groupItem_Col1.Items.Add(x => x.TransferCFWId, itemSettings =>
+                    {
+                        itemSettings.Name = "grpTransferCFWId";
+                        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+                        itemSettings.Caption = "Primary Form Type";
+                        itemSettings.FieldName = "TransferCFWId";
+
+                        ComboBoxSettings cbo = (ComboBoxSettings)itemSettings.NestedExtensionSettings;
+                        cbo.Properties.DropDownStyle = DropDownStyle.DropDownList;
+                        cbo.Name = "TransferCFWId";
+                        cbo.ShowModelErrors = true;
+                        cbo.Properties.TextField = "CFWName";
+                        cbo.Properties.ValueField = "CFWId";
+                        cbo.Properties.ValueType = typeof(string);
+                        cbo.Properties.IncrementalFilteringMode = IncrementalFilteringMode.Contains;
+                        cbo.Properties.DataSource = Models._Utils.GeneralGetList.GetCashFlowList();
+                        cbo.ReadOnly = ViewBag.ReadOnly;
+                        cbo.ControlStyle.CssClass = "editor";
+                        cbo.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+                        cbo.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+                        cbo.Width = 300;
+
+                        cbo.Properties.DropDownButton.Visible = false;
+                        if (!ViewBag.ReadOnly)
+                        {
+                            cbo.Properties.ButtonStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+
+                            EditButton clearButton = new EditButton();
+                            clearButton.Text = "";
+                            clearButton.ToolTip = "Clear";
+                            clearButton.Image.Url = "~/Content/Images/button/b_clear.png";
+                            clearButton.Image.Width = 15;
+
+                            cbo.Properties.Buttons.Add(clearButton);
+                            cbo.Properties.ClientSideEvents.ButtonClick = "function(s, e){ BtnClearTransferCFWOnClick(s,e); }";
+                        }
+
+                    });
+
+
+                }).GetHtml();
+            });
+        });
+
+
+    });
+
+
+
+
+}).GetHtml()

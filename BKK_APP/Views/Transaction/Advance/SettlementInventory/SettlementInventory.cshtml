@@ -1,0 +1,1019 @@
+﻿@*@{ Layout = "~/Views/Shared/_test2Layout.cshtml"; }*@
+
+
+@using Models._Cfl;
+@if (false)
+{
+    <script src="~/Scripts/ASPxScriptIntelliSense.js" type="text/javascript"></script>
+    <script src="~/Scripts/jquery-2.2.0.intellisense.js"></script>
+    <script src="~/Scripts/Test/DXR.js"></script>
+
+}
+
+
+
+@model Models.Transaction.SettlementInventory.SettlementInventoryModel
+
+
+@{
+    ViewBag.Title = "Settlement Inventory";
+}
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        SetBtnStatus();
+
+    }
+    );
+
+</script>
+
+<script type="text/javascript">
+
+
+    $.ajaxSetup({
+        cache: false
+    });
+
+    function OnBegin() {
+        loadingPanel.Show();
+    }
+
+    function SetBtnStatus() {
+
+
+        var grpBtnAdd = formLayouBtn.GetItemByName('grpBtnAdd');
+        var btnAdd = ASPxClientButton.Cast('btnAdd');
+        var grpBtnUpdate = formLayouBtn.GetItemByName('grpBtnUpdate');
+        var btnUpdate = ASPxClientButton.Cast('btnUpdate');
+
+
+        var btnRefresh = ASPxClientButton.Cast('btnRefresh');
+
+        var btnPrint = ASPxClientButton.Cast('btnPrint');
+
+
+        var btnMenuOther = ASPxClientMenu.Cast('btnMenuOther');
+
+        var formMode = '';
+        if ((Id.GetValue() == '') || Id.GetValue() == '0') {
+            formMode = 'new';
+        } else {
+            formMode = 'edit';
+        }
+
+        var Status = ASPxClientComboBox.Cast('Status');
+
+        if (Status.GetValue() != 'Draft') {
+            btnMenuOther.GetItemByName("btnMenuViewJe").SetEnabled(true);
+        } else {
+            btnMenuOther.GetItemByName("btnMenuViewJe").SetEnabled(false);
+        }
+
+        switch (formMode) {
+            case 'new':
+
+                grpBtnAdd.SetVisible(true);
+                grpBtnUpdate.SetVisible(false);
+
+                btnAdd.SetEnabled(true);
+                btnUpdate.SetEnabled(false);
+                btnRefresh.SetEnabled(false);
+                btnPrint.SetEnabled(false);
+
+                btnMenuOther.GetItemByName("btnMenuSetStatusPost").SetEnabled(false);
+
+                btnMenuOther.GetItemByName("btnMenuSetStatusCancel").SetEnabled(false);
+
+                break;
+            case 'edit':
+
+                grpBtnAdd.SetVisible(false);
+                grpBtnUpdate.SetVisible(true);
+
+
+                btnAdd.SetEnabled(false);
+                btnRefresh.SetEnabled(true);
+                btnPrint.SetEnabled(true);
+
+                var Status = ASPxClientComboBox.Cast('Status');
+
+                switch (Status.GetValue()) {
+                    case 'Draft':
+                        btnUpdate.SetEnabled(true);
+                        btnMenuOther.GetItemByName("btnMenuSetStatusPost").SetEnabled(true);
+                        btnMenuOther.GetItemByName("btnMenuSetStatusCancel").SetEnabled(true);
+                        break;
+                    case 'Posted':
+                        btnUpdate.SetEnabled(false);
+                        btnMenuOther.GetItemByName("btnMenuSetStatusPost").SetEnabled(false);
+                        btnMenuOther.GetItemByName("btnMenuSetStatusCancel").SetEnabled(true);
+                        break;
+                    case 'Cancel':
+                        btnUpdate.SetEnabled(false);
+                        btnMenuOther.GetItemByName("btnMenuSetStatusPost").SetEnabled(false);
+                        btnMenuOther.GetItemByName("btnMenuSetStatusCancel").SetEnabled(false);
+                        break;
+
+
+                    default:
+                        break;
+                }
+
+
+                break;
+            default:
+
+                break;
+        }
+
+
+
+    }
+
+    var msgCount = 0;
+    function OnSuccess() {
+
+        $("#MessageText").html('<p>' + '(' + (++msgCount) + ') ' + 'Action success</p>' + $("#MessageText").html());
+
+    }
+
+
+    function OnSuccessMsgBox() {
+
+        loadingPanel.Hide();
+
+        $("#MessageText").html('<p>' + '(' + (++msgCount) + ') ' + 'Action success</p>' + $("#MessageText").html());
+
+
+        popupSuccess.Show();
+        setTimeout(function () { popupSuccess.Hide(); }, 1000);
+
+    }
+
+    function OnFailure(jqXhr, textStatus, errorThrown) {
+
+        if (jqXhr.responseText.substring(0, 12) == "[VALIDATION]") {
+            $("#MessageText").html('<p>' + '(' + (++msgCount) + ') ' + jqXhr.responseText + '</p>' + $("#MessageText").html());
+
+            loadingPanel.Hide()
+            alert(jqXhr.responseText);
+        }
+        else {
+            // untuk error yg tidak ter capture di validation
+            var doc = jqXhr.responseText.match(/.*<title>([\s\S]*)<\/title>.*/);
+            $("#MessageText").html('<p>' + '(' + (++msgCount) + ') ' + doc[1] + '</p>' + $("#MessageText").html());
+
+            loadingPanel.Hide();
+            alert(doc[1]);
+        }
+
+    }
+
+    function OnComplete() {
+        loadingPanel.Hide();
+
+
+    }
+
+    function BeforeSave() {
+
+
+        if (!($("#formDetail").valid())) {
+            var validator = $("#formDetail").validate();
+            var errors = validator.numberOfInvalids();
+            if (errors) {
+                // alert( validator.errorList[0].message);
+                validator.errorList[0].element.focus();
+
+            }
+            return false;
+        }
+
+        return true;
+    }
+
+    function RefreshAfterSuccess(response) {
+
+        $("#contentForm").html(response);
+        $.validator.unobtrusive.parse("#formDetail");
+        MVCxClientUtils.FinalizeCallback();
+        SetBtnStatus();
+    }
+
+    function OnClickBtnNew(s, e) {
+
+        $.ajax({
+            type: "POST",
+            url: "@Url.Action("DetailPartial", "SettlementInventory")",
+            beforeSend: function () {
+                OnBegin();
+            },
+
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                OnSuccess();
+            },
+
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+
+            complete: function () {
+                OnComplete()
+            }
+        });
+
+    }
+
+    function getFormData() {
+        var DetailActivities_ = GetGvDetails('gvSettlementInventoryActivityDetail');
+        var DetailInventorys_ = GetGvDetails('gvSettlementInventoryInventoryDetail');
+        var formData = $('#formDetail').serializeObject();
+        $.extend(formData, {
+            DetailActivities_: DetailActivities_,
+            DetailInventorys_: DetailInventorys_
+        });
+        return formData;
+    }
+
+    function OnClickBtnAdd(s, e) {
+        if (BeforeSave() == false) {
+            return;
+        }
+
+
+        var formData = $('#formDetail').serializeObject();
+
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("Add", "SettlementInventory")',
+                data: formData,
+                beforeSend: function () {
+                    OnBegin();
+                },
+                success: function (response) {
+                    RefreshAfterSuccess(response);
+                    OnSuccessMsgBox();
+                },
+                error: function (jqXhr, textStatus, errorThrown) {
+                    OnFailure(jqXhr, textStatus, errorThrown)
+                },
+                complete: function () {
+                    OnComplete();
+                }
+            });
+
+
+    }
+
+    function OnClickBtnUpdate(s, e) {
+        if (BeforeSave() == false) {
+            return;
+        }
+        var formData = getFormData();
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("Update", "SettlementInventory")',
+            data: formData,
+            beforeSend: function () {
+                OnBegin();
+            },
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                OnSuccessMsgBox();
+
+            },
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+            complete: function () {
+                OnComplete()
+
+            }
+        });
+    }
+
+
+
+
+    function OnClickBtnNavFirst(s, e) {
+        $.ajax({
+            type: "POST",
+            url: "@Url.Action("NavFirst", "SettlementInventory")",
+            beforeSend: function () {
+                OnBegin();
+            },
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                OnSuccess();
+            },
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+            complete: function () {
+                OnComplete()
+            }
+        });
+    }
+
+    function OnClickBtnNavPrevious(s, e) {
+        key = Id.GetValue();
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("NavPrevious", "SettlementInventory")',
+            data: { Id: key },
+            beforeSend: function () {
+                OnBegin();
+            },
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                OnSuccess();
+            },
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+            complete: function () {
+                OnComplete()
+            }
+        });
+    }
+
+    function OnClickBtnNavNext(s, e) {
+        key = Id.GetValue();
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("NavNext", "SettlementInventory")',
+            data: { Id: key },
+            beforeSend: function () {
+                OnBegin();
+            },
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                OnSuccess();
+            },
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+            complete: function () {
+                OnComplete()
+            }
+        });
+    }
+
+
+
+    function OnClickBtnNavLast(s, e) {
+        $.ajax({
+            type: "POST",
+            url: "@Url.Action("NavLast", "SettlementInventory")",
+            beforeSend: function () {
+                OnBegin();
+            },
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                OnSuccess();
+
+            },
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+            complete: function () {
+                OnComplete()
+            }
+        });
+    }
+
+
+    function OnClickBtnRefresh(s, e) {
+        key = Id.GetValue();
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("DetailPartial", "SettlementInventory")',
+            data: { Id: key },
+            beforeSend: function () {
+                OnBegin();
+            },
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                OnSuccess();
+
+            },
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+            complete: function () {
+                OnComplete()
+            }
+        });
+    }
+
+
+    function OnClickBtnListFind(s, e) {
+        var popup = ASPxClientPopupControl.Cast("popupList");
+
+        var gv = ASPxClientGridView.Cast('gvSettlementInventoryList');
+        if (gv == null) {
+            popup.Show();
+        } else {
+            popup.SetContentHtml("");
+            popup.PerformCallback();
+            popup.Show();
+        }
+    }
+
+    function OnClickBtnPrint(s, e) {
+        popupPrint.ShowAtPos(250, 100);
+    }
+
+    function OnClickBtnMenuOther(s, e) {
+
+        switch (e.item.name) {
+
+            case 'btnMenuSetStatusPost':
+                if (confirm('Post transaction?')) {
+                    key = Id.GetValue();
+
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("Post", "SettlementInventory")',
+                        data: { Id: key },
+                        beforeSend: function () {
+                            OnBegin();
+                        },
+                        success: function (response) {
+                            RefreshAfterSuccess(response);
+                            OnSuccessMsgBox();
+
+                        },
+                        error: function (jqXhr, textStatus, errorThrown) {
+                            OnFailure(jqXhr, textStatus, errorThrown)
+                        },
+                        complete: function () {
+                            OnComplete()
+                        }
+                    });
+                }
+                break;
+
+            case 'btnMenuSetStatusCancel':
+                if (confirm('Cancel transaction?')) {
+                    key = Id.GetValue();
+
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("Cancel", "SettlementInventory")',
+                        data: { Id: key },
+                        beforeSend: function () {
+                            OnBegin();
+                        },
+                        success: function (response) {
+                            RefreshAfterSuccess(response);
+                            OnSuccessMsgBox();
+
+                        },
+                        error: function (jqXhr, textStatus, errorThrown) {
+                            OnFailure(jqXhr, textStatus, errorThrown)
+                        },
+                        complete: function () {
+                            OnComplete()
+                        }
+                    });
+                }
+
+                break;
+
+            case 'btnMenuViewJe':
+                if (pcViewJe.cpId == null) {
+                    pcViewJe.Show();
+                } else {
+                    if (pcViewJe.cpId != Id.GetValue()) {
+                        pcViewJe.SetContentHtml("");
+                        pcViewJe.PerformCallback();
+                        pcViewJe.Show();
+                    } else {
+                        pcViewJe.Show();
+                    }
+                }
+
+                break;
+
+
+            default:
+
+                break;
+        }
+    }
+
+
+
+    function OnClickChoose(s, e, key) {
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("DetailPartial", "SettlementInventory")',
+            data: { Id: key },
+            beforeSend: function () {
+                OnBegin();
+            },
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                OnSuccess();
+                popupList.Hide();
+            },
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+            complete: function () {
+                OnComplete()
+            }
+        });
+    }
+
+
+    function BtnCflBpPopupListOnClick(s, e) {
+
+        cflBpPopupListCustomer.PerformCallback();
+        cflBpPopupListCustomer.Show();
+
+    }
+</script>
+
+
+
+@*
+    ----------------------------------
+    Inventory
+    ----------------------------------
+*@
+<script type="text/javascript">
+
+    function gvSettlementInventoryInventoryDetailOnCustomButtonClick(s, e) {
+        if (e.buttonID == "deleteButton") {
+
+            s.batchEditApi.StartEdit(e.visibleIndex);
+            var rowValues = s.batchEditHelper.GetRowValues(e.visibleIndex);
+            SettlementInventoryInventoryDetailCalculateSummary(s, rowValues, e.visibleIndex, true);
+            s.DeleteRow(e.visibleIndex);
+            s.GetBatchEditHelper().CanUpdate();
+        }
+    }
+
+    function gvSettlementInventoryInventoryDetailOnBeginCallback(s, e) {
+        e.customArgs['cbId'] = Id.GetValue();
+    }
+
+    function gvSettlementInventoryInventoryDetailOnEndCallback(s, e) {
+
+
+    }
+
+    function gvSettlementInventoryInventoryDetailOnBatchEditStartEditing(s, e) {
+        var ItemCodeColumn = s.GetColumnByField("ItemCode");
+        if (e.rowValues.hasOwnProperty(ItemCodeColumn.index)) {
+            var cellInfoItemCode = e.rowValues[ItemCodeColumn.index];
+            gvSettlementInventoryInventoryDetail_ItemCode.SetValue(cellInfoItemCode.value);
+
+        }
+    }
+
+    function gvSettlementInventoryInventoryDetailOnBatchEditEndEditing(s, e) {
+        var ItemCodeColumn = s.GetColumnByField("ItemCode");
+        if (e.rowValues.hasOwnProperty(ItemCodeColumn.index)) {
+            var cellInfoItemCode = e.rowValues[ItemCodeColumn.index];
+            cellInfoItemCode.value = gvSettlementInventoryInventoryDetail_ItemCode.GetValue();
+            cellInfoItemCode.text = gvSettlementInventoryInventoryDetail_ItemCode.GetText();
+            gvSettlementInventoryInventoryDetail_ItemCode.SetValue(null);
+
+        }
+
+        SettlementInventoryInventoryDetailCalculateSummary(s, e.rowValues, e.visibleIndex, false);
+    }
+
+
+    function gvSettlementInventoryInventoryDetailOnBatchEditRowValidating(s, e) {
+
+
+    }
+
+    function SettlementInventoryInventoryDetailCalculateSummary(grid, rowValues, visibleIndex, isDeleting) {
+
+        //BaseQty
+        var originalValue_BaseQty = grid.batchEditApi.GetCellValue(visibleIndex, "BaseQty");
+
+        var newValue_BaseQty = rowValues[(grid.GetColumnByField("BaseQty").index)].value;
+        var dif_BaseQty = isDeleting ? -newValue_BaseQty : newValue_BaseQty - originalValue_BaseQty;
+
+        gvSettlementInventoryInventoryDetailLabelBaseQtySum.cpValue = (parseFloat(gvSettlementInventoryInventoryDetailLabelBaseQtySum.cpValue) + dif_BaseQty).toFixed(2);
+        gvSettlementInventoryInventoryDetailLabelBaseQtySum.SetValue(gvSettlementInventoryInventoryDetailLabelBaseQtySum.cpValue.replace(/(\d)(?=(\d{3})+\.)/g, '$1,'));
+
+        //BaseQtyUom
+        var originalValue_BaseQtyUom = grid.batchEditApi.GetCellValue(visibleIndex, "BaseQtyUom");
+
+        var newValue_BaseQtyUom = rowValues[(grid.GetColumnByField("BaseQtyUom").index)].value;
+        var dif_BaseQtyUom = isDeleting ? -newValue_BaseQtyUom : newValue_BaseQtyUom - originalValue_BaseQtyUom;
+
+        gvSettlementInventoryInventoryDetailLabelBaseQtyUomSum.cpValue = (parseFloat(gvSettlementInventoryInventoryDetailLabelBaseQtyUomSum.cpValue) + dif_BaseQtyUom).toFixed(2);
+        gvSettlementInventoryInventoryDetailLabelBaseQtyUomSum.SetValue(gvSettlementInventoryInventoryDetailLabelBaseQtyUomSum.cpValue.replace(/(\d)(?=(\d{3})+\.)/g, '$1,'));
+
+        //QtyIn
+        var originalValue_QtyIn = grid.batchEditApi.GetCellValue(visibleIndex, "QtyIn");
+
+        var newValue_QtyIn = rowValues[(grid.GetColumnByField("QtyIn").index)].value;
+        var dif_QtyIn = isDeleting ? -newValue_QtyIn : newValue_QtyIn - originalValue_QtyIn;
+
+        gvSettlementInventoryInventoryDetailLabelQtyInSum.cpValue = (parseFloat(gvSettlementInventoryInventoryDetailLabelQtyInSum.cpValue) + dif_QtyIn).toFixed(2);
+        gvSettlementInventoryInventoryDetailLabelQtyInSum.SetValue(gvSettlementInventoryInventoryDetailLabelQtyInSum.cpValue.replace(/(\d)(?=(\d{3})+\.)/g, '$1,'));
+
+        //QtyOut
+        var originalValue_QtyOut = grid.batchEditApi.GetCellValue(visibleIndex, "QtyOut");
+
+        var newValue_QtyOut = rowValues[(grid.GetColumnByField("QtyOut").index)].value;
+        var dif_QtyOut = isDeleting ? -newValue_QtyOut : newValue_QtyOut - originalValue_QtyOut;
+
+        gvSettlementInventoryInventoryDetailLabelQtyOutSum.cpValue = (parseFloat(gvSettlementInventoryInventoryDetailLabelQtyOutSum.cpValue) + dif_QtyOut).toFixed(2);
+        gvSettlementInventoryInventoryDetailLabelQtyOutSum.SetValue(gvSettlementInventoryInventoryDetailLabelQtyOutSum.cpValue.replace(/(\d)(?=(\d{3})+\.)/g, '$1,'));
+
+        //SoQty
+        var originalValue_SoQty = grid.batchEditApi.GetCellValue(visibleIndex, "SoQty");
+
+        var newValue_SoQty = rowValues[(grid.GetColumnByField("SoQty").index)].value;
+        var dif_SoQty = isDeleting ? -newValue_SoQty : newValue_SoQty - originalValue_SoQty;
+
+        gvSettlementInventoryInventoryDetailLabelSoQtySum.cpValue = (parseFloat(gvSettlementInventoryInventoryDetailLabelSoQtySum.cpValue) + dif_SoQty).toFixed(2);
+        gvSettlementInventoryInventoryDetailLabelSoQtySum.SetValue(gvSettlementInventoryInventoryDetailLabelSoQtySum.cpValue.replace(/(\d)(?=(\d{3})+\.)/g, '$1,'));
+
+        ////QtyInvoice
+        //var originalValue_QtyInvoice = grid.batchEditApi.GetCellValue(visibleIndex, "QtyInvoice");
+
+        //var newValue_QtyInvoice = rowValues[(grid.GetColumnByField("QtyInvoice").index)].value;
+        //var dif_QtyInvoice = isDeleting ? -newValue_QtyInvoice : newValue_QtyInvoice - originalValue_QtyInvoice;
+
+        //gvSettlementInventoryInventoryDetailLabelQtyInvoiceSum.cpValue = (parseFloat(gvSettlementInventoryInventoryDetailLabelQtyInvoiceSum.cpValue) + dif_QtyInvoice).toFixed(2);
+        //gvSettlementInventoryInventoryDetailLabelQtyInvoiceSum.SetValue(gvSettlementInventoryInventoryDetailLabelQtyInvoiceSum.cpValue.replace(/(\d)(?=(\d{3})+\.)/g, '$1,'));
+
+        //Unit PriceTc
+        var originalValue_UnitPriceTc = grid.batchEditApi.GetCellValue(visibleIndex, "UnitPriceTc");
+
+        var newValue_UnitPriceTc = rowValues[(grid.GetColumnByField("UnitPriceTc").index)].value;
+        var dif_UnitPriceTc = isDeleting ? -newValue_UnitPriceTc : newValue_UnitPriceTc - originalValue_UnitPriceTc;
+
+        gvSettlementInventoryInventoryDetailLabelUnitPriceTcSum.cpValue = (parseFloat(gvSettlementInventoryInventoryDetailLabelUnitPriceTcSum.cpValue) + dif_UnitPriceTc).toFixed(2);
+        gvSettlementInventoryInventoryDetailLabelUnitPriceTcSum.SetValue(gvSettlementInventoryInventoryDetailLabelUnitPriceTcSum.cpValue.replace(/(\d)(?=(\d{3})+\.)/g, '$1,'));
+
+
+        //LineTotalTc
+        var originalValue_LineTotalTc = grid.batchEditApi.GetCellValue(visibleIndex, "LineTotalTc");
+
+        var newValue_LineTotalTc = rowValues[(grid.GetColumnByField("LineTotalTc").index)].value;
+        var dif_LineTotalTc = isDeleting ? -newValue_LineTotalTc : newValue_LineTotalTc - originalValue_LineTotalTc;
+
+        gvSettlementInventoryInventoryDetailLabelLineTotalTcSum.cpValue = (parseFloat(gvSettlementInventoryInventoryDetailLabelLineTotalTcSum.cpValue) + dif_LineTotalTc).toFixed(2);
+        gvSettlementInventoryInventoryDetailLabelLineTotalTcSum.SetValue(gvSettlementInventoryInventoryDetailLabelLineTotalTcSum.cpValue.replace(/(\d)(?=(\d{3})+\.)/g, '$1,'));
+
+    }
+
+    function gvSettlementInventoryInventoryDetail_LineTotalTcOnValueChanged(s, e) {
+        let total = 0;
+        if (gvSettlementInventoryInventoryDetail_QtyInvoice.GetValue() > 0) {
+            var lineTotalTc = gvSettlementInventoryInventoryDetail_UnitPriceTc.GetValue() * gvSettlementInventoryInventoryDetail_QtyInvoice.GetValue();
+
+            total += lineTotalTc;
+
+        }
+
+        if (gvSettlementInventoryInventoryDetail_QtyOut.GetValue() > 0) {
+            var lineTotalTc = gvSettlementInventoryInventoryDetail_UnitPriceTc.GetValue() * gvSettlementInventoryInventoryDetail_QtyOut.GetValue();
+
+            total += lineTotalTc;
+
+        }
+
+        if (gvSettlementInventoryInventoryDetail_QtyIn.GetValue() > 0) {
+            var lineTotalTc = gvSettlementInventoryInventoryDetail_UnitPriceTc.GetValue() * gvSettlementInventoryInventoryDetail_QtyIn.GetValue();
+
+            total += lineTotalTc;
+
+        }
+
+        gvSettlementInventoryInventoryDetail_LineTotalTc.SetValue(total);
+
+    }
+
+
+</script>
+
+
+@*
+    ----------------------------------
+    Activity
+    ----------------------------------
+*@
+<script type="text/javascript">
+
+    function gvSettlementInventoryActivityDetailOnCustomButtonClick(s, e) {
+        if (e.buttonID == "deleteButton") {
+
+            s.batchEditApi.StartEdit(e.visibleIndex);
+            var rowValues = s.batchEditHelper.GetRowValues(e.visibleIndex);
+            SettlementInventoryActivityDetailCalculateSummary(s, rowValues, e.visibleIndex, true);
+            s.DeleteRow(e.visibleIndex);
+            s.GetBatchEditHelper().CanUpdate();
+        }
+    }
+
+    function gvSettlementInventoryActivityDetailOnBeginCallback(s, e) {
+        e.customArgs['cbId'] = Id.GetValue();
+    }
+
+    function gvSettlementInventoryActivityDetailOnEndCallback(s, e) {
+
+
+    }
+
+    function gvSettlementInventoryActivityDetailOnBatchEditStartEditing(s, e) {
+
+    }
+
+    function gvSettlementInventoryActivityDetailOnBatchEditEndEditing(s, e) {
+
+        SettlementInventoryActivityDetailCalculateSummary(s, e.rowValues, e.visibleIndex, false);
+    }
+
+
+    function gvSettlementInventoryActivityDetailOnBatchEditRowValidating(s, e) {
+
+
+    }
+
+    function SettlementInventoryActivityDetailCalculateSummary(grid, rowValues, visibleIndex, isDeleting) {
+
+    }
+
+</script>
+
+
+@Html.Partial("Partial/SettlementInventory_Form_Btn_Partial")
+
+
+@using (Ajax.BeginForm("mantap", "SettlementInventory", null,
+new AjaxOptions
+{
+    HttpMethod = "POST",
+    OnBegin = "OnBegin",
+    OnSuccess = "OnSuccessMsgBox",
+    OnFailure = "OnFailure",
+    OnComplete = "OnComplete",
+    UpdateTargetId = "contentForm",
+    InsertionMode = InsertionMode.Replace,
+
+},
+new
+{
+    id = "formDetail",
+    @class = "edit_form",
+    style = "height: 200px; width: 100%;",
+    autocomplete = "off"
+}))
+{
+    <div id="contentForm">
+        @Html.Partial("Partial/SettlementInventory_Form_Partial")
+    </div>
+}
+
+
+@Html.DevExpress().LoadingPanel(
+    settings =>
+    {
+        settings.Name = "loadingPanel";
+        settings.Modal = true;
+        settings.ContainerElementID = "contentForm";
+        settings.Styles.LoadingDiv.BackColor = System.Drawing.Color.White;
+    }).GetHtml()
+
+
+@Html.Partial("Partial/SettlementInventory_Panel_List_Partial")
+
+@*
+    -------------------------------------------------
+    Print
+    -------------------------------------------------
+*@
+
+@Html.Partial("~/Views/_CrystalReport/Layout/Print_Panel_Partial.cshtml")
+
+
+@*-------------------------------------------------
+    ViewJe
+    -------------------------------------------------*@
+
+@Html.Partial("~/Views/_ViewJe/_ViewJe/Partial/_ViewJePanel.cshtml")
+
+
+@*
+    -----------------------------------------------------------------------------
+    gvCflItemList
+    -----------------------------------------------------------------------------
+*@
+
+@{
+    var cflBpCustomer_ParamModel = new CflBp_ParamModel();
+    cflBpCustomer_ParamModel.Name = "Customer";
+    cflBpCustomer_ParamModel.Type = "AdvanceRequest";
+    cflBpCustomer_ParamModel.Header = "";
+    cflBpCustomer_ParamModel.SqlWhere = " AND ISNULL(OCRD___.FrozenFor,'N') = 'N' ";
+    cflBpCustomer_ParamModel.IsMulti = "N";
+}
+
+
+<script type="text/javascript">
+
+    function OnClickChoose_CflBpCustomer(s, e, data) {
+        var BpCode = ASPxClientTextBox.Cast("BpCode");
+        BpCode.SetValue(data.OCRD___.CardCode);
+        var BpName = ASPxClientTextBox.Cast("BpName");
+        BpName.SetValue(data.OCRD___.CardName);
+        //var DivisionCode = ASPxClientTextBox.Cast("DivisionCode");
+        //DivisionCode.SetValue(data.OCRD___.U_IDU_DivisionCode);
+        cflBpPopupListCustomer.Hide();
+    }
+
+</script>
+@Html.Partial("~/Views/_Cfl/_CflBp/Partial/_CflBp_Panel_List_Partial.cshtml", cflBpCustomer_ParamModel)
+
+
+@*
+    ----------------------------------------
+    AdvanceInventory
+    ----------------------------------------
+*@
+
+@*@{
+        var cflAdvanceInventoryAdvanceInventory_ParamModel = new CflAdvanceInventory_ParamModel();
+        cflAdvanceInventoryAdvanceInventory_ParamModel.Name = "AdvanceInventory";
+        cflAdvanceInventoryAdvanceInventory_ParamModel.Type = "SettlementInventory";
+        cflAdvanceInventoryAdvanceInventory_ParamModel.Header = "";
+        cflAdvanceInventoryAdvanceInventory_ParamModel.SqlWhere = " AND ISNULL(Tx_AdvanceInventory___.IsReadySettlement,'')='Y'   ";
+        cflAdvanceInventoryAdvanceInventory_ParamModel.IsMulti = "N";
+    }
+
+
+
+    <script type="text/javascript">
+
+
+        function OnClickChoose_CflAdvanceInventoryAdvanceInventory(s, e, data) {
+            var copyFromId = data.Tx_AdvanceInventory___.AdvanceRequestId;
+
+
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("DetailPartial", "SettlementInventory")',
+                data: { Id: 0, CopyFromForm: 'SettlementRequest', CopyFromId: copyFromId }, //CopyFromForm: 'AdvanceInventory'
+                beforeSend: function () {
+                    OnBegin();
+                },
+                success: function (response) {
+                    RefreshAfterSuccess(response);
+                    OnSuccess();
+
+                },
+                error: function (jqXhr, textStatus, errorThrown) {
+                    OnFailure(jqXhr, textStatus, errorThrown)
+                },
+                complete: function () {
+                    OnComplete()
+                }
+            });
+
+            cflAdvanceInventoryPopupListAdvanceInventory.Hide();
+
+        }
+
+    </script>
+    @Html.Partial("~/Views/_Cfl/_CflAdvanceInventory/Partial/_CflAdvanceInventory_Panel_List_Partial.cshtml", cflAdvanceInventoryAdvanceInventory_ParamModel)*@
+
+
+@*<script type="text/javascript">
+        function btnAddDetailOnClick(s, e) {
+
+            var popup = ASPxClientPopupControl.Cast("cflAdvanceInventoryPopupListAdvanceInventory");
+
+            var gv = ASPxClientGridView.Cast('gvCflAdvanceInventoryListAdvanceInventory');
+            if (gv == null) {
+                popup.Show();
+            } else {
+                popup.SetContentHtml("");
+                popup.PerformCallback();
+                popup.Show();
+            }
+
+        }
+
+    </script>*@
+
+@*
+    ----------------------------------------
+    SettlementRequest
+    ----------------------------------------
+*@
+
+@{
+    var cflSettlementRequestSettlementRequest_ParamModel = new CflSettlementRequest_ParamModel();
+    cflSettlementRequestSettlementRequest_ParamModel.Name = "SettlementRequest";
+    cflSettlementRequestSettlementRequest_ParamModel.Type = "SettlementInventory";
+    cflSettlementRequestSettlementRequest_ParamModel.Header = "";
+    cflSettlementRequestSettlementRequest_ParamModel.SqlWhere = " AND ISNULL(Tx_SettlementRequest___.IsReadySettlement,'')='Y'   ";
+    cflSettlementRequestSettlementRequest_ParamModel.IsMulti = "N";
+}
+
+
+
+<script type="text/javascript">
+
+
+    function OnClickChoose_CflSettlementRequestSettlementRequest(s, e, data) {
+        var copyFromId = data.Tx_SettlementRequest___.Id;
+
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("DetailPartial", "SettlementInventory")',
+            data: { Id: 0, CopyFromForm: 'SettlementRequest', CopyFromId: copyFromId }, //CopyFromForm: 'SettlementRequest'
+            beforeSend: function () {
+                OnBegin();
+            },
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                OnSuccess();
+
+            },
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+            complete: function () {
+                OnComplete()
+            }
+        });
+
+        cflSettlementRequestPopupListSettlementRequest.Hide();
+
+    }
+
+</script>
+@Html.Partial("~/Views/_Cfl/_CflSettlementRequest/Partial/_CflSettlementRequest_Panel_List_Partial.cshtml", cflSettlementRequestSettlementRequest_ParamModel)
+
+
+<script type="text/javascript">
+    function btnAddDetailOnClick(s, e) {
+
+        var popup = ASPxClientPopupControl.Cast("cflSettlementRequestPopupListSettlementRequest");
+
+        var gv = ASPxClientGridView.Cast('gvCflSettlementRequestListSettlementRequest');
+        if (gv == null) {
+            popup.Show();
+        } else {
+            popup.SetContentHtml("");
+            popup.PerformCallback();
+            popup.Show();
+        }
+
+    }
+
+</script>
+
+@*
+    ------------------
+    Attachment
+    ------------------
+*@
+<script type="text/javascript">
+    function gvSettlementInventoryAttachmentDetailBeginCallback(s, e) {
+        e.customArgs['cbId'] = Id.GetValue();
+    }
+
+    function ShowDetailStatus(ApprId, Status) {
+        APPRID = ApprId;
+        APPRSTATUS = Status;
+
+        var popup = ASPxClientPopupControl.Cast("popupDetailStatus");
+
+        var gv = ASPxClientGridView.Cast('gvDetailStatusList');
+        if (gv == null) {
+            popup.Show();
+        } else {
+            popup.SetContentHtml("");
+            popup.PerformCallback();
+            popup.Show();
+        }
+
+    }
+
+</script>
+
+@Html.Partial("Partial/DetailStatus_Panel_List_Partial")

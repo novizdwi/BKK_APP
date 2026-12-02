@@ -1,0 +1,166 @@
+﻿@using Models._Utils; 
+        
+
+
+@Html.DevExpress().GridView(settings=>
+   {
+       settings.Name ="gvDetailStatusList";
+       settings.KeyFieldName = "ApprDetId";
+       settings.CallbackRouteValues = new { Controller = "SettlementInventory", Action = "DetailStatus_ListPartial" };
+
+
+       settings.Width = Unit.Percentage(100);
+
+
+       settings.Settings.HorizontalScrollBarMode = ScrollBarMode.Auto;
+       settings.Settings.VerticalScrollableHeight = 400;
+       settings.Settings.VerticalScrollBarMode = ScrollBarMode.Auto;
+
+       settings.SettingsEditing.Mode = GridViewEditingMode.Batch;
+       settings.SettingsEditing.BatchEditSettings.EditMode = GridViewBatchEditMode.Row;
+       settings.SettingsEditing.BatchEditSettings.StartEditAction = GridViewBatchStartEditAction.Click;
+       settings.SettingsEditing.NewItemRowPosition = GridViewNewItemRowPosition.Bottom;
+
+
+       settings.CommandColumn.Visible = false;
+       settings.CommandColumn.ShowDeleteButton = false;
+       settings.CommandColumn.ShowNewButtonInHeader = false;
+       settings.CommandColumn.ShowEditButton = false;
+
+
+
+       settings.CommandColumn.Width = 50;
+       settings.Settings.ShowStatusBar = GridViewStatusBarMode.Hidden;
+
+       //settings.CallbackRouteValues = new { Controller = "ApprovalStatus", Action = "TabApprovalListPartial" };
+
+       settings.Settings.ShowFilterRow = false;
+       settings.Settings.ShowFilterRowMenu = false;
+
+       
+       settings.Columns.Add("ApprDetId", "ApprDetId").Visible = false; 
+       settings.Columns.Add(column =>
+       {
+           column.FieldName = "Step";
+           column.Name = "Step";
+           column.Caption = "Step";
+           column.ReadOnly = true;
+           column.Width = 50;
+
+           column.ColumnType = MVCxGridViewColumnType.TextBox;
+
+           var txt = column.PropertiesEdit as TextBoxProperties;
+           txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+           column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+           column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+           column.EditFormSettings.Visible = DefaultBoolean.False;
+
+       });
+
+       settings.Columns.Add(column =>
+       {
+           column.FieldName = "StageName";
+           column.Name = "StageName";
+           column.Caption = "Stage Name";
+           column.ReadOnly = true;
+           column.Width = 150;
+
+           column.ColumnType = MVCxGridViewColumnType.TextBox;
+
+           var txt = column.PropertiesEdit as TextBoxProperties;
+           txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+           column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+           column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+           column.EditFormSettings.Visible = DefaultBoolean.False;
+
+       });
+
+       settings.Columns.Add(column =>
+       {
+           column.FieldName = "Decision";
+           column.Name = "Decision";
+           column.Caption = "Decision";
+           column.ReadOnly = true;
+           column.Width = 150;
+
+           column.ColumnType = MVCxGridViewColumnType.TextBox;
+
+           var txt = column.PropertiesEdit as TextBoxProperties;
+           txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+           column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+           column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+           column.EditFormSettings.Visible = DefaultBoolean.False;
+
+       });
+       
+       settings.Columns.Add(column =>
+       {
+           column.FieldName = "Approver";
+           column.Name = "Approver";
+           column.Caption = "Approver";
+           column.ReadOnly = true;
+           column.Width = 150;
+
+           column.ColumnType = MVCxGridViewColumnType.TextBox;
+
+           var txt = column.PropertiesEdit as TextBoxProperties;
+           txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+           column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+           column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+           column.EditFormSettings.Visible = DefaultBoolean.False;
+
+       });
+
+       settings.Columns.Add(column =>
+       {
+           column.FieldName = "Remarks";
+           column.Name = "Remarks";
+           column.Caption = "Remarks";
+           column.ReadOnly = true;
+           column.Width = 150;
+
+           column.ColumnType = MVCxGridViewColumnType.TextBox;
+
+           var txt = column.PropertiesEdit as TextBoxProperties;
+           txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+           column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+           column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+           column.EditFormSettings.Visible = DefaultBoolean.False;
+
+       });
+
+       settings.Columns.Add(column =>
+       {
+           column.FieldName = "DecisionTime";
+           column.Name = "DecisionTime";
+           column.Caption = "Decision Time";
+           column.ReadOnly = true;
+           column.Width = 200;
+
+           column.ColumnType = MVCxGridViewColumnType.DateEdit;
+           column.Settings.AllowSort = DefaultBoolean.False;
+           var txt = column.PropertiesEdit as DateEditProperties;
+           txt.DisplayFormatString = "dd/MM/yyyy HH:mm:ss";
+           txt.EditFormatString = "dd/MM/yyyy HH:mm:ss";
+
+           column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+           column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+           column.EditFormSettings.Visible = DefaultBoolean.False;
+
+       });
+
+       string additionParam = "e.customArgs['hidden_ApprId']=APPRID;";
+       additionParam += "e.customArgs['hidden_ApprStatus']=APPRSTATUS;";
+       
+       settings.ClientSideEvents.BeginCallback = string.Format("function(s, e) {{ {0} }}", additionParam);
+
+       settings.SettingsPager.Mode = GridViewPagerMode.ShowAllRecords;
+       
+        
+       
+   }).Bind(Model).GetHtml()

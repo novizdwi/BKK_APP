@@ -1,0 +1,52 @@
+﻿@Html.DevExpress().PopupControl(settings =>
+{
+    settings.Name = "popupUpdateItem";
+    settings.CallbackRouteValues = new { Controller = "Claim", Action = "UpdateItem_PopupListLoadOnDemandPartial" };
+    settings.CloseAction = CloseAction.OuterMouseClick;
+
+    settings.PopupVerticalAlign = PopupVerticalAlign.WindowCenter;
+    settings.PopupHorizontalAlign = PopupHorizontalAlign.WindowCenter;
+    settings.Modal = true;
+
+    settings.CloseAnimationType = AnimationType.Fade;
+    settings.PopupAnimationType = AnimationType.Fade;
+
+    settings.Width = System.Web.UI.WebControls.Unit.Percentage(100);
+    settings.Height = System.Web.UI.WebControls.Unit.Percentage(100);
+
+    settings.CloseAction = CloseAction.CloseButton;
+
+    settings.ShowFooter = true;
+    settings.AllowDragging = true;
+    settings.AllowResize = false;
+    settings.ShowCollapseButton = true;
+    settings.ShowMaximizeButton = true;
+    settings.ShowRefreshButton = true;
+    settings.FooterText = "";
+
+    settings.ShowPageScrollbarWhenModal = true;
+
+    settings.EnableHotTrack = true;
+    settings.Width = System.Web.UI.WebControls.Unit.Percentage(100);
+
+    settings.LoadContentViaCallback = LoadContentViaCallback.OnFirstShow;
+    settings.ClientSideEvents.EndCallback = "popupUpdateItem_EndCallback";
+    settings.PopupElementID = "ShowButton";
+    settings.HeaderText = "Expense Detail";
+
+    settings.SetContent(() =>
+    {
+        Html.RenderPartial("Partial/UpdateItem/UpdateItem_Partial");
+
+    });
+
+    settings.PreRender = (sender, e) =>
+    {
+        ASPxPopupControl popup = (ASPxPopupControl)sender;
+        //popup.Width = 1000;
+        //popup.Height =690;
+
+        popup.Width = 800;
+        popup.Height = 550;
+    };
+}).GetHtml()

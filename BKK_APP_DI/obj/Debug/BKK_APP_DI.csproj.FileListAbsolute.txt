@@ -1,0 +1,231 @@
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\BKK_APP_DI.dll.config
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\BKK_APP_DI.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\BKK_APP_DI.pdb
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\CrystalDecisions.CrystalReports.Engine.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\CrystalDecisions.ReportSource.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\CrystalDecisions.Shared.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\CrystalDecisions.Web.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\DevExpress.Data.v14.1.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\DevExpress.Web.Mvc5.v14.1.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\DevExpress.Web.v14.1.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.AspNet.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.Core.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.Consumer.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.RelyingParty.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\LumenWorks.Framework.IO.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\WebMatrix.Data.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\WebMatrix.WebData.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\Org.Mentalis.Security.Cryptography.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\Mono.Math.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.AspNet.xml
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.Core.xml
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.xml
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.Consumer.xml
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.xml
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.RelyingParty.xml
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\LumenWorks.Framework.IO.pdb
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\LumenWorks.Framework.IO.xml
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\WebMatrix.Data.xml
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\WebMatrix.WebData.xml
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\Org.Mentalis.Security.Cryptography.xml
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\bin\Debug\Mono.Math.xml
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.AssemblyReference.cache
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\obj\Debug\Interop.SAPbobsCOM.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\obj\Debug\Interop.VBIDE.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.ResolveComReference.cache
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.CoreCompileInputs.cache
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.CopyComplete
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\obj\Debug\BKK_APP_DI.dll
+D:\IDU\BKK\Source Web\BKK_TEST\BKK_APP_DI\obj\Debug\BKK_APP_DI.pdb
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\BKK_APP_DI.dll.config
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\BKK_APP_DI.dll
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\BKK_APP_DI.pdb
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\CrystalDecisions.CrystalReports.Engine.dll
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\CrystalDecisions.ReportSource.dll
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\CrystalDecisions.Shared.dll
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\CrystalDecisions.Web.dll
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.AspNet.dll
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.Core.dll
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.Consumer.dll
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.dll
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.dll
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.RelyingParty.dll
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\LumenWorks.Framework.IO.dll
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\WebMatrix.Data.dll
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\WebMatrix.WebData.dll
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\Org.Mentalis.Security.Cryptography.dll
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\Mono.Math.dll
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.AspNet.xml
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.Core.xml
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.xml
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.Consumer.xml
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.xml
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.RelyingParty.xml
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\LumenWorks.Framework.IO.pdb
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\LumenWorks.Framework.IO.xml
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\WebMatrix.Data.xml
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\WebMatrix.WebData.xml
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\Org.Mentalis.Security.Cryptography.xml
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\bin\Debug\Mono.Math.xml
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.AssemblyReference.cache
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\obj\Debug\Interop.SAPbobsCOM.dll
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\obj\Debug\Interop.VBIDE.dll
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.ResolveComReference.cache
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.CoreCompileInputs.cache
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.CopyComplete
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\obj\Debug\BKK_APP_DI.dll
+C:\SOLEGAR\BKK\BKK_TEST\BKK_APP_DI\obj\Debug\BKK_APP_DI.pdb
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.AssemblyReference.cache
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\obj\Debug\Interop.SAPbobsCOM.dll
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\obj\Debug\Interop.VBIDE.dll
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.ResolveComReference.cache
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.CoreCompileInputs.cache
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\BKK_APP_DI.dll.config
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\BKK_APP_DI.dll
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\BKK_APP_DI.pdb
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\CrystalDecisions.CrystalReports.Engine.dll
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\CrystalDecisions.ReportSource.dll
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\CrystalDecisions.Shared.dll
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\CrystalDecisions.Web.dll
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.AspNet.dll
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.Core.dll
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.Consumer.dll
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.dll
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.dll
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.RelyingParty.dll
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\LumenWorks.Framework.IO.dll
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\WebMatrix.Data.dll
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\WebMatrix.WebData.dll
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\Org.Mentalis.Security.Cryptography.dll
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\Mono.Math.dll
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.AspNet.xml
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.Core.xml
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.xml
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.Consumer.xml
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.xml
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.RelyingParty.xml
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\LumenWorks.Framework.IO.pdb
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\LumenWorks.Framework.IO.xml
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\WebMatrix.Data.xml
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\WebMatrix.WebData.xml
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\Org.Mentalis.Security.Cryptography.xml
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\bin\Debug\Mono.Math.xml
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.CopyComplete
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\obj\Debug\BKK_APP_DI.dll
+C:\SOLEGAR\BKK\BKK_APP\BKK_APP_DI\obj\Debug\BKK_APP_DI.pdb
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\BKK_APP_DI.dll.config
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\BKK_APP_DI.dll
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\BKK_APP_DI.pdb
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\CrystalDecisions.CrystalReports.Engine.dll
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\CrystalDecisions.ReportSource.dll
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\CrystalDecisions.Shared.dll
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\CrystalDecisions.Web.dll
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\DotNetOpenAuth.AspNet.dll
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\DotNetOpenAuth.Core.dll
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.Consumer.dll
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.dll
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.dll
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.RelyingParty.dll
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\LumenWorks.Framework.IO.dll
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\WebMatrix.Data.dll
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\WebMatrix.WebData.dll
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\Org.Mentalis.Security.Cryptography.dll
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\Mono.Math.dll
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\DotNetOpenAuth.AspNet.xml
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\DotNetOpenAuth.Core.xml
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.xml
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.Consumer.xml
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.xml
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.RelyingParty.xml
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\LumenWorks.Framework.IO.pdb
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\LumenWorks.Framework.IO.xml
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\WebMatrix.Data.xml
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\WebMatrix.WebData.xml
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\Org.Mentalis.Security.Cryptography.xml
+D:\Projects\BKK\BKK_APP_DI\bin\Debug\Mono.Math.xml
+D:\Projects\BKK\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.AssemblyReference.cache
+D:\Projects\BKK\BKK_APP_DI\obj\Debug\Interop.SAPbobsCOM.dll
+D:\Projects\BKK\BKK_APP_DI\obj\Debug\Interop.VBIDE.dll
+D:\Projects\BKK\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.ResolveComReference.cache
+D:\Projects\BKK\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.CoreCompileInputs.cache
+D:\Projects\BKK\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.CopyComplete
+D:\Projects\BKK\BKK_APP_DI\obj\Debug\BKK_APP_DI.dll
+D:\Projects\BKK\BKK_APP_DI\obj\Debug\BKK_APP_DI.pdb
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\BKK_APP_DI.dll.config
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\BKK_APP_DI.dll
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\BKK_APP_DI.pdb
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\CrystalDecisions.CrystalReports.Engine.dll
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\CrystalDecisions.ReportSource.dll
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\CrystalDecisions.Shared.dll
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\CrystalDecisions.Web.dll
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.AspNet.dll
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.Core.dll
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.Consumer.dll
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.dll
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.dll
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.RelyingParty.dll
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\LumenWorks.Framework.IO.dll
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\WebMatrix.Data.dll
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\WebMatrix.WebData.dll
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\Org.Mentalis.Security.Cryptography.dll
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\Mono.Math.dll
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.AspNet.xml
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.Core.xml
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.xml
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.Consumer.xml
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.xml
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.RelyingParty.xml
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\LumenWorks.Framework.IO.pdb
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\LumenWorks.Framework.IO.xml
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\WebMatrix.Data.xml
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\WebMatrix.WebData.xml
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\Org.Mentalis.Security.Cryptography.xml
+D:\BKK\BKK_APP\BKK_APP_DI\bin\Debug\Mono.Math.xml
+D:\BKK\BKK_APP\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.AssemblyReference.cache
+D:\BKK\BKK_APP\BKK_APP_DI\obj\Debug\Interop.SAPbobsCOM.dll
+D:\BKK\BKK_APP\BKK_APP_DI\obj\Debug\Interop.VBIDE.dll
+D:\BKK\BKK_APP\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.ResolveComReference.cache
+D:\BKK\BKK_APP\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.CoreCompileInputs.cache
+D:\BKK\BKK_APP\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.CopyComplete
+D:\BKK\BKK_APP\BKK_APP_DI\obj\Debug\BKK_APP_DI.dll
+D:\BKK\BKK_APP\BKK_APP_DI\obj\Debug\BKK_APP_DI.pdb
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\BKK_APP_DI.dll.config
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\BKK_APP_DI.dll
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\BKK_APP_DI.pdb
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\CrystalDecisions.CrystalReports.Engine.dll
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\CrystalDecisions.ReportSource.dll
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\CrystalDecisions.Shared.dll
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\CrystalDecisions.Web.dll
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.AspNet.dll
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.Core.dll
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.Consumer.dll
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.dll
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.dll
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.RelyingParty.dll
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\LumenWorks.Framework.IO.dll
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\WebMatrix.Data.dll
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\WebMatrix.WebData.dll
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\Org.Mentalis.Security.Cryptography.dll
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\Mono.Math.dll
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.AspNet.xml
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.Core.xml
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.xml
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OAuth.Consumer.xml
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.xml
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\DotNetOpenAuth.OpenId.RelyingParty.xml
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\LumenWorks.Framework.IO.pdb
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\LumenWorks.Framework.IO.xml
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\WebMatrix.Data.xml
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\WebMatrix.WebData.xml
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\Org.Mentalis.Security.Cryptography.xml
+D:\Project\BKK_APP\BKK_APP_DI\bin\Debug\Mono.Math.xml
+D:\Project\BKK_APP\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.AssemblyReference.cache
+D:\Project\BKK_APP\BKK_APP_DI\obj\Debug\Interop.SAPbobsCOM.dll
+D:\Project\BKK_APP\BKK_APP_DI\obj\Debug\Interop.VBIDE.dll
+D:\Project\BKK_APP\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.ResolveComReference.cache
+D:\Project\BKK_APP\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.CoreCompileInputs.cache
+D:\Project\BKK_APP\BKK_APP_DI\obj\Debug\BKK_APP_DI.csproj.CopyComplete
+D:\Project\BKK_APP\BKK_APP_DI\obj\Debug\BKK_APP_DI.dll
+D:\Project\BKK_APP\BKK_APP_DI\obj\Debug\BKK_APP_DI.pdb

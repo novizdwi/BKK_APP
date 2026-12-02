@@ -1,0 +1,300 @@
+﻿@using Models;
+
+@model Models.Transaction.Claim.Claim_ExpenseModel
+
+@{
+    ViewBag.ReadOnly = ViewBag.ReadOnly == null ? true : ViewBag.ReadOnly;
+    int userId = (int)Session["userId"];
+}
+
+@*@Html.DevExpress().TextBox(
+        settings =>
+        {
+            settings.Name = "Id";
+            settings.ControlStyle.CssClass = "editor";
+            settings.ClientVisible = false;
+        }
+).Bind(Model.Id).GetHtml()
+
+@Html.DevExpress().TextBox(
+        settings =>
+        {
+            settings.Name = "ClaimExpenseId";
+            settings.ControlStyle.CssClass = "editor";
+            settings.ClientVisible = false;
+        }
+).Bind(Model.ClaimExpenseId).GetHtml()*@
+
+@if(!ViewBag.ReadOnly)
+{
+    @Html.DevExpress().HyperLink(settingsHL =>
+    {
+        settingsHL.Name = "UpdateItem_btnSave";
+        settingsHL.NavigateUrl = "javascript:void(0)";
+        settingsHL.Properties.Text = "Save";
+        settingsHL.Properties.ClientSideEvents.Click = "function(s, e){ Updateitem_OnClickBtnUpdate(s, e) }";
+        settingsHL.Height = 20;
+    }).GetHtml()
+    ViewContext.Writer.Write("&nbsp; | &nbsp;");
+
+    @Html.DevExpress().HyperLink(settingsHL =>
+    {
+        settingsHL.Name = "UpdateItem_btnCancel";
+        settingsHL.NavigateUrl = "javascript:void(0)";
+        settingsHL.Properties.Text = "Cancel";
+        settingsHL.Properties.ClientSideEvents.Click = "function(s, e){ Updateitem_OnClickBtnCancel(s, e) }";
+        settingsHL.Height = 20;
+    }).GetHtml()
+}
+
+@Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "UpdateItem_formLayout";
+    settings.EncodeHtml = false;
+    settings.Width = Unit.Percentage(100);
+    settings.AlignItemCaptionsInAllGroups = true;
+    settings.ShowItemCaptionColon = false;
+
+    var groupItem = settings.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.Caption = "Update Detail Item";
+        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        itemSettings.ShowCaption = DefaultBoolean.False;
+
+        itemSettings.ColCount = 1;
+    });
+
+    var groupItem_Col1 = groupItem.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        itemSettings.ShowCaption = DefaultBoolean.False;
+        itemSettings.ColCount = 2;
+        settings.Width = 800;
+    });
+
+    var groupItem_Col10 = groupItem_Col1.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        itemSettings.ShowCaption = DefaultBoolean.False;
+        itemSettings.ColSpan = 2;
+        itemSettings.Width = 800;
+    });
+
+    var groupItem_Col11 = groupItem_Col1.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        itemSettings.ShowCaption = DefaultBoolean.False;
+        itemSettings.ColCount = 1;
+        itemSettings.Width = 400;
+    });
+
+    var groupItem_Col12 = groupItem_Col1.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        itemSettings.ShowCaption = DefaultBoolean.False;
+        itemSettings.ColCount = 1;
+        itemSettings.Width = 400;
+    });
+
+    var groupItem_Col2 = groupItem.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        itemSettings.ShowCaption = DefaultBoolean.False;
+        itemSettings.ColCount = 2;
+        settings.Width = 800;
+    });
+
+    groupItem_Col11.Items.Add(itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+        itemSettings.Caption = "Request No";
+        itemSettings.FieldName = "BaseTransNo";
+        var txt = (TextBoxSettings)itemSettings.NestedExtensionSettings;
+        txt.Name = "BaseTransNo";
+        txt.ReadOnly = true;
+        //txt.ShowModelErrors = true;
+        txt.ControlStyle.CssClass = "editor";
+        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+    });
+
+    groupItem_Col11.Items.Add(itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+        itemSettings.Caption = "Outlet";
+        itemSettings.FieldName = "Outlet";
+        var txt = (TextBoxSettings)itemSettings.NestedExtensionSettings;
+        txt.Name = "Outlet";
+        txt.ReadOnly = true;
+        //txt.ShowModelErrors = true;
+        txt.ControlStyle.CssClass = "editor";
+        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+    });
+    groupItem_Col11.Items.Add(itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+        itemSettings.Caption = "Department Code";
+        itemSettings.FieldName = "DepartmentCode";
+        var txt = (TextBoxSettings)itemSettings.NestedExtensionSettings;
+        txt.Name = "DepartmentCode";
+        txt.ReadOnly = true;
+        //txt.ShowModelErrors = true;
+        txt.ControlStyle.CssClass = "editor";
+        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+    });
+
+    groupItem_Col11.Items.Add(itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+        itemSettings.Caption = "Project Code";
+        itemSettings.FieldName = "ProjectCode";
+        var txt = (TextBoxSettings)itemSettings.NestedExtensionSettings;
+        txt.Name = "ProjectNo";
+        txt.ReadOnly = true;
+        //txt.ShowModelErrors = true;
+        txt.ControlStyle.CssClass = "editor";
+        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+    });
+
+    groupItem_Col11.Items.Add(itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        itemSettings.Caption = "Periode From";
+        itemSettings.FieldName = "PeriodeFromDate";
+        var txt = (DateEditSettings)itemSettings.NestedExtensionSettings;
+        txt.Name = "PeriodeFromDate";
+        txt.ShowModelErrors = true;
+        txt.ReadOnly = true;
+
+        txt.ControlStyle.CssClass = "editornoimage";
+        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        txt.Properties.NullText = "dd/MM/yyyy";
+        txt.Properties.EditFormat = EditFormat.Custom;
+        txt.Properties.EditFormatString = "dd/MM/yyyy";
+        txt.Properties.DisplayFormatInEditMode = true;
+        txt.ReadOnly = true;
+
+    });
+
+    groupItem_Col11.Items.Add(itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        itemSettings.Caption = "Periode To";
+        itemSettings.FieldName = "PeriodeToDate";
+        var txt = (DateEditSettings)itemSettings.NestedExtensionSettings;
+        txt.Name = "PeriodeToDate";
+        txt.ShowModelErrors = true;
+        txt.ReadOnly = true;
+
+        txt.ControlStyle.CssClass = "editornoimage";
+        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        txt.Properties.NullText = "dd/MM/yyyy";
+        txt.Properties.EditFormat = EditFormat.Custom;
+        txt.Properties.EditFormatString = "dd/MM/yyyy";
+        txt.Properties.DisplayFormatInEditMode = true;
+        txt.ReadOnly = true;
+    });
+
+    groupItem_Col12.Items.Add(itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+        itemSettings.Caption = "Lokasi";
+        itemSettings.FieldName = "Lokasi";
+        var txt = (TextBoxSettings)itemSettings.NestedExtensionSettings;
+        txt.Name = "Lokasi";
+        txt.ReadOnly = true;
+        //txt.ShowModelErrors = true;
+        txt.ControlStyle.CssClass = "editor";
+        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+    });
+    groupItem_Col12.Items.Add(itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+        itemSettings.Caption = "Keperluan";
+        itemSettings.FieldName = "Keperluan";
+        var txt = (TextBoxSettings)itemSettings.NestedExtensionSettings;
+        txt.Name = "Keperluan";
+        txt.ReadOnly = true;
+        //txt.ShowModelErrors = true;
+        txt.ControlStyle.CssClass = "editor";
+        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+    });
+    groupItem_Col12.Items.Add(itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Memo;
+        itemSettings.Caption = "Remark";
+        itemSettings.FieldName = "Remark";
+
+        var txt = (MemoSettings)itemSettings.NestedExtensionSettings;
+        txt.Name = "Remark";
+        txt.ReadOnly = true;
+        //txt.ShowModelErrors = true;
+        txt.ControlStyle.CssClass = "editor";
+        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+        txt.Height = 80;
+        txt.Width = 290;
+    });
+
+
+    groupItem_Col2.Items.AddTabbedGroupItem(group =>
+    {
+        group.Name = "UpdateItem_TabDetail";
+        group.ColSpan = 1;
+        group.Width = 800;
+        group.Height = Unit.Percentage(100);
+
+        group.PageControl.ContentStyle.Paddings.Padding = 3;
+        group.PageControl.ContentStyle.Paddings.PaddingTop = 0;
+
+        group.Items.Add(item =>
+        {
+            item.Name = "UpdateItem_TabExpense";
+            item.Caption = "        Expense Detail       ";
+            item.SetNestedContent(() =>
+            {
+                ViewContext.Writer.Write(
+                    Html.Partial("Partial/UpdateItem/UpdateItem_TabExpense_List_Partial", Model.ListExpense_)
+                );
+            });
+        });
+
+        group.Items.Add(item =>
+        {
+            item.Name = "UpdateItem_TabActivity";
+            item.Caption = "       Activity       ";
+            item.SetNestedContent(() =>
+            {
+                ViewContext.Writer.Write(
+                    Html.Partial("Partial/UpdateItem/UpdateItem_TabActivity_List_Partial", Model.ListActivity_)
+                );
+            });
+        });
+
+        group.Items.Add(item =>
+        {
+            item.Name = "UpdateItem_TabActivity";
+            item.Caption = "       Attachment       ";
+            item.SetNestedContent(() =>
+            {
+                ViewContext.Writer.Write(
+                    Html.Partial("Partial/UpdateItem/UpdateItem_TabAttachment_List_Partial", Model.ListAttachments_)
+                );
+            });
+        });
+    });
+
+}).GetHtml()

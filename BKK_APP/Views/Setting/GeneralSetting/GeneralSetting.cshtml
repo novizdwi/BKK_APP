@@ -1,0 +1,435 @@
+﻿@using Models._Cfl;
+
+
+
+@if (false)
+{
+    <script src="~/Scripts/ASPxScriptIntelliSense.js" type="text/javascript"></script>
+    <script src="~/Scripts/jquery-2.2.0.intellisense.js"></script>
+    <script src="~/Scripts/Test/DXR.js"></script>
+
+}
+
+
+
+
+@model Models.Setting.GeneralSetting.GeneralSettingModel
+
+
+@{
+    ViewBag.Title = "General Setting";
+}
+
+
+<script type="text/javascript">
+    var beforeSaveActiveTabName = '';
+    var beforeSaveActiveTabIndex = 0;
+
+
+    $(document).ready(function () {
+
+        SetBtnStatus('new');
+
+    }
+    );
+
+</script>
+
+
+
+<script type="text/javascript">
+
+
+    $.ajaxSetup({
+        cache: false
+    });
+
+    function OnBegin() {
+        loadingPanel.Show();
+    }
+
+    function SetBtnStatus(formMode) {
+
+
+    }
+
+    var msgCount = 0;
+    function OnSuccess() {
+
+        $("#MessageText").html('<p>' + '(' + (++msgCount) + ') ' + 'Action success</p>' + $("#MessageText").html());
+
+    }
+
+
+    function OnSuccessMsgBox() {
+
+        $("#MessageText").html('<p>' + '(' + (++msgCount) + ') ' + 'Action success</p>' + $("#MessageText").html());
+        loadingPanel.Hide();
+
+        popupSuccess.Show();
+        setTimeout(function () { popupSuccess.Hide(); }, 1000);
+
+    }
+
+    function OnFailure(jqXhr, textStatus, errorThrown) {
+        if (beforeSaveActiveTabName != '') {
+            var tab = ASPxClientTabControl.Cast(beforeSaveActiveTabName);
+            tab.SetActiveTabIndex(beforeSaveActiveTabIndex);
+            beforeSaveActiveTabName = '';
+        }
+
+        if (jqXhr.responseText.substring(0, 12) == "[VALIDATION]") {
+            $("#MessageText").html('<p>' + '(' + (++msgCount) + ') ' + jqXhr.responseText + '</p>' + $("#MessageText").html());
+
+            loadingPanel.Hide()
+            alert(jqXhr.responseText);
+        }
+        else {
+            // untuk error yg tidak ter capture di validation
+            var doc = jqXhr.responseText.match(/.*<title>([\s\S]*)<\/title>.*/);
+            if (doc != null) {
+                $("#MessageText").html('<p>' + '(' + (++msgCount) + ') ' + doc[1] + '</p>' + $("#MessageText").html());
+
+                loadingPanel.Hide();
+                alert(doc[1]);
+            }
+
+        }
+
+    }
+
+    function OnComplete() {
+        loadingPanel.Hide();
+
+
+    }
+
+
+    function BeforeSave() {
+        var tab = ASPxClientTabControl.Cast("TabDetail");
+
+        beforeSaveActiveTabName = 'TabDetail';
+        beforeSaveActiveTabIndex = tab.GetActiveTabIndex();
+
+        var tab = ASPxClientTabControl.Cast("TabDetail");
+
+        var tabPageCount = tab.GetTabCount();
+        for (var i = 0; i < tabPageCount; i++) {
+            tab.SetActiveTabIndex(i);
+            if (!($("#formDetail").valid())) {
+                var validator = $("#formDetail").validate();
+                var errors = validator.numberOfInvalids();
+                if (errors) {
+                    // alert( validator.errorList[0].message);
+                    validator.errorList[0].element.focus();
+
+                }
+                return false;
+            }
+
+        }
+
+
+    }
+
+    function RefreshAfterSuccess(response) {
+
+
+        $("#contentForm").html(response);
+
+        $.validator.unobtrusive.parse("#formDetail");
+
+        MVCxClientUtils.FinalizeCallback();
+
+        if (beforeSaveActiveTabName != '') {
+            var tab = ASPxClientTabControl.Cast(beforeSaveActiveTabName);
+            tab.SetActiveTabIndex(beforeSaveActiveTabIndex);
+            beforeSaveActiveTabName = '';
+        }
+    }
+
+
+
+    function OnClickBtnUpdate(s, e) {
+
+        if (BeforeSave() == false) {
+            return;
+        }
+
+        var formData = $('#formDetail').serializeObject();
+        var DetailCoas_ = GetGvDetails('gvGeneralSettingCoaDetail')
+        var DetailInventorys_ = GetGvDetails('gvGeneralSettingInventoryDetail')
+
+        $.extend(formData, { DetailCoas_: DetailCoas_, DetailInventorys_: DetailInventorys_ });
+
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("Update", "GeneralSetting")',
+            data: formData,
+            beforeSend: function () {
+                OnBegin();
+            },
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                SetBtnStatus('edit');
+
+                OnSuccessMsgBox();
+
+            },
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+            complete: function () {
+                OnComplete()
+            }
+        });
+
+
+
+    }
+
+
+    function OnClickBtnRefresh(s, e) {
+
+        var tab = ASPxClientTabControl.Cast("TabDetail");
+
+        beforeSaveActiveTabName = 'TabDetail';
+        beforeSaveActiveTabIndex = tab.GetActiveTabIndex();
+
+        key = Id.GetValue();
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("DetailPartial", "GeneralSetting")',
+            data: { Id: key },
+            beforeSend: function () {
+                OnBegin();
+            },
+            success: function (response) {
+                RefreshAfterSuccess(response);
+                SetBtnStatus('edit');
+                OnSuccess();
+
+            },
+            error: function (jqXhr, textStatus, errorThrown) {
+                OnFailure(jqXhr, textStatus, errorThrown)
+            },
+            complete: function () {
+                OnComplete()
+            }
+        });
+    }
+
+
+</script>
+
+
+<script type="text/javascript">
+
+
+
+    function BtnCflBpCustomerCodeRetailPopupListOnClick(s, e) {
+        cflBpPopupListCustomerCodeRetail.Show();
+    }
+
+    function gvGeneralSettingCoaDetail_ClickBtnFindCoaCode(s, e) {
+        cflCoaPopupListCoa.Show();
+
+    }
+
+    function gvGeneralSettingInventoryDetail_ClickBtnFindCoaCode(s, e) {
+        cflCoaPopupListInventoryCoa.Show();
+
+    }
+
+    function gvGeneralSettingCoaDetail_ClickBtnFindPettyCashCoaCode(s, e) {
+        cflCoaPopupListCashCoa.Show();
+
+    }
+
+
+    function BtnClearCFWIdOnClick(s, e) {
+        gvGeneralSettingCoaDetail_CFWId.SetValue(null);
+    }
+
+    function InventoryBtnClearCFWIdOnClick(s, e) {
+        gvGeneralSettingInventoryDetail_CFWId.SetValue(null);
+    }
+
+    function CFWIdOnSelectedIndexChanged(s, e) {
+        var CfwRlvnt = ASPxClientTextBox.Cast("gvGeneralSettingCoaDetail_CfwRlvnt");
+        if (CfwRlvnt.GetValue() != "Y") {
+            gvGeneralSettingCoaDetail_CFWId.SetValue(null);
+            alert("Account Is not Relevant Cash Flow");
+        } else {
+            return;
+        }
+    }
+
+    function InventoryCFWIdOnSelectedIndexChanged(s, e) {
+        var CfwRlvnt = ASPxClientTextBox.Cast("gvGeneralSettingInventoryDetail_CfwRlvnt");
+        if (CfwRlvnt.GetValue() != "Y") {
+            gvGeneralSettingInventoryDetail_CFWId.SetValue(null);
+            alert("Account Is not Relevant Cash Flow");
+        } else {
+            return;
+        }
+    }
+</script>
+
+
+@Html.Partial("Partial/GeneralSetting_Form_Btn_Partial")
+
+@*
+    --------------------------------------------------------------------------------------------
+*@
+
+@using (Ajax.BeginForm("mantap", "GeneralSetting", null,
+new AjaxOptions
+{
+    HttpMethod = "POST",
+    OnBegin = "OnBegin",
+    OnSuccess = "OnSuccessMsgBox",
+    OnFailure = "OnFailure",
+    OnComplete = "OnComplete",
+    UpdateTargetId = "contentForm",
+    InsertionMode = InsertionMode.Replace,
+
+},
+new
+{
+    id = "formDetail",
+    @class = "edit_form",
+    style = "height: 200px; width: 100%;",
+    autocomplete = "off"
+}))
+{
+    <div id="contentForm">
+        @Html.Partial("Partial/GeneralSetting_Form_Partial")
+
+    </div>
+}
+
+@Html.DevExpress().LoadingPanel(
+    settings =>
+    {
+        settings.Name = "loadingPanel";
+        settings.Modal = true;
+        settings.ContainerElementID = "contentForm";
+        settings.Styles.LoadingDiv.BackColor = System.Drawing.Color.White;
+    }).GetHtml()
+
+
+
+@*
+    -----------------------------------------------------------------------------
+    gvCflCoaList
+    -----------------------------------------------------------------------------
+*@
+
+@{
+    var cflCoa_ParamModel = new CflCoa_ParamModel();
+    cflCoa_ParamModel.Name = "Coa";
+    cflCoa_ParamModel.Type = "GeneralSetting";
+    cflCoa_ParamModel.Header = "";
+    cflCoa_ParamModel.SqlWhere = "AND OACT___.Postable='Y'";
+    cflCoa_ParamModel.IsMulti = "N";
+}
+
+
+
+<script type="text/javascript">
+
+
+    function OnClickChoose_CflCoaCoa(s, e, data) {
+        var CoaCode = ASPxClientTextBox.Cast("gvGeneralSettingCoaDetail_CoaCode");
+        CoaCode.SetValue(data.OACT___.ActId);
+        var CoaName = ASPxClientTextBox.Cast("gvGeneralSettingCoaDetail_CoaName");
+        CoaName.SetValue(data.OACT___.AcctName);
+        var CfwRlvnt = ASPxClientTextBox.Cast("gvGeneralSettingCoaDetail_CfwRlvnt");
+        CfwRlvnt.SetValue(data.OACT___.CfwRlvnt);
+        var CFWId = ASPxClientTextBox.Cast("gvGeneralSettingCoaDetail_CFWId");
+        CFWId.SetValue(null);
+        cflCoaPopupListCoa.Hide();
+
+    }
+
+
+
+</script>
+@Html.Partial("~/Views/_Cfl/_CflCoa/Partial/_CflCoa_Panel_List_Partial.cshtml", cflCoa_ParamModel)
+
+
+@*
+    -----------------------------------------------------------------------------
+    gvCflInventoryCoaList
+    -----------------------------------------------------------------------------
+*@
+
+@{
+    var cflInventoryCoa_ParamModel = new CflCoa_ParamModel();
+    cflInventoryCoa_ParamModel.Name = "InventoryCoa";
+    cflInventoryCoa_ParamModel.Type = "GeneralSetting";
+    cflInventoryCoa_ParamModel.Header = "";
+    cflInventoryCoa_ParamModel.SqlWhere = "AND OACT___.Postable='Y'";
+    cflInventoryCoa_ParamModel.IsMulti = "N";
+}
+
+
+
+<script type="text/javascript">
+
+
+    function OnClickChoose_CflCoaInventoryCoa(s, e, data) {
+        var CoaCode = ASPxClientTextBox.Cast("gvGeneralSettingInventoryDetail_CoaCode");
+        CoaCode.SetValue(data.OACT___.ActId);
+        var CoaName = ASPxClientTextBox.Cast("gvGeneralSettingInventoryDetail_CoaName");
+        CoaName.SetValue(data.OACT___.AcctName);
+        var CfwRlvnt = ASPxClientTextBox.Cast("gvGeneralSettingInventoryDetail_CfwRlvnt");
+        CfwRlvnt.SetValue(data.OACT___.CfwRlvnt);
+        var CFWId = ASPxClientTextBox.Cast("gvGeneralSettingInventoryDetail_CFWId");
+        CFWId.SetValue(null);
+        cflCoaPopupListInventoryCoa.Hide();
+
+    }
+
+
+
+</script>
+@Html.Partial("~/Views/_Cfl/_CflCoa/Partial/_CflCoa_Panel_List_Partial.cshtml", cflInventoryCoa_ParamModel)
+
+@*
+    -----------------------------------------------------------------------------
+    gvCflBpCustomerCodeRetailList
+    -----------------------------------------------------------------------------
+*@
+
+@{
+    var cflBpCustomerCodeRetail_ParamModel = new CflBp_ParamModel();
+    cflBpCustomerCodeRetail_ParamModel.Name = "CustomerCodeRetail";
+    cflBpCustomerCodeRetail_ParamModel.Type = "CustomerCodeRetail";
+    cflBpCustomerCodeRetail_ParamModel.Header = "Customer Retail";
+    cflBpCustomerCodeRetail_ParamModel.SqlWhere = "AND OCRD___.CardType='C' ";
+    cflBpCustomerCodeRetail_ParamModel.IsMulti = "N";
+}
+
+
+
+<script type="text/javascript">
+
+
+    function OnClickChoose_CflBpCustomerCodeRetail(s, e, data) {
+        var CustomerCodeRetail = ASPxClientTextBox.Cast("CustomerCodeRetail");
+        CustomerCodeRetail.SetValue(data.OCRD___.CardCode);
+        var CustomerNameRetail = ASPxClientTextBox.Cast("CustomerNameRetail");
+        CustomerNameRetail.SetValue(data.OCRD___.CardName);
+
+        cflBpPopupListCustomerCodeRetail.Hide();
+
+    }
+
+
+</script>
+@Html.Partial("~/Views/_Cfl/_CflBp/Partial/_CflBp_Panel_List_Partial.cshtml", cflBpCustomerCodeRetail_ParamModel)
+

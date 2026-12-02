@@ -1,0 +1,251 @@
+﻿@using Models;
+
+
+@{ 
+    var Id = Convert.ToInt64(Request["cbId"]);
+    var userId = Session["userId"].ToString();
+
+    if (ViewBag.Id != null)
+    {
+        Id = ViewBag.Id;
+    }
+
+    if (Id == 0) {
+        ViewBag.DetailReadOnly = false;
+    }
+
+    if (ViewBag.DetailReadOnly == null )
+    {
+        ViewBag.DetailReadOnly = false;
+        string appStatus = Models._PetaPoco.DbProvider.dbApp.ExecuteScalar<string>("SELECT TOP 1 T0.ApprovalStatus FROM Tx_SettlementRequest T0 WHERE T0.Id=@0", Id);
+        string status = Models._PetaPoco.DbProvider.dbApp.ExecuteScalar<string>("SELECT TOP 1 T0.Status FROM Tx_SettlementRequest T0 WHERE T0.Id=@0", Id);
+        string isAccess = Models._PetaPoco.DbProvider.dbApp.ExecuteScalar<string>(
+    "SELECT TOP 1 T2.IsAccess FROM Tm_User T0 " +
+    "INNER JOIN Tm_Role T1 ON T1.Id = T0.RoleId " +
+    "INNER JOIN Tm_Role_Auth T2 ON T2.Id = T1.Id " +
+    "WHERE T2.MenuCode='SettlementRequest/EditWaiting' AND T0.Id=@0"
+    , userId);
+
+        if (string.IsNullOrEmpty(appStatus))
+        {
+            if (status == "Draft")
+            {
+                ViewBag.DetailReadOnly = false;
+            }
+            else
+            {
+                ViewBag.DetailReadOnly = true;
+            }
+        }
+        else
+        {
+            if ((appStatus == "Waiting" && isAccess == "Y") || (appStatus == "Reject"))
+            {
+                ViewBag.DetailReadOnly = false;
+            }
+            else
+            {
+                ViewBag.DetailReadOnly = true;
+            }
+        }
+    }
+
+
+}
+
+@Html.DevExpress().GridView(settings =>
+   {
+       settings.Name = "gvSettlementRequestExpenseDetail";
+       settings.KeyFieldName = "DetId";
+       settings.Width = Unit.Percentage(100);
+
+
+       settings.Settings.HorizontalScrollBarMode = ScrollBarMode.Auto;
+       settings.Settings.VerticalScrollableHeight = 200;
+       settings.Settings.VerticalScrollBarMode = ScrollBarMode.Auto;
+
+       settings.SettingsEditing.Mode = GridViewEditingMode.Batch;
+       settings.SettingsEditing.BatchEditSettings.EditMode = GridViewBatchEditMode.Row;
+       settings.SettingsEditing.BatchEditSettings.StartEditAction = GridViewBatchStartEditAction.Click;
+       settings.SettingsEditing.NewItemRowPosition = GridViewNewItemRowPosition.Bottom;
+
+
+       settings.CommandColumn.Visible = !ViewBag.DetailReadOnly;
+       settings.CommandColumn.ShowDeleteButton = false;
+       settings.CommandColumn.ShowNewButtonInHeader = true;
+       settings.CommandColumn.ShowEditButton = false;
+
+       GridViewCommandColumnCustomButton customButton = new GridViewCommandColumnCustomButton() { ID = "deleteButton", Text = "Delete" };
+       settings.CommandColumn.CustomButtons.Add(customButton);
+
+       settings.ClientSideEvents.CustomButtonClick = "gvSettlementRequestExpenseDetailOnCustomButtonClick";
+
+
+       settings.CommandColumn.Width = 50;
+       settings.Settings.ShowStatusBar = GridViewStatusBarMode.Hidden;
+
+
+       settings.CallbackRouteValues = new { Controller = "SettlementRequest", Action = "TabExpenseListPartial" };
+
+       settings.Settings.ShowFilterRow = false;
+       settings.Settings.ShowFilterRowMenu = false;
+       
+       if (ViewBag.initNew == null)
+       {
+           ViewBag.initNew = false;
+       }
+
+       if (((Id != 0) && (IsAjax)) || (!ViewBag.initNew))
+       {
+
+       }
+       else
+       {
+           settings.Enabled = false;
+       }
+
+       if (settings.Enabled == false)
+       {
+           settings.SettingsEditing.Mode = GridViewEditingMode.Inline;
+       }
+
+       settings.Columns.Add("Id", "Id").Visible = false;
+       settings.Columns.Add("DetId", "DetId").Visible = false;
+
+       settings.Columns.Add(column =>
+       {
+           column.FieldName = "ExpenseId";
+           column.Name = "ExpenseId";
+           column.Caption = "Expense";
+
+           column.HeaderStyle.HorizontalAlign = HorizontalAlign.Left;
+           column.Width = 300;
+           column.Settings.AllowSort = DefaultBoolean.False;
+           //column.ReadOnly = false;
+
+           column.ColumnType = MVCxGridViewColumnType.ComboBox;
+           var txt = column.PropertiesEdit as ComboBoxProperties;
+           txt.Width = 300;
+           txt.ClientInstanceName = "gvSettlementRequestExpenseDetail_ExpenseId";
+           txt.ValueField = "Id";
+           txt.TextField = "ExpenseName";
+           txt.DataSource = Models._Utils.GeneralGetList.GetExpenses(); 
+
+           if (ViewBag.DetailReadOnly)
+           {
+               column.ReadOnly = true;
+               column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+               column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+               column.CellStyle.ForeColor = System.Drawing.Color.Black;
+           }
+
+       });
+
+       settings.Columns.Add(column =>
+       {
+           column.FieldName = "AmountTc";
+           column.Name = "AmountTc";
+           column.Caption = "Amount";
+
+           column.HeaderStyle.HorizontalAlign = HorizontalAlign.Right;
+           column.Width = 100;
+           column.Settings.AllowSort = DefaultBoolean.False;
+           //column.ReadOnly = false;
+
+           column.ColumnType = MVCxGridViewColumnType.SpinEdit;
+           var txt = column.PropertiesEdit as SpinEditProperties;
+           txt.ClientInstanceName = "gvSettlementRequestExpenseDetail_AmountTc";
+           txt.NumberType = SpinEditNumberType.Float;
+           txt.DisplayFormatString = "#,###.00";
+           txt.DisplayFormatInEditMode = true;
+           txt.AllowMouseWheel = false;
+
+           //txt.ClientSideEvents.ValueChanged = "gvSettlementRequestExpenseDetail_AmountTcOnValueChanged";
+
+           txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+           txt.Style.HorizontalAlign = HorizontalAlign.Right;
+           txt.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+
+           ASPxSummaryItem summaryItem = new ASPxSummaryItem(column.FieldName, DevExpress.Data.SummaryItemType.Sum);
+           summaryItem.Tag = column.FieldName + "_Sum";
+           summaryItem.DisplayFormat = "{0}";
+           settings.TotalSummary.Add(summaryItem);
+
+           column.SetFooterTemplateContent(c =>
+           {
+               Html.DevExpress().Label(lbSettings =>
+               {
+                   string fieldName = (c.Column as GridViewDataColumn).FieldName;
+                   lbSettings.Name = "gvSettlementRequestExpenseDetailLabel" + fieldName + "Sum";
+                   lbSettings.Properties.EnableClientSideAPI = true;
+                   ASPxSummaryItem summaryItem1 = c.Grid.TotalSummary.First(i => i.Tag == (fieldName + "_Sum"));
+                   lbSettings.Text = decimal.Parse(c.Grid.GetTotalSummaryValue(summaryItem1).ToString()).ToString("#,###.00");
+
+                   lbSettings.CustomJSProperties = (sender, e) =>
+                   {
+                       e.Properties["cpValue"] = c.Grid.GetTotalSummaryValue(summaryItem1).ToString();
+                   };
+
+
+               }).Render();
+           });
+
+           if (ViewBag.DetailReadOnly)
+           {
+               column.ReadOnly = true;
+               column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+               column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+               column.CellStyle.ForeColor = System.Drawing.Color.Black;
+
+           }
+
+       });
+       
+       settings.Columns.Add(column =>
+       {
+           column.FieldName = "Description";
+           column.Name = "Description";
+           column.Caption = "Description";
+
+
+           column.ColumnType = MVCxGridViewColumnType.TextBox;
+           column.Width = 400;
+           //column.ReadOnly = true;
+           column.Settings.AllowSort = DefaultBoolean.False; 
+
+           var txt = column.PropertiesEdit as TextBoxProperties;
+           txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+
+
+           if (ViewBag.DetailReadOnly)
+           {
+               column.PropertiesEdit.Style.BackColor = System.Drawing.Color.Lavender;
+               column.CellStyle.BackColor = System.Drawing.Color.Lavender;
+               column.ReadOnly = true;
+           }
+
+       });
+
+       settings.Settings.ShowFooter = true;
+
+       settings.AutoFilterCellEditorInitialize = (sender, e) =>
+       {
+           e.Editor.BackColor = System.Drawing.Color.White;
+       };
+
+       settings.Settings.ShowFooter = true;
+
+       settings.SettingsPager.Mode = GridViewPagerMode.ShowAllRecords;
+
+       settings.ClientSideEvents.BeginCallback = "gvSettlementRequestExpenseDetailOnBeginCallback";
+       settings.ClientSideEvents.EndCallback = "gvSettlementRequestExpenseDetailOnEndCallback";
+
+       settings.ClientSideEvents.BatchEditStartEditing = "gvSettlementRequestExpenseDetailOnBatchEditStartEditing";
+       settings.ClientSideEvents.BatchEditEndEditing = "gvSettlementRequestExpenseDetailOnBatchEditEndEditing";
+       settings.ClientSideEvents.BatchEditRowValidating = "gvSettlementRequestExpenseDetailOnBatchEditRowValidating";
+
+       settings.ClientSideEvents.BatchEditConfirmShowing = "function(s, e){ e.cancel = true; }";
+
+
+   }).Bind(Model).GetHtml()

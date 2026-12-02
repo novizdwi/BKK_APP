@@ -1,0 +1,331 @@
+﻿@using Models;
+
+
+@{ 
+    var Id = Convert.ToInt64(Request["cbId"]);
+    int userId = (int)Session["userId"];
+
+    if (ViewBag.Id != null)
+    {
+        Id = ViewBag.Id;
+    }
+
+    if (Id == 0)
+    {
+        ViewBag.ReadOnly = false;
+    }
+
+    if (ViewBag.ReadOnly == null)
+    {
+        ViewBag.ReadOnly = false;
+        string status = Models._PetaPoco.DbProvider.dbApp.ExecuteScalar<string>("SELECT TOP 1 T0.Status FROM Tx_Claim T0 WHERE T0.Id=@0", Id);
+        if (status!= "Draft")
+        {
+            ViewBag.ReadOnly = true;
+        }
+    }
+}
+
+@Html.DevExpress().GridView(settings =>
+{
+
+    settings.Name = "gvClaimExpense";
+    settings.KeyFieldName = "ClaimExpenseId";
+    settings.Width = Unit.Percentage(100);
+
+    settings.CallbackRouteValues = new { Controller = "Claim", Action = "TabExpenseListPartial" };
+
+    settings.Settings.HorizontalScrollBarMode = ScrollBarMode.Auto;
+    settings.Settings.VerticalScrollableHeight = 200;
+    settings.Settings.VerticalScrollBarMode = ScrollBarMode.Auto;
+
+    settings.SettingsEditing.Mode = GridViewEditingMode.Batch;
+    settings.SettingsEditing.BatchEditSettings.EditMode = GridViewBatchEditMode.Row;
+    settings.SettingsEditing.BatchEditSettings.StartEditAction = GridViewBatchStartEditAction.Click;
+    settings.SettingsEditing.NewItemRowPosition = GridViewNewItemRowPosition.Bottom;
+
+
+    settings.CommandColumn.Visible = true;
+    settings.CommandColumn.ShowDeleteButton = false;
+    settings.CommandColumn.ShowNewButtonInHeader = false;
+    settings.Enabled = true;
+
+    if (!ViewBag.ReadOnly)
+    {
+        GridViewCommandColumnCustomButton customUpdateButton = new GridViewCommandColumnCustomButton() { ID = "editItem", Text = "Edit Item <br/>" };
+        settings.CommandColumn.CustomButtons.Add(customUpdateButton);
+        GridViewCommandColumnCustomButton customButton = new GridViewCommandColumnCustomButton() { ID = "deleteButton", Text = "Delete" };
+        settings.CommandColumn.CustomButtons.Add(customButton);
+    }
+    else
+    {
+        GridViewCommandColumnCustomButton customViewButton = new GridViewCommandColumnCustomButton() { ID = "viewDetail", Text = "View Detail" };
+        settings.CommandColumn.CustomButtons.Add(customViewButton);
+    }
+    settings.ClientSideEvents.CustomButtonClick = "gvClaimExpenseOnCustomButtonClick";
+
+    settings.CommandColumn.Width = 90;
+    settings.Settings.ShowStatusBar = GridViewStatusBarMode.Hidden;
+
+
+    settings.Settings.ShowFilterRow = false;
+    settings.Settings.ShowFilterRowMenu = false;
+
+    if (ViewBag.initNew == null)
+    {
+        ViewBag.initNew = false;
+    }
+
+    if (((Id != 0) && (IsAjax)) || (!ViewBag.initNew))
+    {
+
+    }
+    else
+    {
+        settings.Enabled = false;
+    }
+
+    settings.SettingsEditing.Mode = GridViewEditingMode.Batch;
+    settings.SettingsEditing.BatchEditSettings.EditMode = GridViewBatchEditMode.Row;
+    settings.SettingsEditing.BatchEditSettings.StartEditAction = GridViewBatchStartEditAction.Click;
+    settings.SettingsEditing.NewItemRowPosition = GridViewNewItemRowPosition.Bottom;
+
+    settings.Columns.Add(column => {
+        column.FieldName = "ClaimExpenseId";
+        column.Name = "ClaimExpenseId";
+
+        column.ColumnType = MVCxGridViewColumnType.TextBox;
+        column.Width = 0;
+        column.ReadOnly = true;
+        column.Settings.AllowSort = DefaultBoolean.False;
+
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        column.CellStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        column.CellStyle.ForeColor = System.Drawing.Color.Black;
+        //column.EditFormSettings.Visible = DefaultBoolean.False;
+
+        var txt = column.PropertiesEdit as TextBoxProperties;
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+        txt.ClientInstanceName = "gvClaimExpense_ClaimExpenseId";
+
+    });
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "BaseTransNo";
+        column.Name = "BaseTransNo";
+        column.Caption = "Claim Request No";
+        column.ReadOnly = true;
+
+        column.HeaderStyle.HorizontalAlign = HorizontalAlign.Left;
+        column.Width = 130;
+        column.Settings.AllowSort = DefaultBoolean.False;
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        column.CellStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        column.CellStyle.ForeColor = System.Drawing.Color.Black;
+        column.SetDataItemTemplateContent(c =>
+        {
+            var valId = DataBinder.Eval(c.DataItem, "BaseId");
+            string valText = (string)DataBinder.Eval(c.DataItem, "BaseTransNo");
+
+            ViewContext.Writer.Write(
+
+                Html.DevExpress().HyperLink(settingsHL =>
+                {
+                    settingsHL.Name = "BtnColumnLink_" + Guid.NewGuid();
+                    settingsHL.NavigateUrl = "javascript:void(0)";
+                    settingsHL.Properties.Text = valText;
+                    settingsHL.Properties.ClientSideEvents.Click = string.Format("function(s, e) {{ OnClickColumnLink(s, e, '{0}','{1}'); }}", Url.Action("Detail", "ClaimRequest"), valId);
+                }).GetHtml()
+
+            );
+        });
+    });
+
+    settings.Columns.Add(column => {
+        column.FieldName = "Outlet";
+        column.Name = "Outlet";
+        column.Caption = "Outlet";
+        column.ReadOnly = true;
+
+        column.HeaderStyle.HorizontalAlign = HorizontalAlign.Left;
+        column.Width = 100;
+        column.Settings.AllowSort = DefaultBoolean.False;
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        column.CellStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        column.CellStyle.ForeColor = System.Drawing.Color.Black;
+
+    });
+    settings.Columns.Add(column => {
+        column.FieldName = "DepartmentCode";
+        column.Name = "DepartmentCode";
+        column.Caption = "Department";
+        column.ReadOnly = true;
+
+        column.HeaderStyle.HorizontalAlign = HorizontalAlign.Left;
+        column.Width = 100;
+        column.Settings.AllowSort = DefaultBoolean.False;
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        column.CellStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        column.CellStyle.ForeColor = System.Drawing.Color.Black;
+
+    });
+    settings.Columns.Add(column => {
+        column.FieldName = "Lokasi";
+        column.Name = "Lokasi";
+        column.Caption = "Lokasi";
+        column.ReadOnly = true;
+
+        column.HeaderStyle.HorizontalAlign = HorizontalAlign.Left;
+        column.Width = 150;
+        column.Settings.AllowSort = DefaultBoolean.False;
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        column.CellStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        column.CellStyle.ForeColor = System.Drawing.Color.Black;
+
+    });
+
+    settings.Columns.Add(column => {
+        column.FieldName = "Qty";
+        column.Name = "Qty";
+        column.Caption = "Request Qty";
+        column.ReadOnly = true;
+
+        column.HeaderStyle.HorizontalAlign = HorizontalAlign.Right;
+        column.Settings.AllowSort = DefaultBoolean.False;
+        column.ReadOnly = true;
+
+        column.HeaderStyle.HorizontalAlign = HorizontalAlign.Left;
+        column.Width = 90;
+        column.Settings.AllowSort = DefaultBoolean.False;
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        column.CellStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        column.CellStyle.ForeColor = System.Drawing.Color.Black;
+    });
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "RequestAmount";
+        column.Name = "RequestAmount";
+        column.Caption = "Request Amount";
+        column.ReadOnly = true;
+
+        column.HeaderStyle.HorizontalAlign = HorizontalAlign.Right;
+        column.Width = 200;
+        column.Settings.AllowSort = DefaultBoolean.False;
+        column.ReadOnly = true;
+
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        column.CellStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        column.CellStyle.ForeColor = System.Drawing.Color.Black;
+
+        column.ColumnType = MVCxGridViewColumnType.SpinEdit;
+        var txt = column.PropertiesEdit as SpinEditProperties;
+        txt.NumberType = SpinEditNumberType.Float;
+        txt.DisplayFormatString = "#,###.00";
+        txt.DisplayFormatInEditMode = true;
+        txt.AllowMouseWheel = false;
+
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+        txt.Style.HorizontalAlign = HorizontalAlign.Right;
+        txt.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+
+        txt.ClientInstanceName = "gvClaimRequestExpense_RequestAmount";
+
+        ASPxSummaryItem summaryItem = new ASPxSummaryItem(column.FieldName, DevExpress.Data.SummaryItemType.Sum);
+        summaryItem.Tag = column.FieldName + "_Sum";
+        summaryItem.DisplayFormat = "{0}";
+        settings.TotalSummary.Add(summaryItem);
+
+        column.SetFooterTemplateContent(c =>
+        {
+            Html.DevExpress().Label(lbSettings =>
+            {
+                string fieldName = (c.Column as GridViewDataColumn).FieldName;
+                lbSettings.Name = "gvClaimExpenseLabel" + fieldName + "Sum";
+                lbSettings.Properties.EnableClientSideAPI = true;
+                ASPxSummaryItem summaryItem1 = c.Grid.TotalSummary.First(i => i.Tag == (fieldName + "_Sum"));
+                lbSettings.Text = decimal.Parse(c.Grid.GetTotalSummaryValue(summaryItem1).ToString()).ToString("#,###.00");
+
+                lbSettings.CustomJSProperties = (sender, e) =>
+                {
+                    e.Properties["cpValue"] = c.Grid.GetTotalSummaryValue(summaryItem1).ToString();
+                };
+
+
+            }).Render();
+        });
+
+    });
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "ApprovedAmount";
+        column.Name = "ApprovedAmount";
+        column.Caption = "Paid Amount";
+
+        column.HeaderStyle.HorizontalAlign = HorizontalAlign.Right;
+        column.Width = 200;
+        column.Settings.AllowSort = DefaultBoolean.False;
+        column.ReadOnly = true;
+
+        column.PropertiesEdit.Style.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        column.CellStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+        column.CellStyle.ForeColor = System.Drawing.Color.Black;
+
+        column.ColumnType = MVCxGridViewColumnType.SpinEdit;
+        var txt = column.PropertiesEdit as SpinEditProperties;
+        txt.NumberType = SpinEditNumberType.Float;
+        txt.DisplayFormatString = "#,###.00";
+        txt.DisplayFormatInEditMode = true;
+        txt.AllowMouseWheel = false;
+
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+        txt.Style.HorizontalAlign = HorizontalAlign.Right;
+        txt.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+
+        txt.ClientInstanceName = "gvClaimExpense_ApprovedAmount";
+
+        ASPxSummaryItem summaryItem = new ASPxSummaryItem(column.FieldName, DevExpress.Data.SummaryItemType.Sum);
+        summaryItem.Tag = column.FieldName + "_Sum";
+        summaryItem.DisplayFormat = "{0}";
+        settings.TotalSummary.Add(summaryItem);
+
+        column.SetFooterTemplateContent(c =>
+        {
+            Html.DevExpress().Label(lbSettings =>
+            {
+                string fieldName = (c.Column as GridViewDataColumn).FieldName;
+                lbSettings.Name = "gvClaimExpenseLabel" + fieldName + "Sum";
+                lbSettings.Properties.EnableClientSideAPI = true;
+                ASPxSummaryItem summaryItem1 = c.Grid.TotalSummary.First(i => i.Tag == (fieldName + "_Sum"));
+                lbSettings.Text = decimal.Parse(c.Grid.GetTotalSummaryValue(summaryItem1).ToString()).ToString("#,###.00");
+
+                lbSettings.CustomJSProperties = (sender, e) =>
+                {
+                    e.Properties["cpValue"] = c.Grid.GetTotalSummaryValue(summaryItem1).ToString();
+                };
+
+
+            }).Render();
+        });
+
+    });
+
+    settings.Settings.ShowFooter = true;
+
+    settings.AutoFilterCellEditorInitialize = (sender, e) =>
+    {
+        e.Editor.BackColor = System.Drawing.Color.White;
+    };
+
+    settings.Settings.ShowFooter = true;
+    settings.TotalSummary.Add(DevExpress.Data.SummaryItemType.Sum, "RequestAmount").DisplayFormat = "{0:#,###.00}";
+    settings.SettingsPager.Mode = GridViewPagerMode.ShowAllRecords;
+
+    settings.ClientSideEvents.BeginCallback = "gvClaimExpenseDetailOnBeginCallback";
+
+    settings.ClientSideEvents.BatchEditConfirmShowing = "function(s, e){ e.cancel = true; }";
+
+
+}).Bind(Model).GetHtml()

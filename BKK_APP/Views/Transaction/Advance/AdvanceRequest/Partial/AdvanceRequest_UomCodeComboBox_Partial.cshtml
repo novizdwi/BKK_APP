@@ -1,0 +1,40 @@
+﻿
+@Html.DevExpress().ComboBox(
+    settings =>
+    {
+        settings.Name = "gvAdvanceRequestInventoryDetail_SalUnitMsr";
+        settings.Properties.ClientInstanceName = "gvAdvanceRequestInventoryDetail_SalUnitMsr";
+        settings.Properties.DropDownWidth = 150;
+        settings.Properties.DropDownStyle = DropDownStyle.DropDown;
+
+        settings.ShowModelErrors = true;
+        settings.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        settings.Properties.ValidationSettings.Display = Display.Dynamic;
+        settings.Width = 100;
+
+        settings.ReadOnly = true;
+        settings.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+
+
+        // Hide the default DropDown button
+        settings.Properties.DropDownButton.Visible = false;
+
+
+        if (!ViewBag.DetailReadOnly)
+        {
+            EditButton lookUpButton = new EditButton();
+            lookUpButton.Text = "";
+            lookUpButton.Image.Url = "~/Content/Images/button/b_find.png";
+            settings.Properties.Buttons.Add(lookUpButton);
+            settings.Properties.ClientSideEvents.ButtonClick = "function(s, e) {{  BtnCflUomPopupListUomOnClick(s,e); }}";
+        }
+        else
+        {
+            settings.Properties.ButtonStyle.BackColor = System.Drawing.Color.Lavender;
+        }
+
+
+    }
+
+   ).GetHtml()
+

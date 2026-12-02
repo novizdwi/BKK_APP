@@ -1,0 +1,347 @@
+﻿@using Models; 
+
+@model Models.Transaction.SellOut.SellOutModel   
+  
+@{
+    ViewBag.Id = Model.Id;
+    ViewBag.ReadOnly = (Model.Status == "Draft" ? false : true);  
+}
+
+@Html.DevExpress().TextBox(
+        settings =>
+        {
+            settings.Name = "Id";
+            settings.ControlStyle.CssClass = "editor"; 
+            settings.ShowModelErrors = true;
+            settings.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+            settings.ClientVisible = false;
+        } 
+).Bind(Model.Id).GetHtml() 
+
+ @Html.DevExpress().FormLayout(settings => {
+    settings.Name = "formLayout";
+    settings.EncodeHtml = false;
+    settings.Width = Unit.Percentage(100);
+    settings.AlignItemCaptionsInAllGroups = true;
+    settings.ShowItemCaptionColon = false;
+
+
+    var groupItem = settings.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.Caption = "Sell Out";
+        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        itemSettings.GroupBoxStyle.Caption.Paddings.Padding = 5;
+        itemSettings.GroupBoxStyle.Caption.Font.Size = 14;
+        itemSettings.GroupBoxStyle.Caption.ForeColor = System.Drawing.Color.Orange;
+    });
+
+    groupItem.Items.AddEmptyItem().Height = 25;
+
+    var groupItem_2 = groupItem.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        itemSettings.ShowCaption = DefaultBoolean.False;
+        itemSettings.ColCount = 2;
+
+    });
+
+    var groupItem_Col1 = groupItem_2.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        itemSettings.ShowCaption = DefaultBoolean.False;
+        itemSettings.ColCount = 1;
+
+    });
+
+    var groupItem_Col2 = groupItem_2.Items.AddGroupItem(itemSettings =>
+    {
+        itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+        itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+        itemSettings.ShowCaption = DefaultBoolean.False;
+        itemSettings.ColCount = 1;
+
+    });
+
+    groupItem_Col1.Items.Add(itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+        itemSettings.Caption = "Sales Out No";
+        itemSettings.FieldName = "TransNo";
+        var txt = (TextBoxSettings)itemSettings.NestedExtensionSettings;
+        txt.Name = "TransNo";
+        txt.ReadOnly = true;
+        //txt.ShowModelErrors = true;
+        txt.ControlStyle.CssClass = "editor";
+        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+
+    });
+
+    groupItem_Col1.Items.Add(itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        itemSettings.Caption = "Sell Out Date";
+        itemSettings.FieldName = "TransDate";
+        var txt = (DateEditSettings)itemSettings.NestedExtensionSettings;
+        txt.Name = "TransDate";
+        txt.ShowModelErrors = true;
+        txt.ReadOnly = ViewBag.ReadOnly;
+
+        txt.ControlStyle.CssClass = "editor";
+        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+        txt.Properties.NullText = "dd/MM/yyyy";
+        txt.Properties.EditFormat = EditFormat.Custom;
+        txt.Properties.EditFormatString = "dd/MM/yyyy";
+        txt.Properties.DisplayFormatInEditMode = true;
+
+
+    });
+
+    groupItem_Col1.Items.Add(m => Model.DepartmentCode, itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        itemSettings.Caption = "Department";
+
+        ComboBoxSettings cbo = (ComboBoxSettings)itemSettings.NestedExtensionSettings;
+        cbo.Properties.DropDownStyle = DropDownStyle.DropDownList;
+        cbo.Name = "DepartmentCode";
+        cbo.ShowModelErrors = true;
+        cbo.Properties.TextField = "PrcCode";
+        cbo.Properties.ValueField = "PrcCode";
+        cbo.Properties.ValueType = typeof(string);
+        cbo.Properties.IncrementalFilteringMode = IncrementalFilteringMode.Contains;
+
+        cbo.ReadOnly = true;
+        cbo.Properties.Columns.Add("PrcCode", "Department Code");
+        cbo.Properties.Columns.Add("PrcName", "Department Name");
+
+        cbo.Properties.TextFormatString = "{0} - {1}";
+
+        int userId = 0;
+        if (Session["userId"] != null)
+        {
+            userId = int.Parse(Session["userId"].ToString());
+        }
+        var model1 = Models._Utils.GeneralGetList.GetDepartmentSortCodes(userId);
+
+        cbo.Properties.DataSource = model1;
+
+
+        cbo.ControlStyle.CssClass = "editornoimage";
+        cbo.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+
+        //cbo.ReadOnly = (Model._FormMode == Models.FormModeEnum.New) ? false : true;
+        cbo.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+
+    });
+
+    groupItem_Col1.Items.Add(itemSettings =>
+    {
+        itemSettings.Name = "BpCode";
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        itemSettings.Caption = "Customer Code";
+        itemSettings.FieldName = "BpCode";
+        var txt = (ComboBoxSettings)itemSettings.NestedExtensionSettings;
+        txt.Name = "BpCode";
+        txt.ReadOnly = true;
+        txt.ShowModelErrors = true;
+
+        txt.ControlStyle.CssClass = "editor";
+        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+        txt.Properties.ValidationSettings.Display = Display.Dynamic;
+        txt.Width = 150;
+
+        // Hide the default DropDown button
+        txt.Properties.DropDownButton.Visible = false;
+        txt.Properties.ButtonStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+
+
+        EditButton lookUpButton = new EditButton();
+        lookUpButton.Text = "";
+        lookUpButton.Image.Url = "~/Content/Images/button/b_find.png";
+
+        txt.Properties.Buttons.Add(lookUpButton);
+        txt.Properties.ClientSideEvents.ButtonClick = "BtnCflBpPopupListOnClick";
+
+
+    });
+
+    groupItem_Col1.Items.Add(itemSettings =>
+    {
+        itemSettings.Name = "BpName";
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        itemSettings.Caption = "Customer Name";
+        itemSettings.FieldName = "BpName";
+        var txt = (ComboBoxSettings)itemSettings.NestedExtensionSettings;
+        txt.Name = "BpName";
+        txt.ReadOnly = true;
+        txt.ShowModelErrors = true;
+
+        txt.ControlStyle.CssClass = "editor";
+        txt.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        txt.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+        txt.Properties.ValidationSettings.Display = Display.Dynamic;
+        txt.Width = 300;
+
+        // Hide the default DropDown button
+        txt.Properties.DropDownButton.Visible = false;
+        txt.Properties.ButtonStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+
+
+    });
+
+    groupItem_Col2.Items.Add(m => Model.Status, itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        itemSettings.Caption = "Status";
+        itemSettings.FieldName = "Status";
+        //itemSettings.Width = 300;
+
+        ComboBoxSettings cbo = (ComboBoxSettings)itemSettings.NestedExtensionSettings;
+        cbo.Properties.DropDownStyle = DropDownStyle.DropDown;
+        cbo.Name = "Status";
+        cbo.ReadOnly = true;
+        cbo.ShowModelErrors = true;
+        cbo.Properties.TextField = "Name";
+        cbo.Properties.ValueField = "Code";
+        cbo.Properties.ValueType = typeof(string);
+        cbo.Properties.IncrementalFilteringMode = IncrementalFilteringMode.Contains;
+        cbo.Properties.DropDownButton.Visible = false;
+
+        cbo.Properties.DataSource = Models._Utils.GeneralGetList.GetList("SellOut_Status");
+
+        cbo.ControlStyle.CssClass = "editor";
+        cbo.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        cbo.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+        cbo.Width = 100;
+
+    });
+
+    groupItem_Col2.Items.Add(m => Model.ApprovalStatus, itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        itemSettings.FieldName = "ApprovalStatus";
+        itemSettings.Caption = "Approval Status";
+        itemSettings.ClientVisible = String.IsNullOrEmpty(Model.ApprovalStatus) ? false : true;
+
+        ComboBoxSettings cbo = (ComboBoxSettings)itemSettings.NestedExtensionSettings;
+        cbo.Properties.DropDownStyle = DropDownStyle.DropDown;
+        cbo.Name = "ApprovalStatus";
+        cbo.ShowModelErrors = false;
+        cbo.Properties.TextField = "Name";
+        cbo.Properties.ValueField = "Code";
+        cbo.Properties.ValueType = typeof(string);
+        cbo.Properties.IncrementalFilteringMode = IncrementalFilteringMode.Contains;
+
+        cbo.Properties.DropDownButton.Visible = false;
+
+        cbo.Properties.DataSource = Models._Utils.GeneralGetList.GetList("Approval_Status");
+
+        cbo.ControlStyle.CssClass = "editor";
+        cbo.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+        cbo.Width = 100;
+        cbo.ReadOnly = true;
+        cbo.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+
+
+    });
+
+    groupItem_Col2.Items.Add(itemSettings =>
+    {
+        itemSettings.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+        itemSettings.VerticalAlign = FormLayoutVerticalAlign.Top;
+        itemSettings.Name = "grpBtnImportExcel";
+
+        var btnSettings = (ButtonSettings)itemSettings.NestedExtensionSettings;
+        btnSettings.Name = "btnImportExcel";
+        btnSettings.Text = "Import From Excel";
+        btnSettings.Width = 20;
+        //btnSettings.ClientSideEvents.Click = "OnClickLoadExcelFile";
+        btnSettings.ClientSideEvents.Click = "OnClickBtnImport";
+        btnSettings.ClientSideEvents.Init = "OnInitBtnImport";
+        btnSettings.ImagePosition = ImagePosition.Left;
+        btnSettings.Images.Image.Url = "~/Content/Images/button/b_upload.png";
+        //btnSettings.Images.Image.Height = 20;
+        //btnSettings.Styles.Style.ImageSpacing = 1;
+        btnSettings.Styles.Style.Paddings.Padding = 0;
+    });
+
+    groupItem.Items.AddTabbedGroupItem(group =>
+    {
+        group.Name = "TabDetail";
+        group.ColSpan = 1;
+        group.Width = Unit.Percentage(100);
+        group.Height = Unit.Percentage(100);
+        group.PageControl.ContentStyle.Paddings.Padding = 3;
+        group.PageControl.ContentStyle.Paddings.PaddingTop = 0;
+
+        group.Items.Add(item =>
+        {
+            item.Name = "TabItem";
+            item.Caption = "Item";
+            item.SetNestedContent(() =>
+            {
+                //ViewContext.Writer.Write(
+                //    Html.DevExpress().Button(
+                //        settings1 =>
+                //        {
+                //            settings1.Name = "btnAddItemDetail";
+                //            //settings1.Width = 90;
+                //            settings1.Height = 20;
+                //            settings1.RenderMode = ButtonRenderMode.Link;
+                //            settings1.Text = "New";
+                //            settings1.ImagePosition = ImagePosition.Right;
+                //            settings1.ClientSideEvents.Click = "function(s, e){  gvSellOutItemDetail.AddNewRow();  }";
+                //        }).GetHtml()
+                //);
+
+                ViewContext.Writer.Write(
+                     Html.Partial("Partial/SellOut_Form_TabItem_List_Partial", Model.ListItem_)
+                 );
+
+                //ViewContext.Writer.Write(
+                //    Html.DevExpress().SpinEdit(
+                //        settings1 =>
+                //        {
+                //            settings1.Name = "TotalChecked";
+                //            //settings1.Width = 90;
+                //            settings1.Height = 20;
+                //            settings1.Properties.Caption = "Total Checked Field";
+                //            settings1.Properties.ClientInstanceName = "gvSellOutItemDetail_TotalChecked";
+                //            settings1.Properties.NumberType = SpinEditNumberType.Float;
+                //            settings1.Properties.DisplayFormatString = "#,###.00";
+                //            settings1.Properties.DisplayFormatInEditMode = true;
+                //            settings1.Properties.AllowMouseWheel = false;
+                //            settings1.ReadOnly = true;
+                //        }).GetHtml()
+                //);
+            });
+
+        });
+
+        group.Items.Add(item =>
+        {
+            item.Name = "TabAttachment";
+            item.Caption = "Attachment  ";
+            item.SetNestedContent(() =>
+            {
+                ViewContext.Writer.Write(
+                    Html.Partial("Partial/SellOut_Form_TabAttachment_List_Partial", Model.ListAttachments_)
+                );
+            });
+            //item.CaptionStyle.BackColor = System.Drawing.Color.Blue;
+            //item.CaptionCellStyle.BackColor = System.Drawing.Color.Blue;
+        });
+
+    });
+
+}).GetHtml()
+   
+ 
+ 
+ 

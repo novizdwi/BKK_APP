@@ -1,0 +1,59 @@
+﻿@Html.DevExpress().PopupControl(settings =>
+{
+    settings.Name = "popupDetailStatus";
+    settings.CallbackRouteValues = new { Controller = "ClaimRequest", Action = "DetailStatus_PopupListLoadOnDemandPartial" };
+    settings.CloseAction = CloseAction.OuterMouseClick;
+    settings.PopupVerticalAlign = PopupVerticalAlign.Below;
+    settings.PopupHorizontalAlign = PopupHorizontalAlign.WindowCenter;
+
+    settings.CloseAnimationType = AnimationType.Fade;
+    settings.PopupAnimationType = AnimationType.Fade;
+
+    settings.ShowFooter = true;
+    settings.AllowDragging = true;
+    settings.AllowResize = true;
+    settings.ShowCollapseButton = true;
+    settings.ShowMaximizeButton = true;
+    settings.ShowRefreshButton = true;
+    settings.FooterText = "";
+    settings.Styles.Footer.Paddings.Padding = 0;
+
+    settings.ShowPageScrollbarWhenModal = true;
+
+    settings.EnableHotTrack = true;
+
+    settings.LoadContentViaCallback = LoadContentViaCallback.OnFirstShow;
+    settings.PopupElementID = "ShowButton";
+    settings.HeaderText = "Detail";
+   
+    settings.SetContent(() =>
+    {
+        Html.DevExpress().HyperLink(settingsChoose =>
+        {
+            settingsChoose.Name = "gvPanelListCancel";
+            settingsChoose.NavigateUrl = "javascript:void(0)";
+            settingsChoose.Properties.Text = "Cancel";
+            settingsChoose.Height = 20;
+            settingsChoose.Properties.ClientSideEvents.Click = "function(s, e) { popupDetailStatus.Hide(); }";
+        }).GetHtml();
+
+        Html.RenderPartial("Partial/DetailStatus_List_Partial");
+        
+    });
+
+    string additionParam = "e.customArgs['hidden_ApprId']=APPRID;";
+    additionParam += "e.customArgs['hidden_ApprStatus']=APPRSTATUS;";
+    
+    settings.ClientSideEvents.BeginCallback = string.Format("function(s, e) {{ {0} }}", additionParam);
+    settings.ClientSideEvents.Resize = string.Format("function(s, e) {{ GridviewInPopupAdjustSize(popupDetailStatus,gvDetailStatusList); }}", "");
+    settings.ClientSideEvents.EndCallback = string.Format("function(s, e) {{ GridviewInPopupAdjustSize(popupDetailStatus,gvDetailStatusList); }}", "");
+
+    settings.PreRender = (sender, e) =>
+    {
+        ASPxPopupControl popup = (ASPxPopupControl)sender;
+        popup.Width = 800;
+        popup.Height = 300;
+    };
+    
+    
+}).GetHtml()

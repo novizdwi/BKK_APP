@@ -1,0 +1,137 @@
+﻿@using Models._Cfl
+
+@if (false)
+{ 
+<script src="~/Scripts/ASPxScriptIntelliSense.js" type="text/javascript"></script>
+<script src="~/Scripts/jquery-2.2.0.intellisense.js"></script>
+<script src="~/Scripts/Test/DXR.js"></script> 
+}
+
+ 
+@model Models._Cfl.CflEmployee_ParamModel
+
+@{
+    GridViewModel viewModel = new GridViewModel();
+    if (ViewBag.viewModel != null)
+    {
+        viewModel = ViewBag.viewModel;
+    } 
+  
+    
+}
+
+@Html.DevExpress().PopupControl(settings =>
+{
+    settings.Name = "cflEmployeePopupList" + Model.Name;
+    settings.CallbackRouteValues = new { Controller = "_CflEmployee", Action = "PopupListLoadOnDemandPartial" };
+    settings.CloseAction = CloseAction.OuterMouseClick;
+    settings.Height = Unit.Percentage(100);
+    
+    settings.PopupVerticalAlign = PopupVerticalAlign.Below;
+    settings.PopupHorizontalAlign = PopupHorizontalAlign.WindowCenter;
+
+    settings.CloseAnimationType = AnimationType.Fade;
+    settings.PopupAnimationType = AnimationType.Fade;
+
+    settings.ScrollBars = ScrollBars.Auto;
+
+    settings.ShowFooter = true;
+    settings.AllowDragging = true;
+    settings.AllowResize = true;
+    settings.ShowCollapseButton = true;
+    settings.ShowMaximizeButton = true;
+    settings.ShowRefreshButton = true;
+    settings.FooterText = "";
+    settings.Styles.Footer.Paddings.Padding = 0;
+
+
+    settings.ShowPageScrollbarWhenModal = true;
+
+    //settings.EnableHotTrack = true;
+    //settings.Width = System.Web.UI.WebControls.Unit.Percentage(100);
+
+    settings.LoadContentViaCallback = LoadContentViaCallback.OnFirstShow;
+    settings.PopupElementID = "ShowButton";
+    settings.HeaderText = "Choose Employee " + Model.Header;
+
+    settings.SetContent(() =>
+    {
+
+        //Html.DevExpress().HyperLink(settingsHL =>
+        //{
+        //    settingsHL.Name = "gvCflEmployeeList" + Model.Name + "_GvExportTo";
+        //    settingsHL.NavigateUrl = "javascript:void(0)";
+        //    settingsHL.Properties.Text = "Excel";
+        //    settingsHL.Properties.ClientSideEvents.Click = string.Format("function(s, e) {{ GvCflExportTo(gvCflEmployeeList{1}, '{0}'); }}", @Url.Action("ExportTo", "_CflEmployee"), Model.Name);
+        //    settingsHL.Height = 20;
+        //}).GetHtml();
+        
+        Html.DevExpress().HyperLink(settingsChoose =>
+        {
+            settingsChoose.Name = "cflEmployeePopupList" + Model.Name + "Cancel";
+            settingsChoose.NavigateUrl = "javascript:void(0)";
+            settingsChoose.Properties.Text = "Cancel";
+            settingsChoose.Height = 20; 
+            settingsChoose.Properties.ClientSideEvents.Click = string.Format("function(s, e) {{ cflEmployeePopupList{0}.Hide(); }}", Model.Name);
+        }).GetHtml();
+
+        Html.DevExpress().FormLayout(settingtab =>
+        {
+            settingtab.Name = "formLayoutTabCflEmployeeFind" + Model.Name;
+            settingtab.EncodeHtml = false;
+
+            //settingtab.Width = Unit.Percentage(100);
+            settingtab.AlignItemCaptionsInAllGroups = true;
+            settingtab.ShowItemCaptionColon = false;
+
+            var groupItemtab = settingtab.Items.AddGroupItem(itemSettings =>
+            {
+                itemSettings.Caption = "";
+                itemSettings.ShowCaption = DefaultBoolean.False;
+                itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Bottom;
+                itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+                itemSettings.ColCount = 1;
+
+
+            });
+
+            var groupItem_Col1 = groupItemtab.Items.AddGroupItem(itemSettings =>
+            {
+
+                itemSettings.SettingsItemHelpTexts.Position = HelpTextPosition.Top;
+                itemSettings.GroupBoxDecoration = GroupBoxDecoration.None;
+                itemSettings.ShowCaption = DefaultBoolean.False;
+                itemSettings.ColCount = 3;
+            }); 
+
+
+        }).GetHtml();
+        
+
+        Html.RenderPartial("Partial/_CflEmployee_List_Partial", viewModel);
+
+    });
+
+    settings.CustomJSProperties = (sender, e) =>
+    {
+        e.Properties["cpPopupFind_CflType"] = Model.Type;
+        e.Properties["cpPopupFind_CflName"] = Model.Name;
+        e.Properties["cpPopupFind_CflHeader"] = Model.Header;
+        e.Properties["cpPopupFind_CflSqlWhere"] = Model.SqlWhere;
+        e.Properties["cpPopupFind_CflIsMulti"] = Model.IsMulti;
+    };
+
+    string additionParam = "";
+       
+    settings.PreRender = (sender, e) =>
+    {
+        ASPxPopupControl popup = (ASPxPopupControl)sender;
+        popup.Width = 1000;
+        popup.Height = 600;
+    };
+
+    settings.ClientSideEvents.BeginCallback = string.Format("function(s, e) {{ {0}  e.customArgs['hidden_CflType']=s.cpPopupFind_CflType; e.customArgs['hidden_CflName']=s.cpPopupFind_CflName;  e.customArgs['hidden_CflHeader']=s.cpPopupFind_CflHeader; e.customArgs['hidden_CflSqlWhere']=s.cpPopupFind_CflSqlWhere;e.customArgs['hidden_CflIsMulti']=s.cpPopupFind_CflIsMulti; }}", additionParam);
+    settings.ClientSideEvents.Resize = string.Format("function(s, e) {{ GridviewInPopupAdjustSize(cflEmployeePopupList{0},gvCflEmployeeList{0},50); }}", Model.Name);
+    settings.ClientSideEvents.EndCallback = string.Format("function(s, e) {{ GridviewInPopupAdjustSize(cflEmployeePopupList{0},gvCflEmployeeList{0},50); }}", Model.Name);
+
+}).GetHtml()

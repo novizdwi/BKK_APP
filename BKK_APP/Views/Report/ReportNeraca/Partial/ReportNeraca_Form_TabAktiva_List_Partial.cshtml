@@ -1,0 +1,147 @@
+﻿@using Models;
+
+@{
+    var Id = Convert.ToInt64(Request["cbId"]);
+
+}
+
+@Html.DevExpress().GridView(settings =>
+{
+    settings.Name = "gvReportNeracaAktivaDetail";
+    settings.KeyFieldName = "AccountCode";
+    settings.Width = Unit.Percentage(100);
+
+    settings.Settings.HorizontalScrollBarMode = ScrollBarMode.Auto;
+    settings.Settings.VerticalScrollableHeight = 300;
+    settings.Settings.VerticalScrollBarMode = ScrollBarMode.Auto;
+
+    settings.CallbackRouteValues = new { Controller = "ReportNeraca", Action = "TabAktivaListPartial" };
+
+    settings.Settings.ShowFilterRow = true;
+    settings.Settings.ShowFilterRowMenu = true;
+
+    settings.Settings.ShowStatusBar = GridViewStatusBarMode.Hidden;
+
+    //Request
+
+    settings.Columns.AddBand(requestBand =>
+    {
+        requestBand.Caption = "Request";
+        requestBand.HeaderStyle.HorizontalAlign = HorizontalAlign.Center;
+
+        requestBand.Columns.Add(column =>
+        {
+            column.FieldName = "AccountCode";
+            column.Name = "AccountCode";
+            column.Caption = "Account";
+            column.ColumnType = MVCxGridViewColumnType.TextBox;
+            column.HeaderStyle.HorizontalAlign = HorizontalAlign.Center;
+            column.CellStyle.HorizontalAlign = HorizontalAlign.Center;
+            column.ReadOnly = true;
+            column.Settings.AutoFilterCondition = AutoFilterCondition.Contains;
+            column.Width = 80;
+
+        });
+
+        requestBand.Columns.Add(column =>
+        {
+            column.FieldName = "AccountName";
+            column.Name = "AccountName";
+            column.Caption = "Name";
+            column.ColumnType = MVCxGridViewColumnType.TextBox;
+            column.HeaderStyle.HorizontalAlign = HorizontalAlign.Center;
+            column.CellStyle.HorizontalAlign = HorizontalAlign.Center;
+            column.ReadOnly = true;
+            column.Settings.AutoFilterCondition = AutoFilterCondition.Contains;
+            column.Width = 80;
+
+        });
+
+        requestBand.Columns.Add(column =>
+        {
+            column.FieldName = "Amount";
+            column.Name = "Amount";
+            column.Caption = "Amount";
+            column.Width = 120;
+            column.HeaderStyle.HorizontalAlign = HorizontalAlign.Center;
+            column.ColumnType = MVCxGridViewColumnType.TextBox;
+            column.ReadOnly = true;
+            column.Settings.AutoFilterCondition = AutoFilterCondition.Contains;
+
+            var txt = column.PropertiesEdit as TextBoxProperties;
+            txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+            txt.DisplayFormatString = "#,###.00";
+        });
+
+
+    });
+
+
+    //settings.CellEditorInitialize = (s, e) =>
+    //{
+    //    ASPxEdit editor = (ASPxEdit)e.Editor;
+    //    editor.ValidationSettings.Display = Display.Dynamic;
+    //};
+
+    settings.HtmlDataCellPrepared = (s, e) =>
+    {
+        if (e.VisibleIndex >= 0)
+        {
+            //ASPxGridView gridView = (ASPxGridView)s;
+
+            //var isAdvWarning = Convert.ToString(gridView.GetRowValues(e.VisibleIndex, "IsAdvanceWarning"));
+            //var isSettFinWarning = Convert.ToString(gridView.GetRowValues(e.VisibleIndex, "IsSettFinanceWarning"));
+
+
+            //if (isAdvWarning == "Y")
+            //{
+            //    if (e.DataColumn.FieldName == "AdvanceNo")
+            //    {
+            //        e.Cell.BackColor = System.Drawing.Color.FromArgb(255, 53, 53);
+            //    }
+            //    else
+            //    {
+            //        e.Cell.BackColor = System.Drawing.Color.Yellow;
+            //    }
+
+            //}
+            //else
+            //{
+            //    if (isSettFinWarning == "Y")
+            //    {
+            //        if (e.DataColumn.FieldName == "SettFinanceNo")
+            //        {
+            //            e.Cell.BackColor = System.Drawing.Color.LightCoral;
+            //        }
+            //        else
+            //        {
+            //            e.Cell.BackColor = System.Drawing.Color.Yellow;
+            //        }
+            //    }
+            //    else
+            //    {
+            //        e.Cell.BackColor = System.Drawing.Color.WhiteSmoke;
+            //    }
+            //}
+
+        }
+    };
+
+
+    settings.SettingsPager.Position = PagerPosition.Bottom;
+    settings.SettingsPager.FirstPageButton.Visible = true;
+    settings.SettingsPager.LastPageButton.Visible = true;
+    settings.SettingsPager.AlwaysShowPager = true;
+
+    settings.SettingsPager.PageSizeItemSettings.Visible = true;
+    settings.SettingsPager.PageSizeItemSettings.Items = new string[] { "10", "20", "50" };
+
+    settings.Settings.ShowFooter = true;
+
+    settings.ClientSideEvents.BeginCallback = "gvReportNeracaAktivaDetailBeginCallback";
+
+    //settings.SettingsPager.Mode = GridViewPagerMode.ShowAllRecords;
+
+}).Bind(Model).GetHtml()
+
+</div>

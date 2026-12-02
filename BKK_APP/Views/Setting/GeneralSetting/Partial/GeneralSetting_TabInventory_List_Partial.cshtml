@@ -1,0 +1,219 @@
+﻿@using Models;
+@using Models.Setting.GeneralSetting;
+
+
+<script type="text/javascript">
+    // <![CDATA[
+    function gvGeneralSettingInventoryDetail_BatchEditStartEditing(s, e) {
+        var CoaCodeColumn = s.GetColumnByField("CoaCode");
+        if (!e.rowValues.hasOwnProperty(CoaCodeColumn.index))
+            return;
+        var cellInfo = e.rowValues[CoaCodeColumn.index];
+        gvGeneralSettingInventoryDetail_CoaCode.SetValue(cellInfo.value);
+
+        if (e.focusedColumn === CoaCodeColumn)
+            gvGeneralSettingInventoryDetail_CoaCode.SetFocus();
+
+    }
+    function gvGeneralSettingInventoryDetail_BatchEditEndEditing(s, e) {
+        var CoaCodeColumn = s.GetColumnByField("CoaCode");
+        if (!e.rowValues.hasOwnProperty(CoaCodeColumn.index))
+            return;
+        var cellInfo = e.rowValues[CoaCodeColumn.index];
+
+        cellInfo.value = gvGeneralSettingInventoryDetail_CoaCode.GetValue();
+        cellInfo.text = gvGeneralSettingInventoryDetail_CoaCode.GetText();
+
+        gvGeneralSettingInventoryDetail_CoaCode.SetValue(null);
+
+        
+    }
+    function gvGeneralSettingInventoryDetail_BatchEditRowValidating(s, e) {
+        var CoaCodeColumn = s.GetColumnByField("CoaCode");
+        var cellValidationInfo = e.validationInfo[CoaCodeColumn.index];
+        if (!cellValidationInfo) return;
+        var value = cellValidationInfo.value;
+        if (!ASPxClientUtils.IsExists(value) || ASPxClientUtils.Trim(value) === "") {
+            cellValidationInfo.isValid = false;
+            cellValidationInfo.errorText = "COA Code is required";
+        }
+
+    }
+
+
+    // ]]>
+</script>
+
+@Html.DevExpress().GridView(settings =>
+{
+
+    settings.Name = "gvGeneralSettingInventoryDetail";
+    settings.KeyFieldName = "Id";
+    settings.Settings.HorizontalScrollBarMode = ScrollBarMode.Auto;
+    settings.Settings.VerticalScrollableHeight = 400;
+    settings.Settings.VerticalScrollBarMode = ScrollBarMode.Auto;
+
+    settings.Width = Unit.Percentage(100);
+    settings.Height = Unit.Percentage(100);
+
+    settings.SettingsEditing.Mode = GridViewEditingMode.Batch;
+    settings.SettingsEditing.BatchEditSettings.EditMode = GridViewBatchEditMode.Row;
+    settings.SettingsEditing.BatchEditSettings.StartEditAction = GridViewBatchStartEditAction.Click;
+    settings.SettingsEditing.NewItemRowPosition = GridViewNewItemRowPosition.Bottom;
+
+    settings.CommandColumn.Visible = false;
+    settings.CommandColumn.ShowDeleteButton = true;
+    settings.CommandColumn.ShowNewButtonInHeader = true;
+    settings.CommandColumn.Width = 50;
+    settings.Settings.ShowStatusBar = GridViewStatusBarMode.Hidden;
+
+
+    settings.Columns.Add("Id", "Id").Visible = false;
+    settings.Columns.Add("SortCode", "SortCode").Visible = false;
+    settings.Columns.Add("Code", "Code").Visible = false;
+
+    settings.Columns.Add(column =>
+    {
+        column.Name = "Name";
+        column.FieldName = "Name";
+        column.Caption = "Name";
+        column.Width = 120;
+        column.ColumnType = MVCxGridViewColumnType.TextBox;
+        column.ReadOnly = true;
+        var txt = column.PropertiesEdit as TextBoxProperties;
+        txt.ClientInstanceName = "gvGeneralSettingInventoryDetail_Name";
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+    });
+
+
+    settings.Columns.Add(column =>
+    {
+        column.Caption = "COA Code";
+        column.Name = "CoaCode";
+        column.FieldName = "CoaCode";
+        column.Width = 120;
+
+        column.SetEditItemTemplateContent(c =>
+        {
+
+            ViewContext.Writer.Write(
+                Html.DevExpress().ComboBox(settingsHL =>
+                {
+                    settingsHL.Name = "InventoryCoaCode";
+                    settingsHL.Properties.ClientInstanceName = "gvGeneralSettingInventoryDetail_CoaCode";
+                    settingsHL.Width = 120;
+
+                    settingsHL.ControlStyle.CssClass = "editor";
+                    settingsHL.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+                    settingsHL.Properties.ReadOnlyStyle.BackColor = System.Drawing.Color.Lavender;
+                    settingsHL.Properties.ValidationSettings.Display = Display.Dynamic;
+
+                    // Hide the default DropDown button
+                    settingsHL.Properties.DropDownButton.Visible = false;
+                    settingsHL.Properties.ButtonStyle.BackColor = System.Drawing.Color.FromName("#E0E0E0");
+
+                    EditButton lookUpButton = new EditButton();
+                    lookUpButton.Text = "";
+                    lookUpButton.Image.Url = "~/Content/Images/button/b_find.png";
+
+                    settingsHL.Properties.Buttons.Add(lookUpButton);
+                    settingsHL.Properties.ClientSideEvents.ButtonClick = "gvGeneralSettingInventoryDetail_ClickBtnFindCoaCode";
+
+                }).GetHtml()
+             );
+
+
+        });
+
+    });
+
+
+    settings.Columns.Add(column =>
+    {
+        column.Name = "CoaName";
+        column.FieldName = "CoaName";
+        column.Caption = "COA Name";
+        column.Width = 180;
+        column.ColumnType = MVCxGridViewColumnType.TextBox;
+        column.ReadOnly = true;
+        var txt = column.PropertiesEdit as TextBoxProperties;
+        txt.ClientInstanceName = "gvGeneralSettingInventoryDetail_CoaName";
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+    });
+
+    settings.Columns.Add(column =>
+    {
+        column.Name = "CfwRlvnt";
+        column.FieldName = "CfwRlvnt";
+        column.Caption = "CfwRlvnt";
+        column.Width = 0;
+        column.ColumnType = MVCxGridViewColumnType.TextBox;
+        var txt = column.PropertiesEdit as TextBoxProperties;
+        txt.ClientInstanceName = "gvGeneralSettingInventoryDetail_CfwRlvnt";
+        txt.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+    });
+
+
+    settings.Columns.Add(column =>
+    {
+        column.FieldName = "CFWId";
+        column.Name = "CFWId";
+        column.Caption = "Cash Flow";
+
+        column.ColumnType = MVCxGridViewColumnType.ComboBox;
+        column.Width = 120;
+        column.Settings.AllowSort = DefaultBoolean.False;
+        column.HeaderStyle.HorizontalAlign = HorizontalAlign.Left;
+
+        var cbo = column.PropertiesEdit as ComboBoxProperties;
+        cbo.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.None;
+
+        cbo.TextField = "CFWName";
+        cbo.ValueField = "CFWId";
+        cbo.ValueType = typeof(string);
+        cbo.IncrementalFilteringMode = IncrementalFilteringMode.Contains;
+
+
+        cbo.Columns.Add("CFWId", "Id").Width = 100;
+        cbo.Columns.Add("CFWName", "Name").Width = 100;
+
+        cbo.TextFormatString = "{1}";
+
+        var model1 = Models._Utils.GeneralGetList.GetCashFlowList();
+
+        cbo.DataSource = model1;
+
+        cbo.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.ImageWithTooltip;
+
+        cbo.DropDownButton.Visible = false;
+
+        cbo.ClientInstanceName = "gvGeneralSettingInventoryDetail_CFWId";
+
+        EditButton clearButton = new EditButton();
+        clearButton.Text = "";
+        clearButton.ToolTip = "Clear";
+        clearButton.Image.Url = "~/Content/Images/button/b_clear.png";
+        clearButton.Image.Width = 15;
+
+        cbo.Buttons.Add(clearButton);
+
+        cbo.ClientSideEvents.ButtonClick = "function(s, e){ InventoryBtnClearCFWIdOnClick(s,e); }";
+        cbo.ClientSideEvents.SelectedIndexChanged = "function(s, e){ InventoryCFWIdOnSelectedIndexChanged(s,e); }";
+
+    });
+
+    settings.ClientSideEvents.BatchEditStartEditing = "gvGeneralSettingInventoryDetail_BatchEditStartEditing";
+    settings.ClientSideEvents.BatchEditEndEditing = "gvGeneralSettingInventoryDetail_BatchEditEndEditing";
+    settings.ClientSideEvents.BatchEditRowValidating = "gvGeneralSettingInventoryDetail_BatchEditRowValidating";
+    settings.CellEditorInitialize = (s, e) =>
+    {
+        ASPxEdit editor = (ASPxEdit)e.Editor;
+        editor.ValidationSettings.Display = Display.Dynamic;
+    };
+
+    settings.SettingsPager.Mode = GridViewPagerMode.ShowAllRecords;
+
+
+}).Bind(Model).GetHtml()
